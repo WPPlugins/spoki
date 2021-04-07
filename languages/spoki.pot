@@ -1,0 +1,88 @@
+# Copyright (C) 2021 Reddoak Srl
+# This file is distributed under the same license as the Spoki plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Spoki 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-03-31T15:49:45+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.4.0\n"
+"X-Domain: spoki\n"
+
+#. Plugin Name of the plugin
+#: includes/page-setup.php:16
+msgid "Spoki"
+msgstr ""
+
+#. Description of the plugin
+msgid "Free fixed WhatsApp button for your website."
+msgstr ""
+
+#. Author of the plugin
+msgid "Reddoak Srl"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://reddoak.com"
+msgstr ""
+
+#: includes/page-setup.php:11
+msgid "Please insert a valid telephone number!"
+msgstr ""
+
+#: includes/page-setup.php:21
+msgid "Fixed Support Button"
+msgstr ""
+
+#: includes/page-setup.php:23
+msgid "The fixed support button will always be present on your website. It allows you to receive information requests from your customers."
+msgstr ""
+
+#: includes/page-setup.php:29
+msgid "Enable"
+msgstr ""
+
+#: includes/page-setup.php:39
+msgid "Show in all website pages"
+msgstr ""
+
+#: includes/page-setup.php:47
+msgid "Your Telephone Number"
+msgstr ""
+
+#: includes/page-setup.php:59
+msgid "When the customer clicks on the button will send the message to this number."
+msgstr ""
+
+#: includes/page-setup.php:68
+msgid "Customer Message"
+msgstr ""
+
+#: includes/page-setup.php:77
+msgid "Hi, I would like to receive more information about your business."
+msgstr ""
+
+#: includes/page-setup.php:78
+msgid "The customer will send you the following message via WhatsApp whenever press on this button."
+msgstr ""
+
+#: includes/page-setup.php:86
+msgid "Position"
+msgstr ""
+
+#: includes/page-setup.php:95
+msgid "Left"
+msgstr ""
+
+#: includes/page-setup.php:100
+msgid "Right"
+msgstr ""
+
+#: includes/page-setup.php:102
+msgid "Select where to attach the button on the screen."
+msgstr ""
