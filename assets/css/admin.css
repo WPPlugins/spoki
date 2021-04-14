@@ -1,0 +1,35 @@
+.text-danger {
+    color: #d63638;
+}
+
+.text-success {
+    color: #198754;
+}
+
+.spoki-admin h2 {
+    margin-bottom: 0.5em;
+}
+
+.spoki-admin h2 + p {
+    margin-top: 0.5em;
+}
+
+.spoki-admin .form-table td,
+.spoki-admin .form-table th {
+    padding-bottom: 0;
+}
+
+.spoki-admin img.example {
+    height: 100px;
+    max-width: 100%;
+    border-radius: 6px;
+    margin-top: 0.5em;
+    border: 1px solid #c3c4c7;
+    object-fit: cover;
+}
+
+.spoki-admin .cover-image {
+    max-width: 100%;
+    border-radius: 8px;
+    max-height: 30vh;
+}

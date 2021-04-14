@@ -1,11 +1,11 @@
 # Copyright (C) 2021 Reddoak Srl
-# This file is distributed under the same license as the Spoki 4 WordPress plugin.
+# This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 4 WordPress 1.0.0\n"
+"Project-Id-Version: Spoki 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-03-31T15:49:45+00:00\n"
-"PO-Revision-Date: 2021-03-31 18:06+0200\n"
+"POT-Creation-Date: 2021-04-14T15:08:35+00:00\n"
+"PO-Revision-Date: 2021-04-14 17:09+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -17,13 +17,13 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
-#: includes/page-setup.php:16
+#: includes/page-setup.php:12
 msgid "Spoki"
 msgstr "Spoki"
 
 #. Description of the plugin
-msgid "Free fixed WhatsApp button for your website."
-msgstr "Pulsante WhatsApp fisso GRATUITO per il tuo sito."
+msgid "Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!"
+msgstr "Spoki è il plugin WooCommerce che ti consente di inviare notifiche sullo stato dell'ordine ai tuoi clienti tramite WhatsApp e di inserire pulsanti di chat di WhatsApp sul tuo sito web!"
 
 #. Author of the plugin
 msgid "Reddoak Srl"
@@ -33,72 +33,545 @@ msgstr "Reddoak Srl"
 msgid "https://reddoak.com"
 msgstr "https://reddoak.com"
 
-#: includes/page-setup.php:11
+#: includes/page-setup.php:17
 msgid "Please insert a valid telephone number!"
 msgstr "Inserisci un numero di telefono valido!"
 
-#: includes/page-setup.php:21
-msgid "Fixed Support Button"
-msgstr "Pulsante fisso di supporto"
+#: includes/page-setup.php:19 includes/page-setup.php:36 views/html-settings.php:21
+msgid "Settings"
+msgstr "Impostazioni"
 
-#: includes/page-setup.php:23
-msgid ""
-"The fixed support button will always be present on your website. It allows "
-"you to receive information requests from your customers."
-msgstr ""
-"Il pulsante fisso di supporto sarà sempre presente sul tuo sito web. Ti "
-"permette di ricevere richieste di informazioni dai tuoi clienti."
+#: includes/page-setup.php:27
+msgid "Dashboard"
+msgstr "Dashboard"
 
-#: includes/page-setup.php:29
+#: includes/page-setup.php:30 views/html-floating-button.php:2
+msgid "Floating Button"
+msgstr "Pulsante Fisso"
+
+#: includes/page-setup.php:33
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: spoki.php:463 spoki.php:518 views/html-woocommerce.php:144 views/html-woocommerce.php:230
+msgid "Request support on WhatsApp"
+msgstr "Richiedi assistenza su WhatsApp"
+
+#: spoki.php:467 spoki.php:485 spoki.php:522 views/html-woocommerce.php:162 views/html-woocommerce.php:248 views/html-woocommerce.php:317
+msgid "Hi, I want to buy:"
+msgstr "Salve, vorrei acquistare:"
+
+#: spoki.php:481 views/html-woocommerce.php:299
+msgid "Order via WhatsApp"
+msgstr "Ordina su WhatsApp"
+
+#: views/html-account-overview.php:18 views/html-account-overview.php:63
+msgid "<b>Your available contacts are expiring!</b>"
+msgstr "<b>I tuoi contatti disponibili stanno scadendo!</b>"
+
+#: views/html-account-overview.php:19 views/html-account-overview.php:64
+msgid "<b>Your available contacts are expired!</b>"
+msgstr "<b>I tuoi contatti disponibili sono scaduti!</b>"
+
+#: views/html-account-overview.php:22 views/html-account-overview.php:67
+msgid "Upgrade plan now"
+msgstr "Aggiorna subito il piano"
+
+#: views/html-account-overview.php:44
+msgid "Contacts overview"
+msgstr "Panoramica dei contatti"
+
+#: views/html-account-overview.php:53
+msgid "Available contacts"
+msgstr "Contatti disponibili"
+
+#: views/html-account-overview.php:56
+msgid "New contacts to whom you can send unlimited messages until"
+msgstr "Nuovi contatti a cui puoi inviare messaggi illimitati fino al"
+
+#: views/html-account-overview.php:57
+msgid "the current plan expiration date"
+msgstr "data di scadenza del piano corrente"
+
+#: views/html-account-overview.php:78
+msgid "Active contacts"
+msgstr "Contatti attivi"
+
+#: views/html-account-overview.php:81
+msgid "Contacts you have sent at least one message since"
+msgstr "Contatti a cui hai inviato almeno un messaggio a partire dal"
+
+#: views/html-account-overview.php:82
+msgid "the activation date"
+msgstr "data di attivazione"
+
+#. translators: %3$s: Plane price.
+#: views/html-account-overview.php:98
+msgid "Your plan <i>\"%1$s\"</i> will automatically renew the <i>%2$s</i> for the price of <b>%3$s</b>."
+msgstr "Il tuo piano <i>“%s”</i> si rinnoverà automaticamente il <i>%s</i> al prezzo di <b>%s</b>."
+
+#: views/html-account-overview.php:102
+msgid "Upgrade plan"
+msgstr "Aggiorna piano"
+
+#: views/html-account-overview.php:106
+msgid "The contact is a person with whom you can send unlimited notifications during the monthly subscription period."
+msgstr "Il contatto è una persona con cui puoi inviare notifiche illimitate durante la mensilità dell’abbonamento."
+
+#: views/html-floating-button.php:4
+msgid "Insert the fixed WhatsApp chat button on your website and receive information requests from your customers, to your number."
+msgstr "Inserisci il pulsante fisso WhatsApp di chat sul tuo sito web e ricevi le richieste di informazioni dai tuoi clienti, sul tuo numero."
+
+#: views/html-floating-button.php:11 views/html-woocommerce.php:116 views/html-woocommerce.php:184 views/html-woocommerce.php:271
 msgid "Enable"
 msgstr "Abilita"
 
-#: includes/page-setup.php:39
-msgid "Show in all website pages"
-msgstr "Mostra un pulsante fisso in tutte le pagine del sito."
+#: views/html-floating-button.php:19 views/html-woocommerce.php:125 views/html-woocommerce.php:193 views/html-woocommerce.php:280
+msgid "Enable the button"
+msgstr "Attiva il pulsante"
 
-#: includes/page-setup.php:47
-msgid "Your Telephone Number"
-msgstr "Il tuo numero di telefono"
+#: views/html-floating-button.php:21
+msgid "If you enable the chat button you make it visible on all pages of the site"
+msgstr "Se attivi il pulsante di chat lo rendi visibile in tutte le pagine del sito"
 
-#: includes/page-setup.php:59
-msgid ""
-"When the customer clicks on the button will send the message to this number."
-msgstr ""
-"Quando il cliente cliccherà sul pulsante creato invierà il messaggio al "
-"numero inserito."
-
-#: includes/page-setup.php:68
+#: views/html-floating-button.php:28 views/html-woocommerce.php:154 views/html-woocommerce.php:240 views/html-woocommerce.php:309
 msgid "Customer Message"
 msgstr "Messaggio del cliente"
 
-#: includes/page-setup.php:77
-msgid "Hi, I would like to receive more information about your business."
-msgstr "Ciao, vorrei ricevere ulteriori informazioni sulla vostra attività."
+#: views/html-floating-button.php:35
+msgid "Hi, I would like to receive more information about your business"
+msgstr "Ciao, vorrei avere maggiori informazioni sulla tua attività"
 
-#: includes/page-setup.php:78
-msgid ""
-"The customer will send you the following message via WhatsApp whenever press "
-"on this button."
-msgstr ""
-"Ogni qualvolta il cliente utilizzerà questo pulsante ti invierà un messaggio "
-"al numero inserito."
+#: views/html-floating-button.php:37
+msgid "Preset message in chat that the customer can send via button to start a conversation"
+msgstr "Messaggio preimpostato in chat che il cliente potrà inviare tramite pulsante per avviare una conversazione"
 
-#: includes/page-setup.php:86
+#: views/html-floating-button.php:44
 msgid "Position"
 msgstr "Posizione"
 
-#: includes/page-setup.php:95
+#: views/html-floating-button.php:51
 msgid "Left"
 msgstr "Sinistra"
 
-#: includes/page-setup.php:100
+#: views/html-floating-button.php:56
 msgid "Right"
 msgstr "Destra"
 
-#: includes/page-setup.php:102
-msgid "Select where to attach the button on the screen."
-msgstr "Seleziona il punto dello schermo in cui fissare il pulsante."
+#: views/html-floating-button.php:59
+msgid "Select where to display the button on the screen"
+msgstr "Seleziona dove visualizzare il pulsante sullo schermo"
 
-#~ msgid "Spoki 4 WordPress"
-#~ msgstr "Spoki 4 WordPress"
+#: views/html-onboarding.php:9 views/html-onboarding.php:38
+msgid "Welcome on Spoki!"
+msgstr "Benvenuto su Spoki!"
+
+#: views/html-onboarding.php:10
+msgid "Insert your WhatsApp phone number and start using <b>Free WhatsApp buttons</b> on your website!"
+msgstr "Inserisci il tuo numero di telefono WhatsApp e inizia a utilizzare i <b>pulsanti WhatsApp GRATUITI</b> sul tuo sito web!"
+
+#: views/html-onboarding.php:15 views/html-onboarding.php:45 views/html-settings.php:34
+msgid "Your WhatsApp Telephone"
+msgstr "Il tuo telefono WhatsApp"
+
+#: views/html-onboarding.php:25 views/html-onboarding.php:54
+msgid "Your customers will send messages to this WhatsApp number."
+msgstr "I tuoi clienti invieranno messaggi a questo numero WhatsApp."
+
+#: views/html-onboarding.php:39
+msgid "Confirm your shop info and start sending <b>free automated</b> WooCommerce order notifications via WhatsApp!"
+msgstr "Conferma le informazioni relative al tuo negozio e invia notifiche <b>automatiche</b> di ordini WooCommerce ai tuoi clienti, tramite WhatsApp!"
+
+#: views/html-onboarding.php:61 views/html-settings.php:51
+msgid "Shop Name"
+msgstr "Nome negozio"
+
+#: views/html-onboarding.php:75
+msgid "Insert the name of your shop."
+msgstr "Inserisci il nome del tuo negozio."
+
+#: views/html-onboarding.php:82 views/html-settings.php:65
+msgid "Email"
+msgstr "Email"
+
+#: views/html-onboarding.php:96
+msgid "We will send you your configuration keys to this email."
+msgstr "Ti invieremo le tue chiavi di configurazione a questa email."
+
+#: views/html-onboarding.php:107 views/html-settings.php:276
+msgid "I accept"
+msgstr "Accetto"
+
+#: views/html-onboarding.php:108 views/html-settings.php:277
+msgid "general terms and conditions"
+msgstr "i termini e condizioni generali"
+
+#: views/html-onboarding.php:109 views/html-settings.php:278
+msgid "for using the Spoki service and the"
+msgstr "per l’utilizzo del servizio Spoki e la"
+
+#: views/html-onboarding.php:110 views/html-settings.php:279
+msgid "privacy policy"
+msgstr "privacy policy"
+
+#: views/html-onboarding.php:115
+msgid "Enable Spoki Free"
+msgstr "Abilita Spoki Free"
+
+#: views/html-onboarding.php:117
+msgid "Discover the free features of Spoki Free!"
+msgstr "Scopri le funzionalità gratuite di Spoki Free!"
+
+#: views/html-onboarding.php:121
+msgid "Do you already have Spoki?"
+msgstr "Hai già Spoki?"
+
+#: views/html-onboarding.php:122
+msgid "Insert your Spoki keys"
+msgstr "Inserisci le tue chiavi Spoki"
+
+#: views/html-settings.php:19
+msgid "Your Spoki keys are not valid!"
+msgstr "Le tue chiavi Spoki non sono valide!"
+
+#: views/html-settings.php:28
+msgid "Account info"
+msgstr "Informazioni Account"
+
+#: views/html-settings.php:29
+msgid "This account info will be used to let WhatsApp buttons work."
+msgstr "Queste informazioni sull’account verranno utilizzate per far funzionare i pulsanti di WhatsApp."
+
+#: views/html-settings.php:44
+msgid "Your customers will send messages to this WhatsApp number"
+msgstr "I tuoi clienti invieranno messaggi a questo numero WhatsApp"
+
+#: views/html-settings.php:79
+msgid "Contact link"
+msgstr "Link di contatto"
+
+#: views/html-settings.php:85
+msgid "Reply to the WhatsApp telephone"
+msgstr "Rispondi al telefono WhatsApp"
+
+#: views/html-settings.php:89
+msgid "Enter a link where your customers can contact you after receiving the notification message. This link will come at the end of each WooCommerce notification message"
+msgstr "Inserisci qui un link dove i tuoi clienti possono contattarti dopo aver ricevuto il messaggio di notifica. Questo link verrà alla fine di ogni messaggio di notifica di WooCommerce"
+
+#: views/html-settings.php:96
+msgid "Spoki keys"
+msgstr "Chiavi Spoki"
+
+#: views/html-settings.php:97
+msgid "Enter here the keys we emailed you to send automatic notifications with WooCommerce."
+msgstr "Inserisci qui le chiavi che ti abbiamo inviato tramite email inviare notifiche automatiche con WooCommerce."
+
+#: views/html-settings.php:100
+msgid "Current Spoki Plan"
+msgstr "Piano Spoki corrente"
+
+#: views/html-settings.php:106
+msgid "Change plan"
+msgstr "Cambia piano"
+
+#: views/html-settings.php:108
+msgid "There is no associated Spoki plan.<br/>If you already have a Spoki account insert your Spoki keys below, if not"
+msgstr "Non esiste un piano Spoki associato. <br/>Se hai già un account Spoki inserisci le tue chiavi Spoki di seguito, in caso contrario"
+
+#: views/html-settings.php:109
+msgid "enable Spoki Free"
+msgstr "abilita Spoki Free"
+
+#: views/html-settings.php:116
+msgid "Spoki Delivery URL"
+msgstr "Spoki Delivery URL"
+
+#: views/html-settings.php:122
+msgid "Spoki Secret"
+msgstr "Spoki Secret"
+
+#: views/html-settings.php:126
+msgid "Valid keys!"
+msgstr "Chiavi valide!"
+
+#: views/html-settings.php:128
+msgid "Invalid keys"
+msgstr "Chiavi non valide"
+
+#: views/html-settings.php:135
+msgid "Billing data"
+msgstr "Dati di fatturazione"
+
+#: views/html-settings.php:136
+msgid "If you have a Spoki subscription plan we will send you an invoice with these billing data."
+msgstr "Se hai un piano di abbonamento Spoki ti invieremo una fattura con questi dati di fatturazione."
+
+#: views/html-settings.php:141
+msgid "VAT Name"
+msgstr "Ragione Sociale"
+
+#: views/html-settings.php:154
+msgid "Address"
+msgstr "Indirizzo"
+
+#: views/html-settings.php:167
+msgid "Zip Code"
+msgstr "Cap"
+
+#: views/html-settings.php:180
+msgid "City"
+msgstr "Città"
+
+#: views/html-settings.php:193
+msgid "Province"
+msgstr "Provincia"
+
+#: views/html-settings.php:206
+msgid "Country"
+msgstr "Nazione"
+
+#: views/html-settings.php:219
+msgid "VAT Number"
+msgstr "Partita IVA"
+
+#: views/html-settings.php:232
+msgid "Fiscal Code"
+msgstr "Codice Fiscale"
+
+#: views/html-settings.php:245
+msgid "PEC"
+msgstr "PEC"
+
+#: views/html-settings.php:258
+msgid "SID"
+msgstr "SID"
+
+#. translators: %2$s: Support link.
+#: views/html-spoki-overview.php:5
+msgid ""
+"<h1>Spoki</h1>\n"
+"<b>Integrate WhatsApp to your eCommerce!</b>\n"
+"<h2>With Spoki you can:</h2>\n"
+"<ul>\n"
+"<li>🖥 Insert the Fixed Whatsapp Chat Button on your website</li>\n"
+"<li>🛍 Insert the Whatsapp Chat Button For WooCommerce</li>\n"
+"<li>💬 Send WooCommerce notifications via WhatsApp to your customers</li>\n"
+"</ul>\n"
+"<a href=%1$s target=\"_blank\">Demo</a> | <a href=%2$s target=\"_blank\">Support</a>\n"
+"<h2>🚀 The advantages of using Spoki in your Business</h2>\n"
+"<p>Spoki gives you the ability to:</p>\n"
+"<ul>\n"
+"<li>- communicate quickly and directly with your customers via WhatsApp</li>\n"
+"<li>- be on the most used communication channel in the world</li>\n"
+"<li>- achieve a competitive advantage over your competitors who use less user friendly communication channels</li>\n"
+"<li>- insert different chat buttons within your site</li>\n"
+"<li>- make your customer's shopping experience more immersive and engaging</li>\n"
+"<li>- save compared to sending traditional messages (SMS)</li>\n"
+"<li>- reach message open rates close to 100&percnt;</li>\n"
+"<li>- interact more easily with your customers</li>\n"
+"<li>- no account activation costs</li>\n"
+"</ul>\n"
+"<h2>Why choose Spoki 🤩</h2>\n"
+"<ul>\n"
+"<li>- Use of the official WhatsApp API</li>\n"
+"<li>- Ready to use (configurable in less than 1 minute)</li>\n"
+"<li>- Free fixed chat button</li>\n"
+"<li>- WooCommerce buttons</li>\n"
+"<li>- Customizable messages and CTA chat buttons</li>\n"
+"<li>- Automatic order update WhatsApp notification</li>\n"
+"<li>- Unlimited messages to contacts</li>\n"
+"<li>- 100&percnt; compatible with WooCommerce</li>\n"
+"</ul>"
+msgstr ""
+"<h1>Spoki</h1>\n"
+"<b>Integra WhatsApp al tuo eCommerce!</b>\n"
+"<h2>Con Spoki puoi:</h2>\n"
+"<ul>\n"
+"<li>🖥 Inserire il Pulsante Fisso Whatsapp di chat nel tuo sito</li>\n"
+"<li>🛍 Inserire i Pulsanti Whatsapp per WooCommerce</li>\n"
+"<li>💬 Inviare notifiche WooCommerce su WhatsApp ai tuoi clienti</li>\n"
+"</ul>\n"
+"<a href=%1$s target=“_blank”>Demo</a> | <a href=%2$s target=“_blank”>Supporto</a>\n"
+"<h2>🚀 I vantaggi di utilizzare Spoki nel tuo Business</h2>\n"
+"<p>Spoki ti da la possibilità di:</p>\n"
+"<ul>\n"
+"<li>- comunicare in modo veloce e diretto con i tuoi clienti tramite WhatsApp</li>\n"
+"<li>- essere sul canale di comunicazione più utilizzato al mondo</li>\n"
+"<li>- raggiungere un vantaggio competitivo rispetto i tuoi competitor che utilizzano canali di comunicazione meno user friendly</li>\n"
+"<li>- inserire diversi pulsanti di chat all’interno del tuo sito</li>\n"
+"<li>- rendere più immersiva e coinvolgente l’esperienza d’acquisto dei tuoi cliente</li>\n"
+"<li>- risparmiare rispetto l’invio dei messaggi tradizionali (SMS)</li>\n"
+"<li>- raggiungere tassi di apertura messaggio prossimi al 100&percnt;</li>\n"
+"<li>- interagire più facilmente con i tuoi clienti</li>\n"
+"<li>- nessun costo di attivazione account</li>\n"
+"</ul>\n"
+"<h2>Perché scegliere Spoki 🤩</h2>\n"
+"<ul>\n"
+"<li>- Utilizzo delle API ufficiali di WhatsApp</li>\n"
+"<li>- Ready to use (configurabile in meno di 1 minuto)</li>\n"
+"<li>- Pulsante fisso di chat gratuito</li>\n"
+"<li>- Pulsanti WooCommerce</li>\n"
+"<li>- Messaggi e CTA personalizzabili sui pulsanti di chat</li>\n"
+"<li>- Notifiche automatiche WhatsApp sull’aggiornamento stato dell’ordine</li>\n"
+"<li>- Messaggi illimitati ai contatti</li>\n"
+"<li>- 100&percnt; compatibile con WooCommerce</li>\n"
+"</ul>"
+
+#: views/html-woocommerce.php:9 views/html-woocommerce.php:329
+msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
+msgstr "Installa e attiva il plug-in <strong>WooCommerce</strong> per abilitare le funzionalità Spoki per WooCommerce."
+
+#: views/html-woocommerce.php:17 views/html-woocommerce.php:26
+msgid "Order status"
+msgstr "Stato ordine"
+
+#: views/html-woocommerce.php:18 views/html-woocommerce.php:107
+msgid "Shop page"
+msgstr "Pagina negozio"
+
+#: views/html-woocommerce.php:19 views/html-woocommerce.php:175
+msgid "Product page"
+msgstr "Pagina prodotto"
+
+#: views/html-woocommerce.php:20 views/html-woocommerce.php:262
+msgid "Cart page"
+msgstr "Pagina carrello"
+
+#: views/html-woocommerce.php:27
+msgid "Send order notifications via WhatsApp to your customer.<br/>Select the order statuses to send to your customer."
+msgstr "Invia notifiche ordine tramite WhatsApp al tuo cliente.<br/>Seleziona gli stati dell’ordine da inviare al tuo cliente."
+
+#: views/html-woocommerce.php:29
+msgid "The Custom fields, eg: [FIRST_NAME] present within the templates, are fields that Spoki will automatically fill with information relating to the store."
+msgstr "I campi Custom es: [FIRST_NAME] presenti all’interno dei template, sono campi che Spoki riempirà automaticamente con le informazioni relative allo store."
+
+#: views/html-woocommerce.php:38
+msgid "Order created"
+msgstr "Ordine creato"
+
+#: views/html-woocommerce.php:41
+msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been created! 👍 Need support? ➡️➡️➡️ [CONTACT_LINK]"
+msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato creato! 👍 Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
+
+#: views/html-woocommerce.php:51
+msgid "Order updated"
+msgstr "Ordine aggiornato"
+
+#: views/html-woocommerce.php:54
+msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is \"[ORDER_STATUS]\". Need support? ➡️➡️➡️ [CONTACT_LINK]"
+msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato aggiornato e il suo stato è “[ORDER_STATUS]”. Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
+
+#: views/html-woocommerce.php:64
+msgid "Order deleted"
+msgstr "Ordine annullato"
+
+#: views/html-woocommerce.php:67
+msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is CANCELED. Need support? ➡️➡️➡️ [CONTACT_LINK]"
+msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato aggiornato e il suo stato è “ANNULLATO”. Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
+
+#: views/html-woocommerce.php:77
+msgid "Tracking number added"
+msgstr "Numero di tracciamento aggiunto"
+
+#: views/html-woocommerce.php:80
+msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been shipped! 🚀 Here the shipping info: [SHIPPING_INFO] Need support? ➡️➡️➡️ [CONTACT_LINK]"
+msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato spedito! 🚀 Ecco le informazioni sulla spedizione: [SHIPPING_INFO] Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
+
+#: views/html-woocommerce.php:83
+msgid "All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!"
+msgstr "Tutti i campi relativi al Tracking Number sono automatici fatta eccezione del campo [SHIPPING_INFO] che dovrai compilare inserendo nella nota: “[tracking] seguito dal numero di tracciamento” che vorrai inserire nella nota. GLS si integra in automatico!"
+
+#: views/html-woocommerce.php:108
+msgid "Add a WhatsApp button for every product in the shop page."
+msgstr "Aggiungi un pulsante WhatsApp per ogni prodotto nella pagina negozio."
+
+#: views/html-woocommerce.php:128
+msgid "If you enable the chat button, you make it visible in the product list"
+msgstr "Se attivi il pulsante di chat lo rendi visibile nell’elenco dei prodotti"
+
+#: views/html-woocommerce.php:135 views/html-woocommerce.php:221 views/html-woocommerce.php:290
+msgid "Button text (CTA)"
+msgstr "Testo pulsante (CTA)"
+
+#: views/html-woocommerce.php:147 views/html-woocommerce.php:233 views/html-woocommerce.php:302
+msgid "Enter the text visible on the button"
+msgstr "Inserisci il testo visibile sul pulsante"
+
+#: views/html-woocommerce.php:164
+msgid "Preset message in chat that the customer can send via a button to request product information"
+msgstr "Messaggio preimpostato in chat che il cliente potrà inviare tramite pulsante per richiedere info sui prodotti"
+
+#: views/html-woocommerce.php:176
+msgid "Add the WhatsApp button on the product detail page."
+msgstr "Aggiungi il pulsante WhatsApp nella pagina di dettaglio del prodotto."
+
+#: views/html-woocommerce.php:196
+msgid "If you enable the chat button you make it visible in the product detail"
+msgstr "Se attivi il pulsante di chat lo rendi visibile nel dettaglio prodotto"
+
+#: views/html-woocommerce.php:203
+msgid "Button position"
+msgstr "Posizione pulsante"
+
+#: views/html-woocommerce.php:209
+msgid "After Add to Cart Button"
+msgstr "Dopo il pulsante Aggiungi al carrello"
+
+#: views/html-woocommerce.php:211
+msgid "After Short Description"
+msgstr "Dopo la descrizione breve"
+
+#: views/html-woocommerce.php:214
+msgid "Choose where to insert the chat button"
+msgstr "Scegli dove inserire il pulsante di chat"
+
+#: views/html-woocommerce.php:251 views/html-woocommerce.php:319
+msgid "The customer will send you the following message via WhatsApp whenever press on this button"
+msgstr "Il cliente ti invierà il seguente messaggio tramite WhatsApp ogni volta che preme questo pulsante"
+
+#: views/html-woocommerce.php:263
+msgid "Add a WhatsApp button in the cart page."
+msgstr "Aggiungi il pulsante WhatsApp nella pagina del carrello."
+
+#: views/html-woocommerce.php:283
+msgid "If you enable the chat button you make it visible in the cart page"
+msgstr "Se attivi il pulsante di chat lo rendi visibile nella pagina carrello"
+
+#~ msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been canceled. ❌ Need support? ➡️➡️➡️ [CONTACT_LINK]"
+#~ msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato annullato. ❌ Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
+
+#~ msgid "Insert here your Spoki keys to start sending automated WooCommerce notifications."
+#~ msgstr "Inserisci qui le tue chiavi Spoki per iniziare a inviare notifiche automatiche di WooCommerce."
+
+#~ msgid "This link will be placed at the end of every WooCommerce notification message. Your customer can click on this link to contact you to have more info about the order. If empty we will put a link that allow the user to contact you to your WhatsApp telephone."
+#~ msgstr "Questo link sarà inserito alla fine di ogni messaggio di notifica di WooCommerce. Il tuo cliente può fare clic su questo collegamento per contattarti e avere maggiori informazioni sull’ordine. Se vuoto metteremo un link che permetterà all’utente di contattarti al tuo telefono WhatsApp."
+
+#~ msgid "Show WhatsApp button in the listing item"
+#~ msgstr "Mostra il pulsante WhatsApp nell’elemento dell’elenco dei prodotti"
+
+#~ msgid "Under Add to Cart Button"
+#~ msgstr "Sotto il pulsante Aggiungi al carrello"
+
+#~ msgid "Product Item Listing"
+#~ msgstr "Elenco dei prodotti"
+
+#~ msgid "Order status messages"
+#~ msgstr "Messaggi di stato ordine"
+
+#~ msgid "Just add an order note starting with <code>[tracking]</code> and we will send the content after to the customer."
+#~ msgstr "Basta aggiungere una nota d’ordine che inizia con <code>[tracking]</code> e invieremo il contenuto al cliente via WhatsApp."
+
+#~ msgid "Fixed Support Button"
+#~ msgstr "Pulsante di supporto fisso"
+
+#~ msgid "Show in all website pages"
+#~ msgstr "Mostra in tutte le pagine del sito web"
+
+#~ msgid "terms and conditions"
+#~ msgstr "i termini e condizioni"
+
+#~ msgid "Product item"
+#~ msgstr "Elemento prodotto"
+
+#~ msgid "Welcome"
+#~ msgstr "Dashboard"

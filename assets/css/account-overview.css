@@ -1,0 +1,110 @@
+/* Spoki Account Overview */
+.spoki-account-overview {
+    border: 1px solid #c3c4c7;
+    margin: 1em 0;
+    padding: 1.5em;
+    background-color: white;
+}
+
+/* Spoki Account Overview Header */
+.spoki-account-overview .header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.spoki-account-overview .header .title {
+    font-weight: 500;
+    line-height: 1;
+    margin-left: 8px;
+    padding: 0;
+}
+
+.spoki-account-overview .header .active-contacts-icon {
+    position: relative;
+    width: 45px;
+    text-align: left;
+}
+
+.spoki-account-overview .header .active-contacts-icon .anticon-team {
+    font-size: 30px;
+}
+
+.spoki-account-overview .header .active-contacts-icon .anticon-message {
+    font-size: 15px;
+    position: absolute;
+    left: 25px;
+    top: 0;
+}
+
+/* Spoki Account Overview Body */
+.spoki-account-overview .body {
+    width: 100%;
+    display: flex;
+    padding-top: 1.5em;
+    justify-content: space-between;
+}
+
+.spoki-account-overview .body .statistic {
+    display: flex;
+    align-items: flex-start;
+    width: 50%;
+}
+
+.spoki-account-overview .body .statistic:first-child {
+    padding-right: 1em;
+}
+
+.spoki-account-overview .body .statistic .coins {
+    font-size: 5em;
+    font-weight: 300;
+    margin-right: .2em;
+    line-height: 1;
+}
+
+.spoki-account-overview .body .statistic .coins.ok {
+}
+
+.spoki-account-overview .body .statistic .coins.expiring {
+    color: #dba617;
+}
+
+.spoki-account-overview .body .statistic .coins.expired {
+    color: #d63638;
+}
+
+.spoki-account-overview .body .statistic .label {
+    line-height: 1;
+    margin: .5em 0 .2em;
+    font-weight: 500;
+}
+
+.spoki-account-overview .body .statistic .subtitle {
+    padding: 0;
+    line-height: 1.1;
+}
+
+/* Spoki Account Overview Footer */
+.spoki-account-overview .footer {
+    padding-top: 2em;
+}
+
+.spoki-account-overview .footer .note {
+    margin-top: 1em;
+    margin-bottom: 0;
+}
+
+@media only screen and (max-width: 767px) {
+    .spoki-account-overview .body {
+        flex-direction: column;
+    }
+
+    .spoki-account-overview .body .statistic {
+        width: 100%;
+    }
+
+    .spoki-account-overview .body .statistic:first-child {
+        padding-right: 0;
+        margin-bottom: 1.5em;
+    }
+}
