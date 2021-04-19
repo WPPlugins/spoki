@@ -80,36 +80,3 @@
 .spoki-button-relative > .spoki-button.size-4 {
     width: 100% !important;
 }
-
-.spoki-button-relative .spoki-powered {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-top: 2px !important;
-    text-decoration: none !important;
-    color: #00000073 !important;
-    line-height: 100% !important;
-    width: max-content !important;
-}
-
-.spoki-button-relative .spoki-powered:hover, .spoki-button-relative .spoki-powered:hover span {
-    text-decoration: underline !important;
-}
-
-.spoki-button-relative .spoki-powered span {
-    display: inline-block !important;
-    font-size: 8px !important;
-    line-height: 100% !important;
-    font-weight: 500 !important;
-    color: #00000073 !important;
-    width: auto !important;
-    text-align: right !important;
-    white-space: nowrap !important;
-}
-
-.spoki-button-relative .spoki-powered img {
-    display: inline-block !important;
-    height: 16px !important;
-    width: auto !important;
-    margin: 0 !important;
-}

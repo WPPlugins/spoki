@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki
  * Description:       Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!
- * Version:           2.0.3
+ * Version:           2.0.4
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -477,12 +477,12 @@ final class WpSpoki
 					a = w.getElementsByTagName('head')[0];
 					y = w.getElementsByTagName('body')[0];
 					z = w.createElement('style');
-					z.innerText = \"#spoki-fixed-btn{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto','Oxygen','Ubuntu','Cantarell','Fira Sans','Droid Sans','Helvetica Neue',sans-serif!important;-webkit-font-smoothing:antialiased!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;position:fixed!important;$position:12px!important;bottom:24px!important;z-index:9999!important;}#spoki-fixed-btn #spoki-chat-link{display:flex!important;background-color:#23D366!important;width:50px!important;height:50px!important;border-radius:50%!important;cursor:pointer!important;align-items:center!important;justify-content:center!important;box-shadow:0 3px 5px -1px rgba(0,0,0,0.2)!important;}#spoki-fixed-btn #spoki-chat-link:hover{opacity:0.9!important;}#spoki-fixed-btn img{width:auto!important;height:auto!important;max-width:32px!important;max-height:32px!important;}#spoki-fixed-btn #spoki-powered{display:flex!important;align-items:center!important;justify-content:center!important;margin-top:5px!important;text-decoration:none!important;color:#00000073!important;}#spoki-fixed-btn #spoki-powered:hover{text-decoration:underline!important;}#spoki-fixed-btn #spoki-powered span{display:inline-block!important;font-size:8px!important;line-height:100%!important;font-weight:500!important;color:#00000073!important;width:59px!important;text-align:right!important;}#spoki-fixed-btn #spoki-powered img{display:inline-block!important;height:16px!important;max-width:unset!important;width:auto!important;}\";
+					z.innerText = \"#spoki-fixed-btn{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto','Oxygen','Ubuntu','Cantarell','Fira Sans','Droid Sans','Helvetica Neue',sans-serif!important;-webkit-font-smoothing:antialiased!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;position:fixed!important;$position:12px!important;bottom:24px!important;z-index:9999!important;}#spoki-fixed-btn #spoki-chat-link{display:flex!important;background-color:#23D366!important;width:50px!important;height:50px!important;border-radius:50%!important;cursor:pointer!important;align-items:center!important;justify-content:center!important;box-shadow:0 3px 5px -1px rgba(0,0,0,0.2)!important;}#spoki-fixed-btn #spoki-chat-link:hover{opacity:0.9!important;}#spoki-fixed-btn img{width:auto!important;height:auto!important;max-width:32px!important;max-height:32px!important;}\";
 					a.appendChild(z);
 					s = w.createElement('div');
 					s.id = 'spoki-fixed-btn';
 					s.style = 'display:none';
-					s.innerHTML = '<a id=\"spoki-chat-link\" href=\"$wa_link\" target=\"_blank\"><img alt=\"WhatsApp logo\" src=\"https://app.spoki.it/static/png/whatsapp-logo-squared.png\"/></a><a id=\"spoki-powered\" href=\"https://spoki.it?so=wd\" target=\"_blank\"><span>Powered by</span><img class=\"spoki-icon\" alt=\"Spoki logo\" src=\"https://app.spoki.it/static/svg/logo.svg\"/></a>';
+					s.innerHTML = '<a id=\"spoki-chat-link\" href=\"$wa_link\" target=\"_blank\"><img alt=\"WhatsApp logo\" src=\"https://app.spoki.it/static/png/whatsapp-logo-squared.png\"/></a>';
 					y.appendChild(s);
 				})(document);
 			";
@@ -542,7 +542,7 @@ final class WpSpoki
 		$href = "https://api.whatsapp.com/send?phone=$phone&text=$final_message";
 		$title = "$cta";
 		$class = 'button spoki-button size-4';
-		echo "<div class='spoki-button-relative'><a href='$href' target='_blank' title='$title' class='$class'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a><a class='spoki-powered' href='https://spoki.it?so=wd' target='_blank'><span>Powered by</span><img class='spoki-icon' alt='Spoki logo' src='https://app.spoki.it/static/svg/logo.svg'></a></div>";
+		echo "<div class='spoki-button-relative'><a href='$href' target='_blank' title='$title' class='$class'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a></div>";
 	}
 
 	/**
@@ -595,7 +595,7 @@ final class WpSpoki
 		$href = "https://api.whatsapp.com/send?phone=$phone&text=$final_message";
 		$title = "$cta $product_title";
 
-		echo "<div class='spoki-button-relative'><a href='$href' target='_blank' title='$title' class='$class'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a><a class='spoki-powered' href='https://spoki.it?so=wd' target='_blank'><span>Powered by</span><img class='spoki-icon' alt='Spoki logo' src='https://app.spoki.it/static/svg/logo.svg'></a></div>";
+		echo "<div class='spoki-button-relative'><a href='$href' target='_blank' title='$title' class='$class'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a></div>";
 	}
 
 	/**
