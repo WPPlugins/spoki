@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki
  * Description:       Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!
- * Version:           2.0.2
+ * Version:           2.0.3
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -477,7 +477,7 @@ final class WpSpoki
 					a = w.getElementsByTagName('head')[0];
 					y = w.getElementsByTagName('body')[0];
 					z = w.createElement('style');
-					z.innerText = \"#spoki-fixed-btn{font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;-webkit-font-smoothing: antialiased;display:flex!important;flex-direction:column;align-items:center;justify-content:center;position: fixed;$position:12px;bottom:24px;z-index:9999;}#spoki-fixed-btn #spoki-chat-link{display:flex!important;background-color:#23D366;width:50px;height:50px;border-radius:50%;cursor:pointer;align-items:center;justify-content:center;box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.2);}#spoki-fixed-btn #spoki-chat-link:hover{opacity:0.9}#spoki-fixed-btn img{width:auto;height:auto;max-width:32px;max-height:32px;}#spoki-fixed-btn #spoki-powered{display:flex!important;align-items:center;justify-content:center;margin-top:5px;text-decoration:none;color:#00000073;}#spoki-fixed-btn #spoki-powered:hover{text-decoration:underline;}#spoki-fixed-btn #spoki-powered span{display:inline-block!important;font-size:8px;line-height:100%;font-weight:500;color:#00000073;width: 59px;text-align:right;}#spoki-fixed-btn #spoki-powered img{display:inline-block!important;height:16px;max-width:unset;width:auto;}\";
+					z.innerText = \"#spoki-fixed-btn{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto','Oxygen','Ubuntu','Cantarell','Fira Sans','Droid Sans','Helvetica Neue',sans-serif!important;-webkit-font-smoothing:antialiased!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;position:fixed!important;$position:12px!important;bottom:24px!important;z-index:9999!important;}#spoki-fixed-btn #spoki-chat-link{display:flex!important;background-color:#23D366!important;width:50px!important;height:50px!important;border-radius:50%!important;cursor:pointer!important;align-items:center!important;justify-content:center!important;box-shadow:0 3px 5px -1px rgba(0,0,0,0.2)!important;}#spoki-fixed-btn #spoki-chat-link:hover{opacity:0.9!important;}#spoki-fixed-btn img{width:auto!important;height:auto!important;max-width:32px!important;max-height:32px!important;}#spoki-fixed-btn #spoki-powered{display:flex!important;align-items:center!important;justify-content:center!important;margin-top:5px!important;text-decoration:none!important;color:#00000073!important;}#spoki-fixed-btn #spoki-powered:hover{text-decoration:underline!important;}#spoki-fixed-btn #spoki-powered span{display:inline-block!important;font-size:8px!important;line-height:100%!important;font-weight:500!important;color:#00000073!important;width:59px!important;text-align:right!important;}#spoki-fixed-btn #spoki-powered img{display:inline-block!important;height:16px!important;max-width:unset!important;width:auto!important;}\";
 					a.appendChild(z);
 					s = w.createElement('div');
 					s.id = 'spoki-fixed-btn';

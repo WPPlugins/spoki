@@ -4,7 +4,7 @@ Tags: whatsapp, whatsapp business, whatsapp notification, click to chat, chat bu
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,6 +125,9 @@ If your customers click on the fixed chat button on your site, they will send a 
 4. Spoki will automatically communicate with WooCommerce and, based on the status of the order, will send the message to your customer with its number. The message will contain the number of the order placed, the name of the store and the references of the store in case of a request for support.
 
 == Changelog ==
+
+= 2.0.3 - 2021-04-19 =
+* Improved buttons styles to improve compatibility with themes
 
 = 2.0.2 - 2021-04-15 =
 * Fixed Translation loading
