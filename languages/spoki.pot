@@ -1,26 +1,25 @@
 # Copyright (C) 2021 Reddoak Srl
-# This file is distributed under the same license as the Spoki plugin.
+# This file is distributed under the same license as the Spoki - Chat Buttons and Woocommerce notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.0.3\n"
+"Project-Id-Version: Spoki - Chat Buttons and Woocommerce notifications 2.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-04-19T13:41:08+00:00\n"
+"POT-Creation-Date: 2021-04-22T14:53:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
 
 #. Plugin Name of the plugin
-#: includes/page-setup.php:12
-msgid "Spoki"
+msgid "Spoki - Chat Buttons and Woocommerce notifications"
 msgstr ""
 
 #. Description of the plugin
-msgid "Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!"
+msgid "Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!"
 msgstr ""
 
 #. Author of the plugin
@@ -29,6 +28,10 @@ msgstr ""
 
 #. Author URI of the plugin
 msgid "https://reddoak.com"
+msgstr ""
+
+#: includes/page-setup.php:12
+msgid "Spoki"
 msgstr ""
 
 #: includes/page-setup.php:17

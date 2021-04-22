@@ -1,18 +1,18 @@
-=== Spoki ===
+=== Spoki - Chat Buttons and Woocommerce notifications ===
 Contributors: reddoak
-Tags: whatsapp, whatsapp business, whatsapp notification, click to chat, chat button, woo commerce, woocommerce, whatsapp api, bottom chat, whatsapp automation, woocommerce whatsapp, whatsapp support chat
+Tags: whatsapp, woocommerce, whatsapp business, whatsapp notification, click to chat, chat button, woo commerce, whatsapp api, bottom chat, whatsapp automation, woocommerce whatsapp, whatsapp support chat
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers directly on WhatsApp and to insert chat buttons on your website!
+Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!
 
 == Description ==
 
-**Integrate WhatsApp to your eCommerce!**
+**Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!**
 
 ## With Spoki you can:
 
@@ -125,6 +125,9 @@ If your customers click on the fixed chat button on your site, they will send a 
 4. Spoki will automatically communicate with WooCommerce and, based on the status of the order, will send the message to your customer with its number. The message will contain the number of the order placed, the name of the store and the references of the store in case of a request for support.
 
 == Changelog ==
+
+= 2.0.5 - 2021-04-22 =
+* Updated plugin Title and Description
 
 = 2.0.4 - 2021-04-19 =
 * Removed "Powered By" from all buttons

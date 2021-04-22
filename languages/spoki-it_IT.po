@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.0.3\n"
+"Project-Id-Version: Spoki 2.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-04-19T13:41:08+00:00\n"
-"PO-Revision-Date: 2021-04-19 15:41+0200\n"
+"POT-Creation-Date: 2021-04-22T14:53:08+00:00\n"
+"PO-Revision-Date: 2021-04-22 16:56+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -17,13 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
-#: includes/page-setup.php:12
-msgid "Spoki"
-msgstr "Spoki"
+msgid "Spoki - Chat Buttons and Woocommerce notifications"
+msgstr "Spoki - Pulsanti di chat e notifiche ordini WooCommerce"
 
 #. Description of the plugin
-msgid "Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!"
-msgstr "Spoki è il plugin WooCommerce che ti consente di inviare notifiche sullo stato dell'ordine ai tuoi clienti tramite WhatsApp e di inserire pulsanti di chat di WhatsApp sul tuo sito web!"
+msgid "Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!"
+msgstr "Aggiungi il pulsante di chat WhatsApp sul tuo sito e invia notifiche WhatsApp sullo stato dell’ordine WooCommerce ai clienti!"
 
 #. Author of the plugin
 msgid "Reddoak Srl"
@@ -32,6 +31,10 @@ msgstr "Reddoak Srl"
 #. Author URI of the plugin
 msgid "https://reddoak.com"
 msgstr "https://reddoak.com"
+
+#: includes/page-setup.php:12
+msgid "Spoki"
+msgstr "Spoki"
 
 #: includes/page-setup.php:17
 msgid "Please insert a valid telephone number!"
@@ -537,11 +540,11 @@ msgstr "Aggiungi il pulsante WhatsApp nella pagina del carrello."
 msgid "If you enable the chat button you make it visible in the cart page"
 msgstr "Se attivi il pulsante di chat lo rendi visibile nella pagina carrello"
 
+#~ msgid "Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!"
+#~ msgstr "Spoki è il plugin WooCommerce che ti consente di inviare notifiche sullo stato dell'ordine ai tuoi clienti tramite WhatsApp e di inserire pulsanti di chat di WhatsApp sul tuo sito web!"
+
 #~ msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been canceled. ❌ Need support? ➡️➡️➡️ [CONTACT_LINK]"
 #~ msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato annullato. ❌ Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
-
-#~ msgid "Insert here your Spoki keys to start sending automated WooCommerce notifications."
-#~ msgstr "Inserisci qui le tue chiavi Spoki per iniziare a inviare notifiche automatiche di WooCommerce."
 
 #~ msgid "This link will be placed at the end of every WooCommerce notification message. Your customer can click on this link to contact you to have more info about the order. If empty we will put a link that allow the user to contact you to your WhatsApp telephone."
 #~ msgstr "Questo link sarà inserito alla fine di ogni messaggio di notifica di WooCommerce. Il tuo cliente può fare clic su questo collegamento per contattarti e avere maggiori informazioni sull’ordine. Se vuoto metteremo un link che permetterà all’utente di contattarti al tuo telefono WhatsApp."

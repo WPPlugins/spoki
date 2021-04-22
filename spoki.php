@@ -1,8 +1,8 @@
 <?php
 /* @wordpress-plugin
- * Plugin Name:       Spoki
- * Description:       Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!
- * Version:           2.0.4
+ * Plugin Name:       Spoki - Chat Buttons and Woocommerce notifications
+ * Description:       Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!
+ * Version:           2.0.5
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
