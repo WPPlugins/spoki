@@ -74,6 +74,24 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
             </td>
         </tr>
         <tr>
+            <th>
+                <label for="single_product_button_position">
+                    <b><?php _e('Language', "spoki") ?></b>
+                </label>
+            </th>
+            <td>
+				<?php $language = Spoki()->shop['language'] ?>
+                <select name="<?php echo SPOKI_OPTIONS ?>[language]" id="language" class="regular-text">
+                    <option value="en-EN" <?php echo $language != 'it-IT' and $language != 'es-ES' ? 'selected' : '' ?>><?php echo __('English', "spoki") ?></option>
+                    <option value="it-IT" <?php echo $language == 'it-IT' ? 'selected' : '' ?>><?php echo __('Italian', "spoki") ?></option>
+                    <option value="es-ES" <?php echo $language == 'es-ES' ? 'selected' : '' ?>><?php echo __('Spanish', "spoki") ?></option>
+                </select>
+                <p class="description">
+                    * <?php _e('Choose the language of the WooCommerce messages to send to customers', "spoki"); ?>
+                </p>
+            </td>
+        </tr>
+        <tr>
             <th scope="row">
                 <label for="<?php echo SPOKI_OPTIONS ?>[contact_link]">
 					<?php _e('Contact link', "spoki") ?>

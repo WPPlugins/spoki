@@ -60,6 +60,77 @@
                 </p>
             </td>
         </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_color">
+					<?php _e('Color', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="color"
+                       id="fixed_support_button_color"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_color]"
+                       value="<?php echo (isset($this->options['buttons']['fixed_support_button_color']) && $this->options['buttons']['fixed_support_button_color'] !== '') ? $this->options['buttons']['fixed_support_button_color'] : '#23D366' ?>"
+                >
+                <p class="description">
+                    * <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label for="fixed_support_button_border">
+                    <b><?php _e('Border type', "spoki") ?></b>
+                </label>
+            </th>
+            <td>
+				<?php $fixed_support_button_border = isset($this->options['buttons']['fixed_support_button_border']) ? $this->options['buttons']['fixed_support_button_border'] : 'circle' ?>
+                <select name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_border]" id="fixed_support_button_border" class="regular-text">
+                    <option value="circle" <?php echo $fixed_support_button_border == 'circle' ? 'selected' : '' ?>><?php echo __('Circle', "spoki") ?></option>
+                    <option value="squared" <?php echo $fixed_support_button_border == 'squared' ? 'selected' : '' ?>><?php echo __('Squared', "spoki") ?></option>
+                    <option value="rounded" <?php echo $fixed_support_button_border == 'rounded' ? 'selected' : '' ?>><?php echo __('Rounded', "spoki") ?></option>
+                </select>
+                <p class="description">
+                    * <?php _e('Choose the button border type', "spoki"); ?>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_side_space">
+					<?php _e('Space from side', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <label>
+                    <input type="number" id="fixed_support_button_side_space"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_side_space]"
+                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_side_space']) && $this->options['buttons']['fixed_support_button_side_space'] !== '') ? $this->options['buttons']['fixed_support_button_side_space'] : '12' ?>">
+                    px
+                </label>
+                <p class="description">
+                    * <?php _e('Set the space from the left/right side of the screen', "spoki") ?>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_bottom_space">
+					<?php _e('Space from bottom', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <label>
+                    <input type="number" id="fixed_support_button_bottom_space"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_bottom_space]"
+                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_bottom_space']) && $this->options['buttons']['fixed_support_button_bottom_space'] !== '') ? $this->options['buttons']['fixed_support_button_bottom_space'] : '12' ?>">
+                    px
+                </label>
+                <p class="description">
+                    * <?php _e('Set the space from the bottom of the screen', "spoki") ?>
+                </p>
+            </td>
+        </tr>
     </table>
 	<?php submit_button(); ?>
 </div>

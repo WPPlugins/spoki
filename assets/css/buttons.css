@@ -1,82 +1,123 @@
+.spoki-button-relative * {
+    box-sizing: border-box;
+}
+
 .spoki-button-relative {
-    display: flex !important;
-    flex-direction: column !important;
-    width: auto !important;
-    margin: 4px 0 !important;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    margin: 4px 0;
+    overflow: hidden;
 }
 
 .spoki-button-relative > .spoki-button {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif !important;
-    -webkit-font-smoothing: antialiased !important;
-    background-color: #23D366 !important;
-    color: white !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: max-content !important;
-    max-width: 100% !important;
-    line-height: 100% !important;
-    text-decoration: none !important;
-    margin-bottom: 0 !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: #23D366;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    line-height: 100%;
+    text-decoration: none;
+    margin-bottom: 0;
 }
 
 .spoki-button-relative > .spoki-button .spoki-wa-icon {
-    margin: 0 2px 0 0 !important;
+    margin: 0 2px 0 0;
 }
 
 .spoki-button-relative > .spoki-button:hover {
-    opacity: 0.9 !important;
-    background-color: #23D366 !important;
+    opacity: 0.9;
+    background-color: #23D366;
 }
 
 .spoki-button-relative > .spoki-button img {
-    position: relative !important;
-    min-height: unset !important;
-    height: 12px !important;
+    position: relative;
+    min-height: unset;
+    height: 12px;
 }
 
 .spoki-button-relative > .spoki-button img + span {
-    margin-left: 6px !important;
+    margin-left: 6px;
 }
 
 .spoki-button-relative > .spoki-button span {
-    color: white !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-    line-height: 100% !important;
+    color: white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 100%;
 }
 
 .spoki-button-relative > .spoki-button.size-1 {
-    padding: 6px 12px !important;
-    font-size: 14px !important;
-    border-radius: 12px !important;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 12px;
 }
 
 .spoki-button-relative > .spoki-button.size-1 img {
-    height: 12px !important;
+    height: 12px;
 }
 
 .spoki-button-relative > .spoki-button.size-2, .spoki-button-relative > .spoki-button.size-4 {
-    padding: 8px 14px !important;
-    font-size: 12px !important;
-    border-radius: 16px !important;
+    padding: 8px 14px;
+    font-size: 12px;
+    border-radius: 16px;
 }
 
 .spoki-button-relative > .spoki-button.size-2 img, .spoki-button-relative > .spoki-button.size-4 img {
-    height: 16px !important;
+    height: 16px;
+    width: auto;
 }
 
 .spoki-button-relative > .spoki-button.size-3 {
-    padding: 12px 24px !important;
-    font-size: 18px !important;
-    border-radius: 24px !important;
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 24px;
 }
 
 .spoki-button-relative > .spoki-button.size-3 img {
-    height: 18px !important;
+    height: 18px;
 }
 
 .spoki-button-relative > .spoki-button.size-4 {
-    width: 100% !important;
+    width: 100%;
+}
+
+#spoki-fixed-btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 24px;
+    z-index: 9999;
+}
+
+#spoki-fixed-btn #spoki-chat-link {
+    display: flex;
+    background-color: #23D366;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.2);
+}
+
+#spoki-fixed-btn #spoki-chat-link:hover {
+    opacity: 0.9;
+}
+
+#spoki-fixed-btn img {
+    width: auto;
+    height: auto;
+    max-width: 32px;
+    max-height: 32px;
 }

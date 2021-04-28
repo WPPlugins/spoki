@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and Woocommerce notifications
  * Description:       Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!
- * Version:           2.0.5
+ * Version:           2.0.6
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -51,7 +51,7 @@ final class WpSpoki
 			"name" => isset($this->options['shop_name']) ? $this->options['shop_name'] : get_bloginfo('name'),
 			"url" => get_bloginfo('url'),
 			"email" => isset($this->options['email']) ? $this->options['email'] : get_bloginfo('admin_email'),
-			"language" => get_bloginfo('language'),
+			"language" => isset($this->options['language']) ? $this->options['language'] : get_bloginfo('language'),
 			"telephone" => isset($this->options['telephone']) ? $this->options['telephone'] : '',
 			"contact_link" => isset($this->options['account_info']['contact_link']) ? $this->options['account_info']['contact_link'] : null,
 		];
@@ -119,11 +119,10 @@ final class WpSpoki
 	 */
 	public function add_styles()
 	{
-		$styles = ['buttons.css'];
-
+		$styles = ['buttons'];
 		foreach ($styles as $style) {
-			echo "<style>";
-			include_once SPOKI_DIR . 'assets/css/' . $style;
+			echo "<style id='spoki-style-$style'>";
+			include SPOKI_DIR . "assets/css/$style.css";
 			echo "</style>";
 		}
 	}
@@ -429,23 +428,28 @@ final class WpSpoki
 	 */
 	public function render_buttons()
 	{
+		$has_fixed_support_button = isset($this->options['buttons']['fixed_support_button_check']) && $this->options['buttons']['fixed_support_button_check'] == 1;
+		$has_product_item_listing_button = isset($this->options['woocommerce']['product_item_listing_button_check']) && $this->options['woocommerce']['product_item_listing_button_check'] == 1;
+		$has_cart_button = isset($this->options['woocommerce']['cart_button_check']) && $this->options['woocommerce']['cart_button_check'] == 1;
+		$has_single_product_button = isset($this->options['woocommerce']['single_product_button_check']) && $this->options['woocommerce']['single_product_button_check'] == 1;
+
 		// Floating Button
-		if (isset($this->options['buttons']['fixed_support_button_check']) && $this->options['buttons']['fixed_support_button_check'] == 1) {
+		if ($has_fixed_support_button) {
 			add_action('wp_footer', array($this, 'render_floating_button'), 1);
 		}
 
 		// Product Item Listing Button
-		if (isset($this->options['woocommerce']['product_item_listing_button_check']) && $this->options['woocommerce']['product_item_listing_button_check'] == 1) {
+		if ($has_product_item_listing_button) {
 			add_action('woocommerce_after_shop_loop_item', array($this, 'render_product_item_listing_button'), 20);
 		}
 
 		// Cart Page Button
-		if (isset($this->options['woocommerce']['cart_button_check']) && $this->options['woocommerce']['cart_button_check'] == 1) {
+		if ($has_cart_button) {
 			add_action('woocommerce_after_cart_totals', array($this, 'render_cart_button'), 20);
 		}
 
 		// Single Product Page Button
-		if (isset($this->options['woocommerce']['single_product_button_check']) && $this->options['woocommerce']['single_product_button_check'] == 1) {
+		if ($has_single_product_button) {
 			$position = isset($this->options['woocommerce']['single_product_button_position']) ? $this->options['woocommerce']['single_product_button_position'] : 'after_atc';
 			switch ($position) {
 				case 'under_atc':
@@ -460,6 +464,26 @@ final class WpSpoki
 					break;
 			}
 		}
+
+		if ($has_fixed_support_button || $has_product_item_listing_button || $has_cart_button || $has_single_product_button) {
+			add_action('wp_footer', array($this, 'render_shadowed_buttons'));
+		}
+	}
+
+	/**
+	 *
+	 */
+	public function render_shadowed_buttons()
+	{
+		echo "<script>(() => Array.from(document.getElementsByClassName('spoki-shadowed-button')).forEach(el => {
+    		const content = document.importNode(el, true);
+    		const shadowRoot = el.attachShadow({mode: 'closed'});
+    		el.innerHTML = '';
+    		const style = document.createElement('style');
+    		style.innerHTML = document.getElementById('spoki-style-buttons').innerHTML.replace(/(\\r\\n|\\n|\\r)/gm, '');
+    		shadowRoot.appendChild(style);
+    		shadowRoot.appendChild(content.firstChild);
+		}))();</script>";
 	}
 
 	/**
@@ -471,22 +495,18 @@ final class WpSpoki
 			$phone = $this->options['telephone'];
 			$text = $this->options['buttons']['fixed_support_button_text'];
 			$position = $this->options['buttons']['fixed_support_button_position'] == 'Left' ? 'left' : 'right';
+			$border_type = isset($this->options['buttons']['fixed_support_button_border']) ? $this->options['buttons']['fixed_support_button_border'] : 'circle';
+			$border_radius = '50%';
+			if ($border_type == 'squared') {
+				$border_radius = '0';
+			} elseif ($border_type == 'rounded') {
+				$border_radius = '8px';
+			}
+			$color = isset($this->options['buttons']['fixed_support_button_color']) ? $this->options['buttons']['fixed_support_button_color'] : '#23D366';
+			$bottom_space = isset($this->options['buttons']['fixed_support_button_bottom_space']) ? $this->options['buttons']['fixed_support_button_bottom_space'] : '12';
+			$side_space = isset($this->options['buttons']['fixed_support_button_side_space']) ? $this->options['buttons']['fixed_support_button_side_space'] : '12';
 			$wa_link = "https://api.whatsapp.com/send/?phone=$phone&text=" . urlencode($text);
-			$shortcode = "
-				(function (w, a, z, y, s) {
-					a = w.getElementsByTagName('head')[0];
-					y = w.getElementsByTagName('body')[0];
-					z = w.createElement('style');
-					z.innerText = \"#spoki-fixed-btn{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto','Oxygen','Ubuntu','Cantarell','Fira Sans','Droid Sans','Helvetica Neue',sans-serif!important;-webkit-font-smoothing:antialiased!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;position:fixed!important;$position:12px!important;bottom:24px!important;z-index:9999!important;}#spoki-fixed-btn #spoki-chat-link{display:flex!important;background-color:#23D366!important;width:50px!important;height:50px!important;border-radius:50%!important;cursor:pointer!important;align-items:center!important;justify-content:center!important;box-shadow:0 3px 5px -1px rgba(0,0,0,0.2)!important;}#spoki-fixed-btn #spoki-chat-link:hover{opacity:0.9!important;}#spoki-fixed-btn img{width:auto!important;height:auto!important;max-width:32px!important;max-height:32px!important;}\";
-					a.appendChild(z);
-					s = w.createElement('div');
-					s.id = 'spoki-fixed-btn';
-					s.style = 'display:none';
-					s.innerHTML = '<a id=\"spoki-chat-link\" href=\"$wa_link\" target=\"_blank\"><img alt=\"WhatsApp logo\" src=\"https://app.spoki.it/static/png/whatsapp-logo-squared.png\"/></a>';
-					y.appendChild(s);
-				})(document);
-			";
-			print("<script>$shortcode</script>");
+			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' style='$position:{$side_space}px;bottom:{$bottom_space}px;'><a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;' href='$wa_link' target='_blank'><img alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/></a></div></div>";
 		}
 	}
 
@@ -505,7 +525,12 @@ final class WpSpoki
 		if (isset($this->options['woocommerce']['product_item_listing_button_text']) && !empty($this->options['woocommerce']['product_item_listing_button_text'])) {
 			$message = $this->options['woocommerce']['product_item_listing_button_text'];
 		}
-		$this->render_product_button($product, $phone, $cta, $message);
+		$color = isset($this->options['woocommerce']['product_item_listing_button_color']) ? $this->options['woocommerce']['product_item_listing_button_color'] : '#23D366';
+		$margin_top = isset($this->options['woocommerce']['product_item_listing_button_margin_top']) ? $this->options['woocommerce']['product_item_listing_button_margin_top'] : '4';
+		$margin_bottom = isset($this->options['woocommerce']['product_item_listing_button_margin_bottom']) ? $this->options['woocommerce']['product_item_listing_button_margin_bottom'] : '4';
+		$border_type = isset($this->options['woocommerce']['product_item_listing_button_border']) ? $this->options['woocommerce']['product_item_listing_button_border'] : 'rounded';
+
+		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom);
 	}
 
 	/**
@@ -523,6 +548,10 @@ final class WpSpoki
 		if (isset($this->options['woocommerce']['cart_button_text']) && !empty($this->options['woocommerce']['cart_button_text'])) {
 			$message = $this->options['woocommerce']['cart_button_text'];
 		}
+		$color = isset($this->options['woocommerce']['cart_button_color']) ? $this->options['woocommerce']['cart_button_color'] : '#23D366';
+		$margin_top = isset($this->options['woocommerce']['cart_button_margin_top']) ? $this->options['woocommerce']['cart_button_margin_top'] : '4';
+		$margin_bottom = isset($this->options['woocommerce']['cart_button_margin_bottom']) ? $this->options['woocommerce']['cart_button_margin_bottom'] : '4';
+
 		$final_message = urlencode($message);
 
 		$products = WC()->cart->get_cart();
@@ -542,7 +571,7 @@ final class WpSpoki
 		$href = "https://api.whatsapp.com/send?phone=$phone&text=$final_message";
 		$title = "$cta";
 		$class = 'button spoki-button size-4';
-		echo "<div class='spoki-button-relative'><a href='$href' target='_blank' title='$title' class='$class'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a></div>";
+		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a></div></div>";
 	}
 
 	/**
@@ -561,7 +590,12 @@ final class WpSpoki
 			$message = $this->options['woocommerce']['single_product_button_text'];
 		}
 		$position = isset($this->options['woocommerce']['single_product_button_position']) ? $this->options['woocommerce']['single_product_button_position'] : 'after_atc';
-		$this->render_product_button($product, $phone, $cta, $message, $position);
+		$color = isset($this->options['woocommerce']['single_product_button_color']) ? $this->options['woocommerce']['single_product_button_color'] : '#23D366';
+		$margin_top = isset($this->options['woocommerce']['single_product_button_margin_top']) ? $this->options['woocommerce']['single_product_button_margin_top'] : '4';
+		$margin_bottom = isset($this->options['woocommerce']['single_product_button_margin_bottom']) ? $this->options['woocommerce']['single_product_button_margin_bottom'] : '4';
+		$border_type = isset($this->options['woocommerce']['single_product_button_border']) ? $this->options['woocommerce']['single_product_button_border'] : 'rounded';
+
+		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $position);
 	}
 
 	/**
@@ -573,7 +607,7 @@ final class WpSpoki
 	 * @param $message
 	 * @param null $position
 	 */
-	public function render_product_button($product, $phone, $cta, $message, $position = null)
+	public function render_product_button($product, $phone, $cta, $message, $color = '#23D366', $border_type = 'rounded', $margin_top = '4', $margin_bottom = '4', $position = null)
 	{
 		$product_url = $product->get_permalink();
 		$product_title = $product->get_name();
@@ -587,6 +621,11 @@ final class WpSpoki
 		}
 		$price = wp_strip_all_tags(wc_price(wc_get_price_including_tax($product)));
 
+		$border_radius = '16px';
+		if ($border_type == 'squared') {
+			$border_radius = '0';
+		}
+
 		$encoded_message = urlencode($message);
 		$encoded_title = urlencode($product_title);
 		$encoded_product_url = urlencode($product_url);
@@ -595,7 +634,7 @@ final class WpSpoki
 		$href = "https://api.whatsapp.com/send?phone=$phone&text=$final_message";
 		$title = "$cta $product_title";
 
-		echo "<div class='spoki-button-relative'><a href='$href' target='_blank' title='$title' class='$class'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a></div>";
+		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px;'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a></div></div>";
 	}
 
 	/**

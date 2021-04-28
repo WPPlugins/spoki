@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and Woocommerce notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and Woocommerce notifications 2.0.5\n"
+"Project-Id-Version: Spoki - Chat Buttons and Woocommerce notifications 2.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-04-22T14:53:08+00:00\n"
+"POT-Creation-Date: 2021-04-28T15:44:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -57,24 +57,24 @@ msgstr ""
 msgid "WooCommerce"
 msgstr ""
 
-#: spoki.php:500
-#: spoki.php:555
-#: views/html-woocommerce.php:144
-#: views/html-woocommerce.php:230
+#: spoki.php:520
+#: spoki.php:584
+#: views/html-woocommerce.php:145
+#: views/html-woocommerce.php:300
 msgid "Request support on WhatsApp"
 msgstr ""
 
-#: spoki.php:504
-#: spoki.php:522
-#: spoki.php:559
-#: views/html-woocommerce.php:162
-#: views/html-woocommerce.php:248
-#: views/html-woocommerce.php:317
+#: spoki.php:524
+#: spoki.php:547
+#: spoki.php:588
+#: views/html-woocommerce.php:163
+#: views/html-woocommerce.php:318
+#: views/html-woocommerce.php:457
 msgid "Hi, I want to buy:"
 msgstr ""
 
-#: spoki.php:518
-#: views/html-woocommerce.php:299
+#: spoki.php:543
+#: views/html-woocommerce.php:439
 msgid "Order via WhatsApp"
 msgstr ""
 
@@ -139,16 +139,16 @@ msgid "Insert the fixed WhatsApp chat button on your website and receive informa
 msgstr ""
 
 #: views/html-floating-button.php:11
-#: views/html-woocommerce.php:116
-#: views/html-woocommerce.php:184
-#: views/html-woocommerce.php:271
+#: views/html-woocommerce.php:117
+#: views/html-woocommerce.php:255
+#: views/html-woocommerce.php:411
 msgid "Enable"
 msgstr ""
 
 #: views/html-floating-button.php:19
-#: views/html-woocommerce.php:125
-#: views/html-woocommerce.php:193
-#: views/html-woocommerce.php:280
+#: views/html-woocommerce.php:126
+#: views/html-woocommerce.php:264
+#: views/html-woocommerce.php:420
 msgid "Enable the button"
 msgstr ""
 
@@ -157,9 +157,9 @@ msgid "If you enable the chat button you make it visible on all pages of the sit
 msgstr ""
 
 #: views/html-floating-button.php:28
-#: views/html-woocommerce.php:154
-#: views/html-woocommerce.php:240
-#: views/html-woocommerce.php:309
+#: views/html-woocommerce.php:155
+#: views/html-woocommerce.php:310
+#: views/html-woocommerce.php:449
 msgid "Customer Message"
 msgstr ""
 
@@ -185,6 +185,68 @@ msgstr ""
 
 #: views/html-floating-button.php:59
 msgid "Select where to display the button on the screen"
+msgstr ""
+
+#: views/html-floating-button.php:66
+#: views/html-woocommerce.php:172
+#: views/html-woocommerce.php:328
+#: views/html-woocommerce.php:466
+msgid "Color"
+msgstr ""
+
+#: views/html-floating-button.php:76
+#: views/html-woocommerce.php:182
+#: views/html-woocommerce.php:338
+#: views/html-woocommerce.php:476
+msgid "Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)"
+msgstr ""
+
+#: views/html-floating-button.php:83
+#: views/html-woocommerce.php:189
+#: views/html-woocommerce.php:345
+#: views/html-woocommerce.php:483
+msgid "Border type"
+msgstr ""
+
+#: views/html-floating-button.php:89
+msgid "Circle"
+msgstr ""
+
+#: views/html-floating-button.php:90
+#: views/html-woocommerce.php:196
+#: views/html-woocommerce.php:352
+#: views/html-woocommerce.php:490
+msgid "Squared"
+msgstr ""
+
+#: views/html-floating-button.php:91
+#: views/html-woocommerce.php:195
+#: views/html-woocommerce.php:351
+#: views/html-woocommerce.php:489
+msgid "Rounded"
+msgstr ""
+
+#: views/html-floating-button.php:94
+#: views/html-woocommerce.php:199
+#: views/html-woocommerce.php:355
+#: views/html-woocommerce.php:493
+msgid "Choose the button border type"
+msgstr ""
+
+#: views/html-floating-button.php:101
+msgid "Space from side"
+msgstr ""
+
+#: views/html-floating-button.php:112
+msgid "Set the space from the left/right side of the screen"
+msgstr ""
+
+#: views/html-floating-button.php:119
+msgid "Space from bottom"
+msgstr ""
+
+#: views/html-floating-button.php:130
+msgid "Set the space from the bottom of the screen"
 msgstr ""
 
 #: views/html-onboarding.php:9
@@ -230,22 +292,22 @@ msgid "We will send you your configuration keys to this email."
 msgstr ""
 
 #: views/html-onboarding.php:107
-#: views/html-settings.php:276
+#: views/html-settings.php:294
 msgid "I accept"
 msgstr ""
 
 #: views/html-onboarding.php:108
-#: views/html-settings.php:277
+#: views/html-settings.php:295
 msgid "general terms and conditions"
 msgstr ""
 
 #: views/html-onboarding.php:109
-#: views/html-settings.php:278
+#: views/html-settings.php:296
 msgid "for using the Spoki service and the"
 msgstr ""
 
 #: views/html-onboarding.php:110
-#: views/html-settings.php:279
+#: views/html-settings.php:297
 msgid "privacy policy"
 msgstr ""
 
@@ -282,102 +344,122 @@ msgid "Your customers will send messages to this WhatsApp number"
 msgstr ""
 
 #: views/html-settings.php:79
-msgid "Contact link"
+msgid "Language"
 msgstr ""
 
 #: views/html-settings.php:85
-msgid "Reply to the WhatsApp telephone"
+msgid "English"
 msgstr ""
 
-#: views/html-settings.php:89
-msgid "Enter a link where your customers can contact you after receiving the notification message. This link will come at the end of each WooCommerce notification message"
+#: views/html-settings.php:86
+msgid "Italian"
 msgstr ""
 
-#: views/html-settings.php:96
-msgid "Spoki keys"
+#: views/html-settings.php:87
+msgid "Spanish"
+msgstr ""
+
+#: views/html-settings.php:90
+msgid "Choose the language of the WooCommerce messages to send to customers"
 msgstr ""
 
 #: views/html-settings.php:97
+msgid "Contact link"
+msgstr ""
+
+#: views/html-settings.php:103
+msgid "Reply to the WhatsApp telephone"
+msgstr ""
+
+#: views/html-settings.php:107
+msgid "Enter a link where your customers can contact you after receiving the notification message. This link will come at the end of each WooCommerce notification message"
+msgstr ""
+
+#: views/html-settings.php:114
+msgid "Spoki keys"
+msgstr ""
+
+#: views/html-settings.php:115
 msgid "Enter here the keys we emailed you to send automatic notifications with WooCommerce."
 msgstr ""
 
-#: views/html-settings.php:100
+#: views/html-settings.php:118
 msgid "Current Spoki Plan"
 msgstr ""
 
-#: views/html-settings.php:106
+#: views/html-settings.php:124
 msgid "Change plan"
 msgstr ""
 
-#: views/html-settings.php:108
+#: views/html-settings.php:126
 msgid "There is no associated Spoki plan.<br/>If you already have a Spoki account insert your Spoki keys below, if not"
 msgstr ""
 
-#: views/html-settings.php:109
+#: views/html-settings.php:127
 msgid "enable Spoki Free"
 msgstr ""
 
-#: views/html-settings.php:116
+#: views/html-settings.php:134
 msgid "Spoki Delivery URL"
 msgstr ""
 
-#: views/html-settings.php:122
+#: views/html-settings.php:140
 msgid "Spoki Secret"
 msgstr ""
 
-#: views/html-settings.php:126
+#: views/html-settings.php:144
 msgid "Valid keys!"
 msgstr ""
 
-#: views/html-settings.php:128
+#: views/html-settings.php:146
 msgid "Invalid keys"
 msgstr ""
 
-#: views/html-settings.php:135
+#: views/html-settings.php:153
 msgid "Billing data"
 msgstr ""
 
-#: views/html-settings.php:136
+#: views/html-settings.php:154
 msgid "If you have a Spoki subscription plan we will send you an invoice with these billing data."
 msgstr ""
 
-#: views/html-settings.php:141
+#: views/html-settings.php:159
 msgid "VAT Name"
 msgstr ""
 
-#: views/html-settings.php:154
+#: views/html-settings.php:172
 msgid "Address"
 msgstr ""
 
-#: views/html-settings.php:167
+#: views/html-settings.php:185
 msgid "Zip Code"
 msgstr ""
 
-#: views/html-settings.php:180
+#: views/html-settings.php:198
 msgid "City"
 msgstr ""
 
-#: views/html-settings.php:193
+#: views/html-settings.php:211
 msgid "Province"
 msgstr ""
 
-#: views/html-settings.php:206
+#: views/html-settings.php:224
 msgid "Country"
 msgstr ""
 
-#: views/html-settings.php:219
+#: views/html-settings.php:237
 msgid "VAT Number"
 msgstr ""
 
-#: views/html-settings.php:232
+#: views/html-settings.php:250
 msgid "Fiscal Code"
 msgstr ""
 
-#: views/html-settings.php:245
+#: views/html-settings.php:263
 msgid "PEC"
 msgstr ""
 
-#: views/html-settings.php:258
+#: views/html-settings.php:276
 msgid "SID"
 msgstr ""
 
@@ -420,7 +502,7 @@ msgid ""
 msgstr ""
 
 #: views/html-woocommerce.php:9
-#: views/html-woocommerce.php:329
+#: views/html-woocommerce.php:539
 msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
 msgstr ""
 
@@ -430,17 +512,17 @@ msgid "Order status"
 msgstr ""
 
 #: views/html-woocommerce.php:18
-#: views/html-woocommerce.php:107
+#: views/html-woocommerce.php:108
 msgid "Shop page"
 msgstr ""
 
 #: views/html-woocommerce.php:19
-#: views/html-woocommerce.php:175
+#: views/html-woocommerce.php:246
 msgid "Product page"
 msgstr ""
 
 #: views/html-woocommerce.php:20
-#: views/html-woocommerce.php:262
+#: views/html-woocommerce.php:402
 msgid "Cart page"
 msgstr ""
 
@@ -484,67 +566,91 @@ msgstr ""
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been shipped! 🚀 Here the shipping info: [SHIPPING_INFO] Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr ""
 
-#: views/html-woocommerce.php:83
+#: views/html-woocommerce.php:84
 msgid "All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!"
 msgstr ""
 
-#: views/html-woocommerce.php:108
+#: views/html-woocommerce.php:109
 msgid "Add a WhatsApp button for every product in the shop page."
 msgstr ""
 
-#: views/html-woocommerce.php:128
+#: views/html-woocommerce.php:129
 msgid "If you enable the chat button, you make it visible in the product list"
 msgstr ""
 
-#: views/html-woocommerce.php:135
-#: views/html-woocommerce.php:221
-#: views/html-woocommerce.php:290
+#: views/html-woocommerce.php:136
+#: views/html-woocommerce.php:291
+#: views/html-woocommerce.php:430
 msgid "Button text (CTA)"
 msgstr ""
 
-#: views/html-woocommerce.php:147
-#: views/html-woocommerce.php:233
-#: views/html-woocommerce.php:302
+#: views/html-woocommerce.php:148
+#: views/html-woocommerce.php:303
+#: views/html-woocommerce.php:442
 msgid "Enter the text visible on the button"
 msgstr ""
 
-#: views/html-woocommerce.php:164
+#: views/html-woocommerce.php:165
 msgid "Preset message in chat that the customer can send via a button to request product information"
 msgstr ""
 
-#: views/html-woocommerce.php:176
+#: views/html-woocommerce.php:206
+#: views/html-woocommerce.php:362
+#: views/html-woocommerce.php:500
+msgid "Spece before button"
+msgstr ""
+
+#: views/html-woocommerce.php:217
+#: views/html-woocommerce.php:373
+#: views/html-woocommerce.php:511
+msgid "Set the margin top value of the button"
+msgstr ""
+
+#: views/html-woocommerce.php:224
+#: views/html-woocommerce.php:380
+#: views/html-woocommerce.php:518
+msgid "Space after button"
+msgstr ""
+
+#: views/html-woocommerce.php:235
+#: views/html-woocommerce.php:391
+#: views/html-woocommerce.php:529
+msgid "Set the margin bottom value of the button"
+msgstr ""
+
+#: views/html-woocommerce.php:247
 msgid "Add the WhatsApp button on the product detail page."
 msgstr ""
 
-#: views/html-woocommerce.php:196
+#: views/html-woocommerce.php:267
 msgid "If you enable the chat button you make it visible in the product detail"
 msgstr ""
 
-#: views/html-woocommerce.php:203
+#: views/html-woocommerce.php:274
 msgid "Button position"
 msgstr ""
 
-#: views/html-woocommerce.php:209
+#: views/html-woocommerce.php:280
 msgid "After Add to Cart Button"
 msgstr ""
 
-#: views/html-woocommerce.php:211
+#: views/html-woocommerce.php:281
 msgid "After Short Description"
 msgstr ""
 
-#: views/html-woocommerce.php:214
+#: views/html-woocommerce.php:284
 msgid "Choose where to insert the chat button"
 msgstr ""
 
-#: views/html-woocommerce.php:251
-#: views/html-woocommerce.php:319
+#: views/html-woocommerce.php:321
+#: views/html-woocommerce.php:459
 msgid "The customer will send you the following message via WhatsApp whenever press on this button"
 msgstr ""
 
-#: views/html-woocommerce.php:263
+#: views/html-woocommerce.php:403
 msgid "Add a WhatsApp button in the cart page."
 msgstr ""
 
-#: views/html-woocommerce.php:283
+#: views/html-woocommerce.php:423
 msgid "If you enable the chat button you make it visible in the cart page"
 msgstr ""

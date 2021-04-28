@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, whatsapp business, whatsapp notification, click to 
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,7 +124,25 @@ If your customers click on the fixed chat button on your site, they will send a 
 3. Select the order status messages you want to send to your customers.
 4. Spoki will automatically communicate with WooCommerce and, based on the status of the order, will send the message to your customer with its number. The message will contain the number of the order placed, the name of the store and the references of the store in case of a request for support.
 
+== Screenshots ==
+
+1. WhatsApp floating button in website
+2. WhatsApp buttons in shop page
+3. WhatsApp button in product page
+4. WhatsApp button in cart page
+5. WhatsApp floating button settings in admin
+6. WhatsApp order status settings in admin
+7. WhatsApp shop page buttons settings in admin
+8. WhatsApp product page button settings in admin
+9. WhatsApp cart page button settings in admin
+
 == Changelog ==
+
+= 2.0.6 - 2021-04-28 =
+* Customize chat buttons (color, position, border, margin)
+* Shadowed buttons to prevent ui conflicts with themes
+* Select the language for the WooCommerce messages
+* Added Screenshots of the Website & Admin
 
 = 2.0.5 - 2021-04-22 =
 * Updated plugin Title and Description
