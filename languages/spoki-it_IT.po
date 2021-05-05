@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.0.6\n"
+"Project-Id-Version: Spoki 2.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-04-28T15:40:39+00:00\n"
-"PO-Revision-Date: 2021-04-28 17:40+0200\n"
+"POT-Creation-Date: 2021-05-05T15:41:20+00:00\n"
+"PO-Revision-Date: 2021-05-05 17:42+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -56,15 +56,19 @@ msgstr "Pulsante Fisso"
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: spoki.php:520 spoki.php:584 views/html-woocommerce.php:145 views/html-woocommerce.php:300
+#: includes/page-setup.php:52
+msgid "Feedback"
+msgstr "Feedback"
+
+#: spoki.php:541 spoki.php:612 views/html-woocommerce.php:145 views/html-woocommerce.php:300
 msgid "Request support on WhatsApp"
 msgstr "Richiedi assistenza su WhatsApp"
 
-#: spoki.php:524 spoki.php:547 spoki.php:588 views/html-woocommerce.php:163 views/html-woocommerce.php:318 views/html-woocommerce.php:457
+#: spoki.php:545 spoki.php:568 spoki.php:616 views/html-woocommerce.php:163 views/html-woocommerce.php:318 views/html-woocommerce.php:457
 msgid "Hi, I want to buy:"
 msgstr "Salve, vorrei acquistare:"
 
-#: spoki.php:543 views/html-woocommerce.php:439
+#: spoki.php:564 views/html-woocommerce.php:439
 msgid "Order via WhatsApp"
 msgstr "Ordina su WhatsApp"
 
@@ -245,19 +249,19 @@ msgstr "Email"
 msgid "We will send you your configuration keys to this email."
 msgstr "Ti invieremo le tue chiavi di configurazione a questa email."
 
-#: views/html-onboarding.php:107 views/html-settings.php:294
+#: views/html-onboarding.php:107 views/html-settings.php:295
 msgid "I accept"
 msgstr "Accetto"
 
-#: views/html-onboarding.php:108 views/html-settings.php:295
+#: views/html-onboarding.php:108 views/html-settings.php:296
 msgid "general terms and conditions"
 msgstr "i termini e condizioni generali"
 
-#: views/html-onboarding.php:109 views/html-settings.php:296
+#: views/html-onboarding.php:109 views/html-settings.php:297
 msgid "for using the Spoki service and the"
 msgstr "per l’utilizzo del servizio Spoki e la"
 
-#: views/html-onboarding.php:110 views/html-settings.php:297
+#: views/html-onboarding.php:110 views/html-settings.php:298
 msgid "privacy policy"
 msgstr "privacy policy"
 
@@ -309,107 +313,111 @@ msgstr "Italiano"
 msgid "Spanish"
 msgstr "Spagnolo"
 
-#: views/html-settings.php:90
+#: views/html-settings.php:88
+msgid "Portuguese"
+msgstr "Portoghese"
+
+#: views/html-settings.php:91
 msgid "Choose the language of the WooCommerce messages to send to customers"
 msgstr "Scegli la lingua dei messaggi WooCommerce da mandare ai clienti"
 
-#: views/html-settings.php:97
+#: views/html-settings.php:98
 msgid "Contact link"
 msgstr "Link di contatto"
 
-#: views/html-settings.php:103
+#: views/html-settings.php:104
 msgid "Reply to the WhatsApp telephone"
 msgstr "Rispondi al telefono WhatsApp"
 
-#: views/html-settings.php:107
+#: views/html-settings.php:108
 msgid "Enter a link where your customers can contact you after receiving the notification message. This link will come at the end of each WooCommerce notification message"
 msgstr "Inserisci qui un link dove i tuoi clienti possono contattarti dopo aver ricevuto il messaggio di notifica. Questo link verrà alla fine di ogni messaggio di notifica di WooCommerce"
 
-#: views/html-settings.php:114
+#: views/html-settings.php:115
 msgid "Spoki keys"
 msgstr "Chiavi Spoki"
 
-#: views/html-settings.php:115
+#: views/html-settings.php:116
 msgid "Enter here the keys we emailed you to send automatic notifications with WooCommerce."
 msgstr "Inserisci qui le chiavi che ti abbiamo inviato tramite email inviare notifiche automatiche con WooCommerce."
 
-#: views/html-settings.php:118
+#: views/html-settings.php:119
 msgid "Current Spoki Plan"
 msgstr "Piano Spoki corrente"
 
-#: views/html-settings.php:124
+#: views/html-settings.php:125
 msgid "Change plan"
 msgstr "Cambia piano"
 
-#: views/html-settings.php:126
+#: views/html-settings.php:127
 msgid "There is no associated Spoki plan.<br/>If you already have a Spoki account insert your Spoki keys below, if not"
 msgstr "Non esiste un piano Spoki associato. <br/>Se hai già un account Spoki inserisci le tue chiavi Spoki di seguito, in caso contrario"
 
-#: views/html-settings.php:127
+#: views/html-settings.php:128
 msgid "enable Spoki Free"
 msgstr "abilita Spoki Free"
 
-#: views/html-settings.php:134
+#: views/html-settings.php:135
 msgid "Spoki Delivery URL"
 msgstr "Spoki Delivery URL"
 
-#: views/html-settings.php:140
+#: views/html-settings.php:141
 msgid "Spoki Secret"
 msgstr "Spoki Secret"
 
-#: views/html-settings.php:144
+#: views/html-settings.php:145
 msgid "Valid keys!"
 msgstr "Chiavi valide!"
 
-#: views/html-settings.php:146
+#: views/html-settings.php:147
 msgid "Invalid keys"
 msgstr "Chiavi non valide"
 
-#: views/html-settings.php:153
+#: views/html-settings.php:154
 msgid "Billing data"
 msgstr "Dati di fatturazione"
 
-#: views/html-settings.php:154
+#: views/html-settings.php:155
 msgid "If you have a Spoki subscription plan we will send you an invoice with these billing data."
 msgstr "Se hai un piano di abbonamento Spoki ti invieremo una fattura con questi dati di fatturazione."
 
-#: views/html-settings.php:159
+#: views/html-settings.php:160
 msgid "VAT Name"
 msgstr "Ragione Sociale"
 
-#: views/html-settings.php:172
+#: views/html-settings.php:173
 msgid "Address"
 msgstr "Indirizzo"
 
-#: views/html-settings.php:185
+#: views/html-settings.php:186
 msgid "Zip Code"
 msgstr "Cap"
 
-#: views/html-settings.php:198
+#: views/html-settings.php:199
 msgid "City"
 msgstr "Città"
 
-#: views/html-settings.php:211
+#: views/html-settings.php:212
 msgid "Province"
 msgstr "Provincia"
 
-#: views/html-settings.php:224
+#: views/html-settings.php:225
 msgid "Country"
 msgstr "Nazione"
 
-#: views/html-settings.php:237
+#: views/html-settings.php:238
 msgid "VAT Number"
 msgstr "Partita IVA"
 
-#: views/html-settings.php:250
+#: views/html-settings.php:251
 msgid "Fiscal Code"
 msgstr "Codice Fiscale"
 
-#: views/html-settings.php:263
+#: views/html-settings.php:264
 msgid "PEC"
 msgstr "PEC"
 
-#: views/html-settings.php:276
+#: views/html-settings.php:277
 msgid "SID"
 msgstr "SID"
 

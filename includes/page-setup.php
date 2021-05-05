@@ -45,4 +45,11 @@ $has_telephone = isset($this->options['telephone']) && $this->options['telephone
 		require_once SPOKI_DIR . 'views/html-settings.php';
 		?>
     </form>
+
+    <div id="spoki-feedback">
+        <a href="https://wordpress.org/support/plugin/spoki/reviews/#new-post" target="_blank">
+            <img src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/logo.svg' ?>" alt="spoki logo">
+            <?php _e('Feedback', "spoki") ?>
+        </a>
+    </div>
 </div>

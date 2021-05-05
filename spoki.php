@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and Woocommerce notifications
  * Description:       Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!
- * Version:           2.0.6
+ * Version:           2.0.7
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -13,6 +13,14 @@
 define('SPOKI_DIR', plugin_dir_path(__FILE__));
 include_once SPOKI_DIR . 'includes/constants.php';
 include_once SPOKI_DIR . 'includes/spoki-functions.php';
+
+add_filter( 'cron_schedules', 'add_cron_interval' );
+function add_cron_interval( $schedules ) {
+	$schedules['every_day'] = array(
+		'interval' => 86400,
+		'display'  => esc_html__( 'Every day' ), );
+	return $schedules;
+}
 
 $spoki = Spoki();
 
@@ -62,6 +70,12 @@ final class WpSpoki
 		add_action('wp_enqueue_scripts', array($this, 'add_styles'));
 		add_action('admin_enqueue_scripts', array($this, 'add_admin_styles'));
 		add_action('updated_option', array($this, 'on_option_added'), 10, 3);
+		add_action( 'spoki_cron_hook', array($this, 'check_secret_status') );
+
+		if ( !wp_next_scheduled( 'spoki_cron_hook' ) ) {
+			$this->check_secret_status();
+			wp_schedule_event( time(), 'every_day', 'spoki_cron_hook' );
+		}
 
 		$this->includes();
 		$this->handle_woocommerce();
@@ -179,6 +193,12 @@ final class WpSpoki
 						"secret" => $response['secret'],
 						"delivery_url" => $response['delivery_url'],
 						"onboarding" => null,
+						"woocommerce" => [
+							"order_created" => 1,
+							"order_updated" => 1,
+							"order_deleted" => 1,
+							"order_note_added" => 1,
+						],
 					]);
 					$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=' . urlencode('WooCommerce'));
 					header("Location: {$url}");
@@ -410,7 +430,8 @@ final class WpSpoki
 	 */
 	public function check_spoki_status()
 	{
-		$request_params = array("headers" => array("Authorization" => $this->options['secret'], "language" => $this->shop['language']));
+		$secret = isset($this->options['secret']) ? $this->options['secret'] : null;
+		$request_params = array("headers" => array("Authorization" => $secret, "language" => $this->shop['language']));
 		$response = wp_remote_get($this->api_status, $request_params);
 		return $response;
 	}
@@ -571,7 +592,14 @@ final class WpSpoki
 		$href = "https://api.whatsapp.com/send?phone=$phone&text=$final_message";
 		$title = "$cta";
 		$class = 'button spoki-button size-4';
-		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a></div></div>";
+		$border_type = isset($this->options['woocommerce']['cart_button_border']) ? $this->options['woocommerce']['cart_button_border'] : 'rounded';
+
+		$border_radius = '16px';
+		if ($border_type == 'squared') {
+			$border_radius = '0';
+		}
+
+		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius'><img class='spoki-wa-icon' alt='WhatsApp logo' src='https://app.spoki.it/static/png/whatsapp-logo-squared.png'/><span>$cta</span></a></div></div>";
 	}
 
 	/**
@@ -665,15 +693,32 @@ final class WpSpoki
 	private function update_options($current_options, $new_options)
 	{
 		$c_options = is_string($current_options) ? [] : $current_options;
+		if (isset($new_options["woocommerce"])) {
+			$woocommerce = array_merge($c_options["woocommerce"], $new_options["woocommerce"]);
+			$new_options["woocommerce"] = $woocommerce;
+		}
 		update_option(SPOKI_OPTIONS, array_merge($c_options, $new_options));
 		$this->options = get_option(SPOKI_OPTIONS);
 	}
 
 	/**
+	 * Check the secret status periodically
+	 */
+	public function check_secret_status()
+	{
+		$this->fetch_secret_status(true);
+	}
+
+	/**
 	 * Fetch the status of the Spoki keys
 	 */
-	public function fetch_secret_status()
+	public function fetch_secret_status($force_checking = false)
 	{
+		$response = null;
+		if ($force_checking) {
+			$response = $this->check_spoki_status();
+		}
+
 		if (!isset($this->options['secret']) || $this->options['secret'] == '' || !isset($this->options['delivery_url']) || $this->options['delivery_url'] == '') {
 			$this->update_options(get_option(SPOKI_OPTIONS), ["secret_status" => [
 				'secret' => isset($this->options['secret']) ? $this->options['secret'] : '',
@@ -682,7 +727,9 @@ final class WpSpoki
 				'message' => ''
 			]]);
 		} else if (!isset($this->options['secret_status']) || $this->options['secret_status']['code'] != 200 || $this->options['secret'] != $this->options['secret_status']['secret'] || $this->options['delivery_url'] != $this->options['secret_status']['delivery_url']) {
-			$response = $this->check_spoki_status();
+			if (!$force_checking) {
+				$response = $this->check_spoki_status();
+			}
 			$this->update_options(get_option(SPOKI_OPTIONS), ["secret_status" => [
 				'secret' => isset($this->options['secret']) ? $this->options['secret'] : '',
 				'delivery_url' => isset($this->options['delivery_url']) ? $this->options['delivery_url'] : '',
@@ -692,3 +739,14 @@ final class WpSpoki
 		}
 	}
 }
+
+/**
+ * Executed on deactivation of the plugin
+ */
+function spoki_deactivation()
+{
+	//	delete_option(SPOKI_OPTIONS);
+	$timestamp = wp_next_scheduled( 'spoki_cron_hook' );
+	wp_unschedule_event( $timestamp, 'spoki_cron_hook' );
+}
+register_deactivation_hook( __FILE__, 'spoki_deactivation' );

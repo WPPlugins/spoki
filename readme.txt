@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, whatsapp business, whatsapp notification, click to 
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,6 +137,13 @@ If your customers click on the fixed chat button on your site, they will send a 
 9. WhatsApp cart page button settings in admin
 
 == Changelog ==
+
+= 2.0.7 - 2021-05-05 =
+* Fixed border style of cart button
+* Added Spanish locales
+* Added Portuguese as supported language for WooCommerce messages
+* Added cron to check status of keys
+* Added Feedback badge
 
 = 2.0.6 - 2021-04-28 =
 * Customize chat buttons (color, position, border, margin)

@@ -80,11 +80,24 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
                 </label>
             </th>
             <td>
-				<?php $language = Spoki()->shop['language'] ?>
+				<?php
+                $language = Spoki()->shop['language'];
+				function startsWith ($string, $startString)
+				{
+					$len = strlen($startString);
+					return (substr($string, 0, $len) === $startString);
+				}
+
+				$is_spanish = startsWith($language, 'es');
+				$is_italian = startsWith($language, 'it');
+				$is_portoguese = startsWith($language, 'pt');
+				$is_english = !$is_italian && !$is_spanish && !$is_portoguese;
+                ?>
                 <select name="<?php echo SPOKI_OPTIONS ?>[language]" id="language" class="regular-text">
-                    <option value="en-EN" <?php echo $language != 'it-IT' and $language != 'es-ES' ? 'selected' : '' ?>><?php echo __('English', "spoki") ?></option>
-                    <option value="it-IT" <?php echo $language == 'it-IT' ? 'selected' : '' ?>><?php echo __('Italian', "spoki") ?></option>
-                    <option value="es-ES" <?php echo $language == 'es-ES' ? 'selected' : '' ?>><?php echo __('Spanish', "spoki") ?></option>
+                    <option value="en-EN" <?php echo $is_english ? 'selected' : '' ?>><?php echo __('English', "spoki") ?></option>
+                    <option value="it-IT" <?php echo $is_italian ? 'selected' : '' ?>><?php echo __('Italian', "spoki") ?></option>
+                    <option value="es-ES" <?php echo $is_spanish ? 'selected' : '' ?>><?php echo __('Spanish', "spoki") ?></option>
+                    <option value="pt-PT" <?php echo $is_portoguese ? 'selected' : '' ?>><?php echo __('Portuguese', "spoki") ?></option>
                 </select>
                 <p class="description">
                     * <?php _e('Choose the language of the WooCommerce messages to send to customers', "spoki"); ?>
