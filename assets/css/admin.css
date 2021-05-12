@@ -22,7 +22,6 @@
 .spoki-admin img.example {
     height: 100px;
     max-width: 100%;
-    border-radius: 6px;
     margin-top: 0.5em;
     border: 1px solid #c3c4c7;
     object-fit: cover;
@@ -30,17 +29,69 @@
 
 .spoki-admin .cover-image {
     max-width: 100%;
-    border-radius: 8px;
-    max-height: 30vh;
+    max-height: 35vh;
+    object-fit: cover;
 }
 
-#spoki-feedback {
+.spoki-admin code {
+    line-height: 21px;
+}
+
+.spoki-admin .notifications-status-message {
+    background-color: #16D46D;
+    padding: 8px 16px;
+    margin: 2rem 0 0.5rem;
+    box-shadow: 0 1px 1px #0000000a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.spoki-admin .notifications-status-message p {
+    margin: 0;
+    color: black;
+    font-weight: 500;
+    text-align: center;
+}
+
+.spoki-admin .notifications-status-message a {
+    font-weight: normal;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    text-decoration: underline;
+}
+
+.spoki-admin .notifications-status-message.bg-danger {
+    background-color: #d63638;
+}
+
+.spoki-admin .notifications-status-message.bg-danger p {
+    color: white;
+    font-weight: normal;
+}
+
+.spoki-admin .notifications-status-message.bg-danger a {
+    color: white;
+    font-weight: normal;
+}
+
+#spoki-feedback, #spoki-support {
     position: fixed;
     bottom: 0;
     background-color: #16D46D;
     padding: 6px 16px;
-    right: 30px;
+    right: 15px;
+    height: 28px;
+    box-sizing: border-box;
     z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#spoki-support {
+    right: 145px;
+    background-color: #C3AAE2;
 }
 
 #spoki-feedback img {
@@ -48,7 +99,12 @@
     margin-right: 5px;
 }
 
-#spoki-feedback a {
+#spoki-support img {
+    margin-right: 5px;
+    height: 11px;
+}
+
+#spoki-feedback a, #spoki-support a {
     color: black;
     font-weight: 500;
     text-decoration: none;
@@ -58,6 +114,11 @@
     align-items: center;
 }
 
-#spoki-feedback a:hover {
+#spoki-support a {
+    color: white;
+    font-weight: normal;
+}
+
+#spoki-feedback a:hover, #spoki-support a:hover {
     opacity: 0.75;
 }

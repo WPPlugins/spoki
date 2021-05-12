@@ -1,10 +1,10 @@
-=== Spoki - Chat Buttons and Woocommerce notifications ===
+=== Spoki - Chat Buttons and WooCommerce notifications ===
 Contributors: reddoak
 Tags: whatsapp, woocommerce, whatsapp business, whatsapp notification, click to chat, chat button, woo commerce, whatsapp api, bottom chat, whatsapp automation, woocommerce whatsapp, whatsapp support chat
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.7
+Stable tag: 2.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,25 +16,25 @@ Add WhatsApp chat button on your website and send WooCommerce status order notif
 
 ## With Spoki you can:
 
- - 🖥 Insert the Fixed Whatsapp Chat Button on your website
- - 🛍 Insert the Whatsapp Chat Button For WooCommerce
- - 💬 Send WooCommerce notifications via WhatsApp to your customers
+ - 🖥 Insert the Whatsapp Floating Button on your website
+ - 🛍 Insert Whatsapp Chat Buttons For WooCommerce (Shop page, Product page, Cart page)
+ - 💬 Send multilanguage WooCommerce notifications via WhatsApp to your customers
 
-[Demo](https://woocommerce.spoki.it/) | [What is Spoki?](https://spoki.it/spoki-flex/) | [Support](https://api.whatsapp.com/send/?phone=447782375016&text=Ciao%20Spoki,%20vorrei%20avere%20maggiori%20informazioni%20su%20Spoki%20Flex.%20Grazie%20:%29)
+[Demo](https://woocommerce.spoki.it/) | [What is Spoki?](https://spoki.it/spoki-flex/) | [Support](https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20info%20about%20Spoki%20Plugin.%20Grazie%20:%29)
 
 ## 🚀 The advantages of using Spoki in your Business
 
 Spoki gives you the ability to:
 
-- communicate quickly and directly with your customers via WhatsApp
-- be on the most used communication channel in the world
-- achieve a competitive advantage over your competitors who use less user friendly communication channels
-- insert different chat buttons within your site
-- make your customer's shopping experience more immersive and engaging
-- save compared to sending traditional messages (SMS)
-- reach message open rates close to 100%
-- interact more easily with your customers
-- no account activation costs
+- Communicate quickly and directly with your customers via WhatsApp
+- Be on the most used communication channel in the world
+- Achieve a competitive advantage over your competitors who use less user friendly communication channels
+- Insert different chat buttons within your site
+- Make your customer's shopping experience more immersive and engaging
+- Use a more efficient communication channel than traditional ones (SMS, Email, ...)
+- Reach message open rates close to 100%
+- Interact more easily with your customers
+- No account activation costs
 
 ## 💬 Insert chat buttons
 💬 You can install fixed WhatsApp chat buttons on your website, on the product page and in the product list, thus encouraging interaction with the user in specific moments of their purchase journey.
@@ -66,6 +66,13 @@ Spoki gives you the ability to:
 ➡️ When a user sends you a message (which you will receive on your personal number) you will also receive the link of the page and the product code, so you always have the situation under control.
 
 *ex. "Hello I would like to know the delivery times on this product [Link] and [Product identification ID]"*
+
+### 🛒 WHATSAPP CART BUTTON
+Add WhatsApp button on cart page and increase your sales!
+➡️ You can insert a WhatsApp button in the cart page
+➡️ When a user sends you a message (which you will receive on your personal number) you will receive the products code, products name, quantity, price and link.,
+
+*ex. "Hello I would like to know the delivery times on this product [Product Name, ID, Price, Quantity, Link]"*
 
 ## 💬 Send WooCommerce notifications via WhatsApp
 With the Spoki Plugin you can send order status notifications to your customers on WhatsApp!
@@ -104,13 +111,15 @@ You will not be charged any account activation fees to use Spoki
 ✔️ Activate the WhatsApp chat buttons
 
 ## Why choose Spoki 🤩
-- Use of the official WhatsApp API
+- Receive messages on your WhatsApp number
+- Use Official WhatsApp APIs
 - Ready to use (configurable in less than 1 minute)
-- Free fixed chat button
+- Free WhatsApp floating button
 - WooCommerce buttons
-- Customizable messages and CTA chat buttons
-- Automatic order update WhatsApp notification
-- Unlimited messages to contacts
+- Customize messages and CTA
+- Send order status notifications automatically via WhatsApp
+- Send unlimited messages to your customers
+- Multilanguage notifications
 - 100% compatible with WooCommerce
 
 ## FAQ ❓
@@ -137,6 +146,15 @@ If your customers click on the fixed chat button on your site, they will send a 
 9. WhatsApp cart page button settings in admin
 
 == Changelog ==
+
+= 2.0.8 - 2021-05-12 =
+* Hide WooCommerce checkout button in the cart page
+* Change notifications language in order status tab
+* Redirect to settings page after plugin activation
+* Added example screenshot in the order status page
+* Banner to Activate/Deactivate all status notifications
+* Link to suggest messages for unsupported languages
+* Support badge
 
 = 2.0.7 - 2021-05-05 =
 * Fixed border style of cart button

@@ -1,8 +1,8 @@
 <?php
 /* @wordpress-plugin
- * Plugin Name:       Spoki - Chat Buttons and Woocommerce notifications
+ * Plugin Name:       Spoki - Chat Buttons and WooCommerce notifications
  * Description:       Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!
- * Version:           2.0.7
+ * Version:           2.0.8
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -254,6 +254,10 @@ final class WpSpoki
 				if (isset($this->options['woocommerce']['order_note_added']) && $this->options['woocommerce']['order_note_added'] == 1) {
 					add_action('woocommerce_order_note_added', array($this, 'send_woocommerce_note_alert'), 10, 2);
 				}
+
+				if (isset($this->options['woocommerce']['cart_button_hide_checkout_button_check']) && $this->options['woocommerce']['cart_button_hide_checkout_button_check'] == 1) {
+					add_action('woocommerce_proceed_to_checkout', array($this, 'disable_checkout_button'), 1);
+				}
 			}
 		}
 		$this->fetch_secret_status();
@@ -489,6 +493,10 @@ final class WpSpoki
 		if ($has_fixed_support_button || $has_product_item_listing_button || $has_cart_button || $has_single_product_button) {
 			add_action('wp_footer', array($this, 'render_shadowed_buttons'));
 		}
+	}
+
+	public function disable_checkout_button() {
+		remove_action( 'woocommerce_proceed_to_checkout', 'woocommerce_button_proceed_to_checkout', 20 );
 	}
 
 	/**
@@ -741,6 +749,32 @@ final class WpSpoki
 }
 
 /**
+ * Executed on activation of the plugin
+ */
+function spoki_activation() {
+	// Don't do redirects when multiple plugins are bulk activated
+	if (
+		( isset( $_REQUEST['action'] ) && 'activate-selected' === $_REQUEST['action'] ) &&
+		( isset( $_POST['checked'] ) && count( $_POST['checked'] ) > 1 ) ) {
+		return;
+	}
+	add_option( 'spoki_activation_redirect', wp_get_current_user()->ID );
+}
+
+/**
+ * Redirects the user after plugin activation.
+ */
+function spoki_activation_redirect() {
+	// Make sure it's the correct user
+	if ( intval( get_option( 'spoki_activation_redirect', false ) ) === wp_get_current_user()->ID ) {
+		// Make sure we don't redirect again after this one
+		delete_option( 'spoki_activation_redirect' );
+		wp_safe_redirect( admin_url( '/options-general.php?page=' . SPOKI_PLUGIN_NAME ) );
+		exit;
+	}
+}
+
+/**
  * Executed on deactivation of the plugin
  */
 function spoki_deactivation()
@@ -749,4 +783,7 @@ function spoki_deactivation()
 	$timestamp = wp_next_scheduled( 'spoki_cron_hook' );
 	wp_unschedule_event( $timestamp, 'spoki_cron_hook' );
 }
+
+register_activation_hook( __FILE__, 'spoki_activation' );
 register_deactivation_hook( __FILE__, 'spoki_deactivation' );
+add_action( 'admin_init', 'spoki_activation_redirect' );

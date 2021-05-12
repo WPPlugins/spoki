@@ -37,7 +37,7 @@ $has_telephone = isset($this->options['telephone']) && $this->options['telephone
         </a>
     </h2>
 
-    <form method="post" action="options.php">
+    <form name="spoki-options-form" method="post" action="options.php">
 		<?php settings_fields('wp-spoki-option');
 		require_once SPOKI_DIR . 'views/html-welcome.php';
 		require_once SPOKI_DIR . 'views/html-floating-button.php';
@@ -50,6 +50,13 @@ $has_telephone = isset($this->options['telephone']) && $this->options['telephone
         <a href="https://wordpress.org/support/plugin/spoki/reviews/#new-post" target="_blank">
             <img src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/logo.svg' ?>" alt="spoki logo">
             <?php _e('Feedback', "spoki") ?>
+        </a>
+    </div>
+
+    <div id="spoki-support">
+        <a href="https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin" target="_blank">
+            <img src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/whatsapp-logo.png' ?>" alt="whatsapp logo">
+			<?php _e('Need Support?', "spoki") ?>
         </a>
     </div>
 </div>

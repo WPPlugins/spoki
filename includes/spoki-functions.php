@@ -34,3 +34,16 @@ function spoki_update_po_file()
 		return load_plugin_textdomain($domain, false, SPOKI_DIR . 'languages/');
 	}
 }
+
+/**
+ * Check if a string starts with another
+ *
+ * @param $string
+ * @param $startString
+ * @return bool
+ */
+function spoki_starts_with($string, $startString)
+{
+	$len = strlen($startString);
+	return (substr($string, 0, $len) === $startString);
+}
