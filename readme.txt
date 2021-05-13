@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, whatsapp business, whatsapp notification, click to 
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,6 +146,9 @@ If your customers click on the fixed chat button on your site, they will send a 
 9. WhatsApp cart page button settings in admin
 
 == Changelog ==
+
+= 2.0.9 - 2021-05-13 =
+* Removed autoredirect after pluigin activation
 
 = 2.0.8 - 2021-05-12 =
 * Hide WooCommerce checkout button in the cart page

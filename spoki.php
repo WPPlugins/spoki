@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce notifications
  * Description:       Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!
- * Version:           2.0.8
+ * Version:           2.0.9
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -70,7 +70,7 @@ final class WpSpoki
 		add_action('wp_enqueue_scripts', array($this, 'add_styles'));
 		add_action('admin_enqueue_scripts', array($this, 'add_admin_styles'));
 		add_action('updated_option', array($this, 'on_option_added'), 10, 3);
-		add_action( 'spoki_cron_hook', array($this, 'check_secret_status') );
+		add_action('spoki_cron_hook', array($this, 'check_secret_status'));
 
 		if ( !wp_next_scheduled( 'spoki_cron_hook' ) ) {
 			$this->check_secret_status();
@@ -784,6 +784,6 @@ function spoki_deactivation()
 	wp_unschedule_event( $timestamp, 'spoki_cron_hook' );
 }
 
-register_activation_hook( __FILE__, 'spoki_activation' );
 register_deactivation_hook( __FILE__, 'spoki_deactivation' );
-add_action( 'admin_init', 'spoki_activation_redirect' );
+// register_activation_hook( __FILE__, 'spoki_activation' );
+// add_action( 'admin_init', 'spoki_activation_redirect' );
