@@ -16,13 +16,21 @@ if (!$has_wc && !$has_phone) : ?>
                     </label>
                 </th>
                 <td>
-                    <input type="tel" class="regular-text" required
-                           name="<?php echo SPOKI_OPTIONS ?>[onboarding][telephone]"
-                           placeholder="+393331234567"
-                           value="<?php echo (isset($this->options['onboarding']['telephone']) && $this->options['onboarding']['telephone'] != '') ? ($this->options['onboarding']['telephone']) : $this->options['telephone'] ?>"
-                    />
+                    <div class="spoki-phone-container">
+                        <input type="text" class="regular-text spoki-phone-prefix"
+                               name="<?php echo SPOKI_OPTIONS ?>[onboarding][prefix]"
+                               required
+                               value="<?php if (isset($this->options['onboarding']['prefix']) && trim($this->options['onboarding']['prefix']) != '') echo $this->options['onboarding']['prefix'] ?>"
+                               placeholder="+39"
+                        />
+                        <input type="tel" class="regular-text" required
+                               name="<?php echo SPOKI_OPTIONS ?>[onboarding][telephone]"
+                               placeholder="3331234567"
+                               value="<?php echo (isset($this->options['onboarding']['telephone']) && $this->options['onboarding']['telephone'] != '') ? ($this->options['onboarding']['telephone']) : $this->options['telephone'] ?>"
+                        />
+                    </div>
                     <p class="description">
-                        * <?php _e("Your customers will send messages to this WhatsApp number.", "spoki") ?>
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("Your customers will send messages to this WhatsApp number.", "spoki") ?>
                     </p>
                 </td>
             </tr>
@@ -46,12 +54,22 @@ if ($has_wc && !$has_spoki_keys) : ?>
                     </label>
                 </th>
                 <td>
-                    <input type="tel" class="regular-text" required
-                           name="<?php echo SPOKI_OPTIONS ?>[onboarding][telephone]"
-                           placeholder="+393331234567"
-                           value="<?php echo (isset($this->options['onboarding']['telephone']) && $this->options['onboarding']['telephone'] != '') ? ($this->options['onboarding']['telephone']) : $this->options['telephone'] ?>"/>
+                    <div class="spoki-phone-container">
+                        <input type="text" class="regular-text spoki-phone-prefix"
+                               name="<?php echo SPOKI_OPTIONS ?>[onboarding][prefix]"
+							   required
+                               value="<?php if (isset($this->options['onboarding']['prefix']) && trim($this->options['onboarding']['prefix']) != '') echo $this->options['onboarding']['prefix'] ?>"
+                               placeholder="+39"
+                        />
+                        <input type="tel" class="regular-text" required
+                               name="<?php echo SPOKI_OPTIONS ?>[onboarding][telephone]"
+                               placeholder="3331234567"
+                               value="<?php echo (isset($this->options['onboarding']['telephone']) && $this->options['onboarding']['telephone'] != '') ? ($this->options['onboarding']['telephone']) : $this->options['telephone'] ?>"
+                        />
+                    </div>
+
                     <p class="description">
-                        * <?php _e("Your customers will send messages to this WhatsApp number.", "spoki") ?>
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("Your customers will send messages to this WhatsApp number.", "spoki") ?>
                     </p>
                 </td>
             </tr>
@@ -72,7 +90,7 @@ if ($has_wc && !$has_spoki_keys) : ?>
 						   } ?>"
                     />
                     <p class="description">
-                        * <?php _e("Insert the name of your shop.", "spoki") ?>
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("Insert the name of your shop.", "spoki") ?>
                     </p>
                 </td>
             </tr>
@@ -93,7 +111,7 @@ if ($has_wc && !$has_spoki_keys) : ?>
 						   } ?>"
                     />
                     <p class="description">
-                        * <?php _e("We will send you your configuration keys to this email.", "spoki") ?>
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("We will send you your configuration keys to this email.", "spoki") ?>
                     </p>
                 </td>
             </tr>
@@ -107,7 +125,7 @@ if ($has_wc && !$has_spoki_keys) : ?>
                 <?php _e("I accept", "spoki") ?>
                 <a href="https://app.spoki.it/static/terms_conditions_spoki_flex.pdf" target="_blank"><?php _e('general terms and conditions', "spoki") ?></a>
 				<?php _e("for using the Spoki service and the", "spoki") ?>
-                <a href="https://app.spoki.it/static/attachment1_spoki_flex.pdf" target="_blank"><?php _e('privacy policy', "spoki") ?></a>.
+                <a href="https://app.spoki.it/static/privacy.pdf" target="_blank"><?php _e('privacy policy', "spoki") ?></a>.
             </label>
         </div>
         <input type="hidden" name="<?php echo SPOKI_OPTIONS ?>[onboarding][with_wc]" value="1">

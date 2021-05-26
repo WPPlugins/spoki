@@ -26,7 +26,7 @@
 }
 
 .spoki-button-relative > .spoki-button .spoki-wa-icon {
-    margin: 0 2px 0 0;
+    margin: 0 6px 0 0;
 }
 
 .spoki-button-relative > .spoki-button:hover {
@@ -34,13 +34,13 @@
     background-color: #23D366;
 }
 
-.spoki-button-relative > .spoki-button img {
+.spoki-button-relative > .spoki-button svg {
     position: relative;
     min-height: unset;
     height: 12px;
 }
 
-.spoki-button-relative > .spoki-button img + span {
+.spoki-button-relative > .spoki-button svg + span {
     margin-left: 6px;
 }
 
@@ -58,7 +58,7 @@
     border-radius: 12px;
 }
 
-.spoki-button-relative > .spoki-button.size-1 img {
+.spoki-button-relative > .spoki-button.size-1 svg {
     height: 12px;
 }
 
@@ -68,7 +68,7 @@
     border-radius: 16px;
 }
 
-.spoki-button-relative > .spoki-button.size-2 img, .spoki-button-relative > .spoki-button.size-4 img {
+.spoki-button-relative > .spoki-button.size-2 svg, .spoki-button-relative > .spoki-button.size-4 svg {
     height: 16px;
     width: auto;
 }
@@ -79,7 +79,7 @@
     border-radius: 24px;
 }
 
-.spoki-button-relative > .spoki-button.size-3 img {
+.spoki-button-relative > .spoki-button.size-3 svg {
     height: 18px;
 }
 
@@ -102,8 +102,8 @@
 #spoki-fixed-btn #spoki-chat-link {
     display: flex;
     background-color: #23D366;
-    width: 50px;
-    height: 50px;
+    width: 65%;
+    height: 65%;
     border-radius: 50%;
     cursor: pointer;
     align-items: center;
@@ -115,9 +115,27 @@
     opacity: 0.9;
 }
 
-#spoki-fixed-btn img {
+#spoki-fixed-btn svg {
     width: auto;
     height: auto;
-    max-width: 32px;
-    max-height: 32px;
+    max-width: 65%;
+    max-height: 65%;
+}
+
+@media (max-width: 575px) {
+    #spoki-fixed-btn.hidden-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 991px) {
+    #spoki-fixed-btn.hidden-tablet {
+        display: none !important;
+    }
+}
+
+@media (min-width: 992px) {
+    #spoki-fixed-btn.hidden-desktop {
+        display: none !important;
+    }
 }

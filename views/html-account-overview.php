@@ -103,7 +103,7 @@ if ($has_wc && $has_spoki_settings) :
                 </a>
                 <p class="note">
                     <small>
-                        * <?php _e("The contact is a person with whom you can send unlimited notifications during the monthly subscription period.", "spoki") ?>
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("The contact is a person with whom you can send unlimited notifications during the monthly subscription period.", "spoki") ?>
                     </small>
                 </p>
             </div>

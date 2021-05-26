@@ -99,9 +99,9 @@
     margin-right: 5px;
 }
 
-#spoki-support img {
+#spoki-support svg {
     margin-right: 5px;
-    height: 11px;
+    height: 14px;
 }
 
 #spoki-feedback a, #spoki-support a {
@@ -121,4 +121,22 @@
 
 #spoki-feedback a:hover, #spoki-support a:hover {
     opacity: 0.75;
+}
+
+.spoki-phone-container {
+    display: flex;
+    max-width: 350px;
+}
+
+.spoki-phone-container input:first-child {
+    width: 70px !important;
+}
+
+.spoki-badge {
+    font-size: 10px;
+    border-radius: 12px;
+    padding: 2px 12px;
+    background-color: #C3AAE2;
+    margin: 1em 0 0.5em 1em;
+    color: black;
 }

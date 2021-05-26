@@ -1,3 +1,6 @@
+<?php
+$has_wc = is_plugin_active('woocommerce/woocommerce.php');
+?>
 <div <?php if ($GLOBALS['current_tab'] != 'Floating Button') echo 'style="display:none"' ?>>
     <h2 class="title"><?php _e('Floating Button', "spoki") ?></h2>
     <p class="description">
@@ -18,7 +21,7 @@
 
                 <label for="fixed_support_button_check"><?php _e('Enable the button', "spoki") ?></label>
                 <p class="description">
-                    * <?php _e('If you enable the chat button you make it visible on all pages of the site', "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('If you enable the chat button you make it visible on all pages of the site', "spoki") ?>
                 </p>
             </td>
         </tr>
@@ -34,7 +37,7 @@
                           cols="50" rows="10"
                           placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_text']) && $this->options['buttons']['fixed_support_button_text'] !== '') echo $this->options['buttons']['fixed_support_button_text'] ?></textarea>
                 <p class="description">
-                    * <?php _e('Preset message in chat that the customer can send via button to start a conversation', "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Preset message in chat that the customer can send via button to start a conversation', "spoki") ?>
                 </p>
             </td>
         </tr>
@@ -56,7 +59,7 @@
                     <span><?php _e('Right', "spoki"); ?></span>
                 </label>
                 <p class="description">
-                    * <?php _e('Select where to display the button on the screen', "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Select where to display the button on the screen', "spoki") ?>
                 </p>
             </td>
         </tr>
@@ -73,7 +76,7 @@
                        value="<?php echo (isset($this->options['buttons']['fixed_support_button_color']) && $this->options['buttons']['fixed_support_button_color'] !== '') ? $this->options['buttons']['fixed_support_button_color'] : '#23D366' ?>"
                 >
                 <p class="description">
-                    * <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
                 </p>
             </td>
         </tr>
@@ -91,7 +94,7 @@
                     <option value="rounded" <?php echo $fixed_support_button_border == 'rounded' ? 'selected' : '' ?>><?php echo __('Rounded', "spoki") ?></option>
                 </select>
                 <p class="description">
-                    * <?php _e('Choose the button border type', "spoki"); ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Choose the button border type', "spoki"); ?>
                 </p>
             </td>
         </tr>
@@ -105,11 +108,12 @@
                 <label>
                     <input type="number" id="fixed_support_button_side_space"
                            name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_side_space]"
+                           placeholder="12"
                            value="<?php echo (isset($this->options['buttons']['fixed_support_button_side_space']) && $this->options['buttons']['fixed_support_button_side_space'] !== '') ? $this->options['buttons']['fixed_support_button_side_space'] : '12' ?>">
                     px
                 </label>
                 <p class="description">
-                    * <?php _e('Set the space from the left/right side of the screen', "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the space from the left/right side of the screen', "spoki") ?>
                 </p>
             </td>
         </tr>
@@ -123,14 +127,165 @@
                 <label>
                     <input type="number" id="fixed_support_button_bottom_space"
                            name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_bottom_space]"
+                           placeholder="12"
                            value="<?php echo (isset($this->options['buttons']['fixed_support_button_bottom_space']) && $this->options['buttons']['fixed_support_button_bottom_space'] !== '') ? $this->options['buttons']['fixed_support_button_bottom_space'] : '12' ?>">
                     px
                 </label>
                 <p class="description">
-                    * <?php _e('Set the space from the bottom of the screen', "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the space from the bottom of the screen', "spoki") ?>
                 </p>
             </td>
         </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_size">
+					<?php _e('Size', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <label>
+                    <input type="number" id="fixed_support_button_size"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_size]"
+                           placeholder="50"
+                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_size']) && $this->options['buttons']['fixed_support_button_size'] !== '') ? $this->options['buttons']['fixed_support_button_size'] : '50' ?>">
+                    px
+                </label>
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the size of the button', "spoki") ?>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_mobile]">
+					<?php _e('Hide on Mobile', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="checkbox" id="fixed_support_button_hide_mobile"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_mobile]"
+                       value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_mobile'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_mobile'], false) ?>>
+
+                <label for="fixed_support_button_hide_mobile"><?php _e('Hide Floating Button on Mobile', "spoki") ?></label>
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('The floating button will be hidden on mobile resolutions', "spoki") ?> <i>(<576px)</i>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_tablet]">
+					<?php _e('Hide on Tablet', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="checkbox" id="fixed_support_button_hide_tablet"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_tablet]"
+                       value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_tablet'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_tablet'], false) ?>>
+
+                <label for="fixed_support_button_hide_tablet"><?php _e('Hide Floating Button on Tablet', "spoki") ?></label>
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('The floating button will be hidden on tablet resolutions', "spoki") ?> <i>(>575px & <992px)</i>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_desktop]">
+					<?php _e('Hide on Desktop', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="checkbox" id="fixed_support_button_hide_desktop"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_desktop]"
+                       value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_desktop'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_desktop'], false) ?>>
+
+                <label for="fixed_support_button_hide_desktop"><?php _e('Hide Floating Button on Desktop', "spoki") ?></label>
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('The floating button will be hidden on desktop resolutions', "spoki") ?> <i>(>991px)</i>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_post_page]">
+					<?php _e('Hide on Post Page', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="checkbox" id="fixed_support_button_hide_post_page"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_post_page]"
+                       value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_post_page'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_post_page'], false) ?>>
+                <label for="fixed_support_button_hide_post_page"><?php _e('Hide Floating Button on all Single Post pages', "spoki") ?></label>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_single_page]">
+					<?php _e('Hide on Single Page', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="checkbox" id="fixed_support_button_hide_single_page"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_single_page]"
+                       value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_single_page'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_single_page'], false) ?>>
+                <label for="fixed_support_button_hide_single_page"><?php _e('Hide Floating Button on all Single pages', "spoki") ?></label>
+            </td>
+        </tr>
+		<?php if ($has_wc): ?>
+            <tr>
+                <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_shop_page]">
+						<?php _e('Hide on Shop Page', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <input type="checkbox" id="fixed_support_button_hide_shop_page"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_shop_page]"
+                           value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_shop_page'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_shop_page'], false) ?>>
+                    <label for="fixed_support_button_hide_shop_page"><?php _e('Hide Floating Button on Shop page', "spoki") ?></label>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_product_page]">
+						<?php _e('Hide on Product Page', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <input type="checkbox" id="fixed_support_button_hide_product_page"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_product_page]"
+                           value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_product_page'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_product_page'], false) ?>>
+                    <label for="fixed_support_button_hide_product_page"><?php _e('Hide Floating Button on all Product Detail pages', "spoki") ?></label>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_cart_page]">
+						<?php _e('Hide on Cart Page', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <input type="checkbox" id="fixed_support_button_hide_cart_page"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_cart_page]"
+                           value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_cart_page'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_cart_page'], false) ?>>
+                    <label for="fixed_support_button_hide_cart_page"><?php _e('Hide Floating Button on Cart page', "spoki") ?></label>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_checkout_page]">
+						<?php _e('Hide on Checkout', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <input type="checkbox" id="fixed_support_button_hide_checkout_page"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_checkout_page]"
+                           value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_checkout_page'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_checkout_page'], false) ?>>
+                    <label for="fixed_support_button_hide_checkout_page"><?php _e('Hide Floating Button on Checkout pages', "spoki") ?></label>
+                </td>
+            </tr>
+		<?php endif; ?>
     </table>
 	<?php submit_button(); ?>
 </div>

@@ -35,13 +35,22 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
                 </label>
             </th>
             <td>
-                <input type="tel" class="regular-text"
-                       name="<?php echo SPOKI_OPTIONS ?>[telephone]"
-                       placeholder="+393331234567"
-                       value="<?php if (isset($this->options['telephone']) && trim($this->options['telephone']) != '') echo $this->options['telephone'] ?>"
-                />
+                <div class="spoki-phone-container">
+                    <input type="text" class="regular-text spoki-phone-prefix"
+                           name="<?php echo SPOKI_OPTIONS ?>[prefix]"
+						   <?php if ($is_current_tab) echo 'required' ?>
+                           value="<?php if (isset($this->options['prefix']) && trim($this->options['prefix']) != '') echo $this->options['prefix'] ?>"
+                           placeholder="+39"
+                    />
+                    <input type="tel" class="regular-text"
+                           name="<?php echo SPOKI_OPTIONS ?>[telephone]"
+                           <?php if ($is_current_tab) echo 'required' ?>
+                           placeholder="3331234567"
+                           value="<?php if (isset($this->options['telephone']) && trim($this->options['telephone']) != '') echo $this->options['telephone'] ?>"
+                    />
+                </div>
                 <p class="description">
-                    * <?php _e("Your customers will send messages to this WhatsApp number", "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e("Your customers will send messages to this WhatsApp number", "spoki") ?>
                 </p>
             </td>
         </tr>
@@ -81,28 +90,30 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
                     </label>
                 </th>
                 <td>
-                    <?php
-                    $language = Spoki()->shop['language'];
-                    $is_spanish = spoki_starts_with($language, 'es');
-                    $is_italian = spoki_starts_with($language, 'it');
-                    $is_portoguese = spoki_starts_with($language, 'pt');
-                    $is_english = !$is_italian && !$is_spanish && !$is_portoguese;
-                    ?>
+					<?php
+					$language = Spoki()->shop['language'];
+					$is_spanish = spoki_starts_with($language, 'es');
+					$is_italian = spoki_starts_with($language, 'it');
+					$is_portoguese = spoki_starts_with($language, 'pt');
+					$is_french = spoki_starts_with($language, 'fr');
+					$is_english = !$is_italian && !$is_spanish && !$is_portoguese && !$is_french;
+					?>
                     <select name="<?php echo SPOKI_OPTIONS ?>[language]" id="language" class="regular-text">
                         <option value="en-EN" <?php echo $is_english ? 'selected' : '' ?>><?php echo __('English', "spoki") ?></option>
                         <option value="it-IT" <?php echo $is_italian ? 'selected' : '' ?>><?php echo __('Italian', "spoki") ?></option>
                         <option value="es-ES" <?php echo $is_spanish ? 'selected' : '' ?>><?php echo __('Spanish', "spoki") ?></option>
                         <option value="pt-PT" <?php echo $is_portoguese ? 'selected' : '' ?>><?php echo __('Portuguese', "spoki") ?></option>
+                        <option value="fr-FR" <?php echo $is_french ? 'selected' : '' ?>><?php echo __('French', "spoki") ?></option>
                     </select>
                     <p class="description">
-						<?php _e('Your language is not in list?', "spoki") ?> <a target="_blank" href="<?php echo SPOKI_SUGGEST_TEMPLATES_URL ?>"><?php _e('Suggest messages', "spoki")?></a>
+						<?php _e('Your language is not in list?', "spoki") ?> <a target="_blank" href="<?php echo SPOKI_SUGGEST_TEMPLATES_URL ?>"><?php _e('Suggest messages', "spoki") ?></a>
                     </p>
                     <p class="description">
-                        * <?php _e('Choose the language of the WooCommerce messages to send to customers', "spoki"); ?>
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e('Choose the language of the WooCommerce messages to send to customers', "spoki"); ?>
                     </p>
                 </td>
             </tr>
-        <?php endif; ?>
+		<?php endif; ?>
         <tr>
             <th scope="row">
                 <label for="<?php echo SPOKI_OPTIONS ?>[contact_link]">
@@ -116,11 +127,21 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
                        value="<?php if (isset($this->options['contact_link']) && trim($this->options['contact_link']) != '') echo $this->options['contact_link'] ?>"
                 />
                 <p class="description">
-                    * <?php _e("Enter a link where your customers can contact you after receiving the notification message. This link will come at the end of each WooCommerce notification message", "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e("Enter a link where your customers can contact you after receiving the notification message. This link will come at the end of each WooCommerce notification message", "spoki") ?>
                 </p>
             </td>
         </tr>
     </table>
+    <!--    <script src="--><?php //echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/js/prefixes.js' ?><!--"></script>-->
+    <!--    <script>-->
+    <!--        console.log(prefixes);-->
+    <!--        Array.from(document.getElementsByClassName('spoki-phone-prefixes')).forEach(el => el.append(...prefixes.map(p => {-->
+    <!--            var option = document.createElement('option');-->
+    <!--            option.value = p.code;-->
+    <!--            option.text = `${p.code} (${p.name})`;-->
+    <!--            return option;-->
+    <!--        })))-->
+    <!--    </script>-->
     <br/>
     <hr/>
     <h2><?php _e('Spoki keys', "spoki") ?></h2>
@@ -306,7 +327,7 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
 			<?php _e("I accept", "spoki") ?>
             <a href="https://app.spoki.it/static/terms_conditions_spoki_flex.pdf" target="_blank"><?php _e('general terms and conditions', "spoki") ?></a>
 			<?php _e("for using the Spoki service and the", "spoki") ?>
-            <a href="https://app.spoki.it/static/attachment1_spoki_flex.pdf" target="_blank"><?php _e('privacy policy', "spoki") ?></a>.
+            <a href="https://app.spoki.it/static/privacy.pdf" target="_blank"><?php _e('privacy policy', "spoki") ?></a>.
         </label>
     </div>
 

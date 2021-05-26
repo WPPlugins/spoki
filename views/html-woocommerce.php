@@ -26,15 +26,15 @@ if (false == $has_wc) : ?>
             <br/>
             <h2><?php _e('Order status', "spoki") ?></h2>
             <p>
-                <?php _e('Send order notifications via WhatsApp to your customer. Select the order statuses to send to your customer.', "spoki") ?><br/>
-                <?php _e('The Custom fields, eg: <code>[FIRST_NAME]</code> present within the templates, are fields that Spoki will automatically fill with information relating to the store.', "spoki") ?>
+				<?php _e('Send order notifications via WhatsApp to your customer. Select the order statuses to send to your customer.', "spoki") ?><br/>
+				<?php _e('The Custom fields, eg: <code>[FIRST_NAME]</code> present within the templates, are fields that Spoki will automatically fill with information relating to the store.', "spoki") ?>
             </p>
             <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/order-status.png' ?>"/>
 
             <fieldset <?php if (false == $has_wc) : ?>disabled<?php endif ?>>
                 <div id="notifications-success" class="notifications-status-message" style="display: none">
                     <p><?php _e("Notifications activated succesfully!", "spoki") ?> 🎉</p>
-                    <a><?php _e("Disable all", "spoki") ?></a>
+                    <!--                    <a>--><?php //_e("Disable all", "spoki") ?><!--</a>-->
                 </div>
 
                 <div id="notifications-warning" class="notifications-status-message bg-danger" style="display: none">
@@ -42,7 +42,7 @@ if (false == $has_wc) : ?>
                     <a><?php _e("Enable all", "spoki") ?></a>
                 </div>
 
-                <?php if ($is_current_tab): ?>
+				<?php if ($is_current_tab): ?>
                     <table class="form-table">
                         <tr>
                             <th>
@@ -56,14 +56,19 @@ if (false == $has_wc) : ?>
 								$is_spanish = spoki_starts_with($language, 'es');
 								$is_italian = spoki_starts_with($language, 'it');
 								$is_portoguese = spoki_starts_with($language, 'pt');
-								$is_english = !$is_italian && !$is_spanish && !$is_portoguese;
+								$is_french = spoki_starts_with($language, 'fr');
+								$is_english = !$is_italian && !$is_spanish && !$is_portoguese && !$is_french;
 								?>
                                 <select name="<?php echo SPOKI_OPTIONS ?>[language]" id="language" class="regular-text">
                                     <option value="en-EN" <?php echo $is_english ? 'selected' : '' ?>><?php echo __('English', "spoki") ?></option>
                                     <option value="it-IT" <?php echo $is_italian ? 'selected' : '' ?>><?php echo __('Italian', "spoki") ?></option>
                                     <option value="es-ES" <?php echo $is_spanish ? 'selected' : '' ?>><?php echo __('Spanish', "spoki") ?></option>
                                     <option value="pt-PT" <?php echo $is_portoguese ? 'selected' : '' ?>><?php echo __('Portuguese', "spoki") ?></option>
+                                    <option value="fr-FR" <?php echo $is_french ? 'selected' : '' ?>><?php echo __('French', "spoki") ?></option>
                                 </select>
+                                <a id="test-notifications-btn" href="https://app.spoki.it/wd/0f03408d-c637-44ce-975a-c919b6d844c8/" target="_blank">
+                                    <button class="button button-secondary" type="button"><?php _e("Test notifications", "spoki") ?></button>
+                                </a>
                                 <p class="description">
 									<?php _e('Your language is not in list?', "spoki") ?> <a target="_blank" href="<?php echo SPOKI_SUGGEST_TEMPLATES_URL ?>"><?php _e('Suggest messages', "spoki") ?></a>
                                 </p>
@@ -124,7 +129,8 @@ if (false == $has_wc) : ?>
                                 </code>
                             </blockquote>
                             <p class="description">
-                                * <?php _e("All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!", "spoki") ?></p>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e("All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!", "spoki") ?>
+                            </p>
                             <img class="example" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/tracking_example.png' ?>"/>
                         </td>
                     </tr>
@@ -169,7 +175,7 @@ if (false == $has_wc) : ?>
 								<?php _e('Enable the button', "spoki") ?>
                             </label>
                             <p class="description">
-                                * <?php _e('If you enable the chat button, you make it visible in the product list', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('If you enable the chat button, you make it visible in the product list', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -188,7 +194,7 @@ if (false == $has_wc) : ?>
                                    placeholder="<?php _e("Request support on WhatsApp", "spoki") ?>"
                             />
                             <p class="description">
-                                * <?php _e('Enter the text visible on the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Enter the text visible on the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -205,7 +211,7 @@ if (false == $has_wc) : ?>
                                   rows="5"
                                   placeholder="<?php _e('Hi, I want to buy:', "spoki") ?>"><?php if (isset($this->options['woocommerce']['product_item_listing_button_text'])) echo $this->options['woocommerce']['product_item_listing_button_text'] ?></textarea>
                             <p class="description">
-                                * <?php _e('Preset message in chat that the customer can send via a button to request product information', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Preset message in chat that the customer can send via a button to request product information', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -222,7 +228,7 @@ if (false == $has_wc) : ?>
                                    value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_color']) && $this->options['woocommerce']['product_item_listing_button_color'] !== '') ? $this->options['woocommerce']['product_item_listing_button_color'] : '#23D366' ?>"
                             >
                             <p class="description">
-                                * <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -239,7 +245,7 @@ if (false == $has_wc) : ?>
                                 <option value="squared" <?php echo $product_item_listing_button_border == 'squared' ? 'selected' : '' ?>><?php echo __('Squared', "spoki") ?></option>
                             </select>
                             <p class="description">
-                                * <?php _e('Choose the button border type', "spoki"); ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Choose the button border type', "spoki"); ?>
                             </p>
                         </td>
                     </tr>
@@ -253,11 +259,12 @@ if (false == $has_wc) : ?>
                             <label>
                                 <input type="number" id="product_item_listing_button_margin_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_margin_top]"
+                                       placeholder="4"
                                        value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_margin_top']) && $this->options['woocommerce']['product_item_listing_button_margin_top'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_top'] : '4' ?>">
                                 px
                             </label>
                             <p class="description">
-                                * <?php _e('Set the margin top value of the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the margin top value of the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -271,11 +278,31 @@ if (false == $has_wc) : ?>
                             <label>
                                 <input type="number" id="product_item_listing_button_margin_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_margin_bottom]"
+                                       placeholder="4"
                                        value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_margin_bottom']) && $this->options['woocommerce']['product_item_listing_button_margin_bottom'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_bottom'] : '4' ?>">
                                 px
                             </label>
                             <p class="description">
-                                * <?php _e('Set the margin bottom value of the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the margin bottom value of the button', "spoki") ?>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="product_item_listing_button_font_size">
+								<?php _e('Font size', "spoki") ?>
+                            </label>
+                        </th>
+                        <td>
+                            <label>
+                                <input type="number" id="product_item_listing_button_font_size"
+                                       name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_font_size]"
+                                       placeholder="12"
+                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_font_size']) && $this->options['woocommerce']['product_item_listing_button_font_size'] !== '') ? $this->options['woocommerce']['product_item_listing_button_font_size'] : '12' ?>">
+                                px
+                            </label>
+                            <p class="description">
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the font size of the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -307,7 +334,7 @@ if (false == $has_wc) : ?>
 								<?php _e('Enable the button', "spoki") ?>
                             </label>
                             <p class="description">
-                                * <?php _e('If you enable the chat button you make it visible in the product detail', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('If you enable the chat button you make it visible in the product detail', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -324,7 +351,7 @@ if (false == $has_wc) : ?>
                                 <option value="after_shortdesc" <?php echo $single_product_button_position == 'after_shortdesc' ? 'selected' : '' ?>><?php echo __('After Short Description', "spoki") ?></option>
                             </select>
                             <p class="description">
-                                * <?php _e('Choose where to insert the chat button', "spoki"); ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Choose where to insert the chat button', "spoki"); ?>
                             </p>
                         </td>
                     </tr>
@@ -343,7 +370,7 @@ if (false == $has_wc) : ?>
                                    placeholder="<?php _e("Request support on WhatsApp", "spoki") ?>"
                             />
                             <p class="description">
-                                * <?php _e('Enter the text visible on the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Enter the text visible on the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -361,7 +388,7 @@ if (false == $has_wc) : ?>
                                   placeholder="<?php _e('Hi, I want to buy:', "spoki") ?>"
                         ><?php if (isset($this->options['woocommerce']['single_product_button_text'])) echo $this->options['woocommerce']['single_product_button_text'] ?></textarea>
                             <p class="description">
-                                * <?php _e('The customer will send you the following message via WhatsApp whenever press on this button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you the following message via WhatsApp whenever press on this button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -378,7 +405,7 @@ if (false == $has_wc) : ?>
                                    value="<?php echo (isset($this->options['woocommerce']['single_product_button_color']) && $this->options['woocommerce']['single_product_button_color'] !== '') ? $this->options['woocommerce']['single_product_button_color'] : '#23D366' ?>"
                             >
                             <p class="description">
-                                * <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -395,7 +422,7 @@ if (false == $has_wc) : ?>
                                 <option value="squared" <?php echo $single_product_button_border == 'squared' ? 'selected' : '' ?>><?php echo __('Squared', "spoki") ?></option>
                             </select>
                             <p class="description">
-                                * <?php _e('Choose the button border type', "spoki"); ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Choose the button border type', "spoki"); ?>
                             </p>
                         </td>
                     </tr>
@@ -409,11 +436,12 @@ if (false == $has_wc) : ?>
                             <label>
                                 <input type="number" id="single_product_button_margin_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_margin_top]"
+                                       placeholder="4"
                                        value="<?php echo (isset($this->options['woocommerce']['single_product_button_margin_top']) && $this->options['woocommerce']['single_product_button_margin_top'] !== '') ? $this->options['woocommerce']['single_product_button_margin_top'] : '4' ?>">
                                 px
                             </label>
                             <p class="description">
-                                * <?php _e('Set the margin top value of the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the margin top value of the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -427,11 +455,31 @@ if (false == $has_wc) : ?>
                             <label>
                                 <input type="number" id="single_product_button_margin_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_margin_bottom]"
+                                       placeholder="4"
                                        value="<?php echo (isset($this->options['woocommerce']['single_product_button_margin_bottom']) && $this->options['woocommerce']['single_product_button_margin_bottom'] !== '') ? $this->options['woocommerce']['single_product_button_margin_bottom'] : '4' ?>">
                                 px
                             </label>
                             <p class="description">
-                                * <?php _e('Set the margin bottom value of the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the margin bottom value of the button', "spoki") ?>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="single_product_button_font_size">
+								<?php _e('Font size', "spoki") ?>
+                            </label>
+                        </th>
+                        <td>
+                            <label>
+                                <input type="number" id="single_product_button_font_size"
+                                       name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_font_size]"
+                                       placeholder="12"
+                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_font_size']) && $this->options['woocommerce']['single_product_button_font_size'] !== '') ? $this->options['woocommerce']['single_product_button_font_size'] : '12' ?>">
+                                px
+                            </label>
+                            <p class="description">
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the font size of the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -463,7 +511,7 @@ if (false == $has_wc) : ?>
 								<?php _e('Enable the button', "spoki") ?>
                             </label>
                             <p class="description">
-                                * <?php _e('If you enable the chat button you make it visible in the cart page', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('If you enable the chat button you make it visible in the cart page', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -498,7 +546,7 @@ if (false == $has_wc) : ?>
                                    placeholder="<?php _e("Order via WhatsApp", "spoki") ?>"
                             />
                             <p class="description">
-                                * <?php _e('Enter the text visible on the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Enter the text visible on the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -515,7 +563,7 @@ if (false == $has_wc) : ?>
                                   rows="5"
                                   placeholder="<?php _e('Hi, I want to buy:', "spoki") ?>"><?php if (isset($this->options['woocommerce']['cart_button_text'])) echo $this->options['woocommerce']['cart_button_text'] ?></textarea>
                             <p class="description">
-                                * <?php _e('The customer will send you the following message via WhatsApp whenever press on this button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you the following message via WhatsApp whenever press on this button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -532,7 +580,7 @@ if (false == $has_wc) : ?>
                                    value="<?php echo (isset($this->options['woocommerce']['cart_button_color']) && $this->options['woocommerce']['cart_button_color'] !== '') ? $this->options['woocommerce']['cart_button_color'] : '#23D366' ?>"
                             >
                             <p class="description">
-                                * <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -549,7 +597,7 @@ if (false == $has_wc) : ?>
                                 <option value="squared" <?php echo $cart_button_border == 'squared' ? 'selected' : '' ?>><?php echo __('Squared', "spoki") ?></option>
                             </select>
                             <p class="description">
-                                * <?php _e('Choose the button border type', "spoki"); ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Choose the button border type', "spoki"); ?>
                             </p>
                         </td>
                     </tr>
@@ -563,11 +611,12 @@ if (false == $has_wc) : ?>
                             <label>
                                 <input type="number" id="cart_button_margin_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_margin_top]"
+                                       placeholder="4"
                                        value="<?php echo (isset($this->options['woocommerce']['cart_button_margin_top']) && $this->options['woocommerce']['cart_button_margin_top'] !== '') ? $this->options['woocommerce']['cart_button_margin_top'] : '4' ?>">
                                 px
                             </label>
                             <p class="description">
-                                * <?php _e('Set the margin top value of the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the margin top value of the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -581,11 +630,31 @@ if (false == $has_wc) : ?>
                             <label>
                                 <input type="number" id="cart_button_margin_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_margin_bottom]"
+                                       placeholder="4"
                                        value="<?php echo (isset($this->options['woocommerce']['cart_button_margin_bottom']) && $this->options['woocommerce']['cart_button_margin_bottom'] !== '') ? $this->options['woocommerce']['cart_button_margin_bottom'] : '4' ?>">
                                 px
                             </label>
                             <p class="description">
-                                * <?php _e('Set the margin bottom value of the button', "spoki") ?>
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the margin bottom value of the button', "spoki") ?>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="cart_button_font_size">
+								<?php _e('Font size', "spoki") ?>
+                            </label>
+                        </th>
+                        <td>
+                            <label>
+                                <input type="number" id="cart_button_font_size"
+                                       name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_font_size]"
+                                       placeholder="12"
+                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_font_size']) && $this->options['woocommerce']['cart_button_font_size'] !== '') ? $this->options['woocommerce']['cart_button_font_size'] : '12' ?>">
+                                px
+                            </label>
+                            <p class="description">
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the font size of the button', "spoki") ?>
                             </p>
                         </td>
                     </tr>
@@ -611,25 +680,37 @@ if (false == $has_wc) : ?>
                     "it": "👋 Ciao [FIRST_NAME], il tuo ordine n°[ORDER_NUMBER] 🛍 del negozio [SHOP_NAME] è stato creato! 👍 Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK] <i>non rispondere a questo messaggio</i>",
                     "es": "👋 Hola [FIRST_NAME], tu número de pedido [ORDER_NUMBER] 🛍 de la tienda [SHOP_NAME] se ha creado 👍 ¿Necesitas ayuda? ➡️➡️➡️ [CONTACT_LINK] <i>no contestes a este mensaje</i>",
                     "pt": "👋 Olá [FIRST_NAME], o  número do pedido [ORDER_NUMBER] 🛍 da loja [SHOP_NAME] foi criado 👍 Precisa de ajuda? ➡️➡️➡️ [CONTACT_LINK] <i>não responda a essa mensagem</i>",
+                    "fr": "👋 Salut [FIRST_NAME], votre commande n°[ORDER_NUMBER] 🛍 de votre compte [SHOP_NAME] a été créée!👍  Vous avez besoin d’aide? ➡️➡️➡️ [CONTACT_LINK] <i>ne pas répondre</i>",
                 },
                 "order_updated": {
                     "en": "👋 Hi [FIRST_NAME], your order n° [ORDER_NUMBER] 🛍 for the store [SHOP_NAME] has been updated and its status is [ORDER_STATUS]! 👍 Do you need support? ➡️➡️➡️ [CONTACT_LINK] <i>do not reply to this message</i>",
                     "it": "👋 Ciao [FIRST_NAME], il tuo ordine n°[ORDER_NUMBER] 🛍 del negozio [SHOP_NAME] è stato aggiornato e il suo stato è [ORDER_STATUS]. Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK] <i>non rispondere a questo messaggio</i>",
                     "es": "👋 Hola [FIRST_NAME], tu número de pedido [ORDER_NUMBER] 🛍 de la tienda [SHOP_NAME] ha sido actualizado y su estado es [ORDER_STATUS]. 👍 ¿Necesitas ayuda? ➡️➡️➡️ [CONTACT_LINK] <i>no contestes a este mensaje</i>",
                     "pt": "👋 Olá [FIRST_NAME], o número do pedido [ORDER_NUMBER] 🛍 da loja [SHOP_NAME] foi atualizado e seu status é [ORDER_STATUS].👍 Precisa de ajuda? ➡️➡️➡️ [CONTACT_LINK] <i>não responda a essa mensagem</i>",
+                    "fr": "👋 Salut [FIRST_NAME], votre commande n°[ORDER_NUMBER] 🛍 de votre compte [SHOP_NAME] a été mise à jour et son état est [ORDER_STATUS]. 👍 Vous avez besoin d’aide? ➡️➡️➡️ [CONTACT_LINK] <i>ne pas répondre</i>",
                 },
                 "order_deleted": {
                     "en": "👋 Hi [FIRST_NAME], your order n° [ORDER_NUMBER] 🛍 for the store [SHOP_NAME] has been updated and its status is Cancelled! 👍 Do you need support? ➡️➡️➡️ [CONTACT_LINK] <i>do not reply to this message</i>",
                     "it": "👋 Ciao [FIRST_NAME], il tuo ordine n°[ORDER_NUMBER] 🛍 del negozio [SHOP_NAME] è stato aggiornato e il suo stato è Annullato. Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK] <i>non rispondere a questo messaggio</i>",
                     "es": "👋 Hola [FIRST_NAME], tu número de pedido [ORDER_NUMBER] 🛍 de la tienda [SHOP_NAME] ha sido actualizado y su estado es Cancelado. 👍 ¿Necesitas ayuda? ➡️➡️➡️ [CONTACT_LINK] <i>no contestes a este mensaje</i>",
                     "pt": "👋 Olá [FIRST_NAME], o número do pedido [ORDER_NUMBER] 🛍 da loja [SHOP_NAME] foi atualizado e seu status é Cancelled.👍 Precisa de ajuda? ➡️➡️➡️ [CONTACT_LINK] <i>não responda a essa mensagem</i>",
+                    "fr": "👋 Salut [FIRST_NAME], votre commande n°[ORDER_NUMBER] 🛍 de votre compte [SHOP_NAME] a été mise à jour et son état est Annulé. 👍 Vous avez besoin d’aide? ➡️➡️➡️ [CONTACT_LINK] <i>ne pas répondre</i>",
                 },
                 "tracking": {
                     "en": "👋 Hi [FIRST_NAME], we have some news about your order n° [ORDER_NUMBER] 🛍 for the store [SHOP_NAME]! Here the shipping info: [SHIPPING_INFO]👍 Do you need support? ➡️➡️➡️ [CONTACT_LINK] <i>do not reply to this message</i>",
                     "it": "👋 Ciao [FIRST_NAME],abbiamo delle novità sul tracciamento del tuo ordine n°[ORDER_NUMBER] 🛍 del negozio [SHOP_NAME] 🚀 Ecco le informazioni sulla spedizione: [SHIPPING_INFO]. Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]  <i>non rispondere a questo messaggio</i>",
                     "es": "👋 Hola [FIRST_NAME], tu número de pedido [ORDER_NUMBER] 🛍 de la tienda [SHOP_NAME] ha sido enviado 🚀  Aquí está la información de envío: [SHIPPING_INFO]. 👍 ¿Necesitas ayuda? ➡️➡️➡️ [CONTACT_LINK] <i>no contestes a este mensaje</i>",
-                    "pt": "👋 Olá [FIRST_NAME], temos notícias sobre o rastreamento de seu pedido nº [ORDER_NUMBER] 🛍 da loja [SHOP_NAME] 🚀 Aqui estão as informações de envio: [SHIPPING_INFO]. Precisa de ajuda? ➡️➡️➡️ [CONTACT_LINK]  <i>não responda a essa mensagem</i>",
+                    "pt": "👋 Olá [FIRST_NAME], temos notícias sobre o rastreamento de seu pedido nº [ORDER_NUMBER] 🛍 da loja [SHOP_NAME] 🚀 Aqui estão as informações de envio: [SHIPPING_INFO]. Precisa de ajuda? ➡️➡️➡️ [CONTACT_LINK] <i>não responda a essa mensagem</i>",
+                    "fr": "👋 Salut [FIRST_NAME], il y a des nouvelles des données de poursuite de votre commande n°[ORDER_NUMBER] 🛍 de votre compte [SHOP_NAME] 🚀  Voici les informations: [SHIPPING_INFO]. Vous avez besoin d’aide? ➡️➡️➡️ [CONTACT_LINK] <i>ne pas répondre</i>",
                 },
+            };
+
+            const test_links = {
+                "en": "https://app.spoki.it/wd/0f03408d-c637-44ce-975a-c919b6d844c8/",
+                "it": "https://app.spoki.it/wd/2d2bdf73-f868-4b98-8075-fa987b92a1b0/",
+                "es": "https://app.spoki.it/wd/74b0985c-fa11-408a-b6f5-378b1313aa95/",
+                "pt": "https://app.spoki.it/wd/0e5c1623-81b0-402d-8e86-8f73d2c69b64/",
+                "fr": "https://app.spoki.it/wd/0e5c1623-81b0-402d-8e86-8f73d2c69b64/",
             };
 
             function setTemplates(lan) {
@@ -639,8 +720,19 @@ if (false == $has_wc) : ?>
                 });
             }
 
+            function setTestLink(lan) {
+                const language = lan.substr(0, 2);
+                Object.keys(test_links).forEach(key => {
+                    document.getElementById('test-notifications-btn').href = test_links[language] || test_links['en'];
+                });
+            }
+
             setTemplates("<?php echo Spoki()->shop['language'] ?>");
-            document.getElementById('language').addEventListener('change', e => setTemplates(e.target.value));
+            setTestLink("<?php echo Spoki()->shop['language'] ?>");
+            document.getElementById('language').addEventListener('change', e => {
+                setTemplates(e.target.value);
+                setTestLink(e.target.value);
+            });
 
             // Check notifications status
             const hasActiveNotification = !!Array.from(document.querySelectorAll('.notification-check[checked]')).length;

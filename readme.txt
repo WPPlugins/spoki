@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, whatsapp business, whatsapp notification, click to 
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.9
+Stable tag: 2.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,7 +120,10 @@ You will not be charged any account activation fees to use Spoki
 - Send order status notifications automatically via WhatsApp
 - Send unlimited messages to your customers
 - Multilanguage notifications
+- Test order status notifications button
 - 100% compatible with WooCommerce
+
+[youtube https://www.youtube.com/watch?v=5bi4mwpM8U4]
 
 ## FAQ ❓
 **What number will my customers write to by clicking on the fixed WhatsApp chat button?**
@@ -135,17 +138,31 @@ If your customers click on the fixed chat button on your site, they will send a 
 
 == Screenshots ==
 
-1. WhatsApp floating button in website
-2. WhatsApp buttons in shop page
-3. WhatsApp button in product page
-4. WhatsApp button in cart page
-5. WhatsApp floating button settings in admin
-6. WhatsApp order status settings in admin
-7. WhatsApp shop page buttons settings in admin
-8. WhatsApp product page button settings in admin
-9. WhatsApp cart page button settings in admin
+1. WhatsApp floating button | Website
+2. WhatsApp buttons | Website Shop Page
+3. WhatsApp button | Website Product Page
+4. WhatsApp button | Website Cart Page
+5. Dashboard | Spoki Admin (v2.0.10)
+6. WooCommerce notifications | Spoki Admin (v2.0.10)
+7. WhatsApp floating button | Spoki Admin (v2.0.10)
+8. WhatsApp shop page buttons | Spoki Admin (v2.0.10)
+9. WhatsApp product page button | Spoki Admin (v2.0.10)
+10. WhatsApp cart page button | Spoki Admin (v2.0.10)
+11. Settings | Spoki Admin (v2.0.10)
 
 == Changelog ==
+
+= 2.0.10 - 2021-05-26 =
+* Added French as template language
+* Added prefix input for phone number
+* Edit buttons font sizes
+* Edit FAB size
+* Hide FAB by resolutions (mobile, tablet, desktop)
+* Hide FAB by pages (post, page, shop, product, cart, checkout)
+* Added abandoned carts tab
+* WA button icon as svg
+* Updated privacy policy link
+* Redirect to settings page after plugin activation
 
 = 2.0.9 - 2021-05-13 =
 * Removed autoredirect after pluigin activation
