@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, whatsapp business, whatsapp notification, click to 
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.10
+Stable tag: 2.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,6 +151,10 @@ If your customers click on the fixed chat button on your site, they will send a 
 11. Settings | Spoki Admin (v2.0.10)
 
 == Changelog ==
+
+= 2.0.11 - 2021-05-31 =
+* Fixed WhatsApp icon visibility in FAB on Safari
+* Fixed "Test notifications" link for Portuguese
 
 = 2.0.10 - 2021-05-26 =
 * Added French as template language

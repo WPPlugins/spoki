@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and Woocommerce notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.0.10\n"
+"Project-Id-Version: Spoki 2.0.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-05-26T15:31:02+00:00\n"
-"PO-Revision-Date: 2021-05-26 17:32+0200\n"
+"POT-Creation-Date: 2021-05-31T07:56:18+00:00\n"
+"PO-Revision-Date: 2021-05-31 09:57+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
-msgid "Spoki - Chat Buttons and WooCommerce notifications"
-msgstr "Spoki - Botones de WhatsApp y notificaciones WooCommerce"
+msgid "Spoki - Chat Buttons and WooCommerce Notifications"
+msgstr "Spoki - Botones de WhatsApp y Notificaciones WooCommerce"
 
 #. Description of the plugin
 msgid "Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!"

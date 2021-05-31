@@ -709,7 +709,7 @@ if (false == $has_wc) : ?>
                 "en": "https://app.spoki.it/wd/0f03408d-c637-44ce-975a-c919b6d844c8/",
                 "it": "https://app.spoki.it/wd/2d2bdf73-f868-4b98-8075-fa987b92a1b0/",
                 "es": "https://app.spoki.it/wd/74b0985c-fa11-408a-b6f5-378b1313aa95/",
-                "pt": "https://app.spoki.it/wd/0e5c1623-81b0-402d-8e86-8f73d2c69b64/",
+                "pt": "https://app.spoki.it/wd/1f4b05ce-e53b-49fa-a0cf-36612cdc0ffb/",
                 "fr": "https://app.spoki.it/wd/0e5c1623-81b0-402d-8e86-8f73d2c69b64/",
             };
 

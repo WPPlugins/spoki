@@ -1,8 +1,8 @@
 <?php
 /* @wordpress-plugin
- * Plugin Name:       Spoki - Chat Buttons and WooCommerce notifications
+ * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!
- * Version:           2.0.10
+ * Version:           2.0.11
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -589,7 +589,7 @@ final class WpSpoki
 			$hidden_desktop = isset($this->options['buttons']['fixed_support_button_hide_desktop']) && $this->options['buttons']['fixed_support_button_hide_desktop'] == 1 ? "hidden-desktop" : "";
 			$class = "$hidden_mobile $hidden_tablet $hidden_desktop";
 
-			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' class='$class' style='$position:{$side_space}px;bottom:{$bottom_space}px;'><a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;height:{$size}px;width:{$size}px;' href='$wa_link' target='_blank'>" . spoki_get_wa_logo() . "</a></div></div>";
+			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' class='$class' style='$position:{$side_space}px;bottom:{$bottom_space}px;'><a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;height:{$size}px;width:{$size}px;' href='$wa_link' target='_blank'>" . spoki_get_wa_logo($size) . "</a></div></div>";
 		}
 	}
 
