@@ -18,8 +18,10 @@ if ($has_wc && $has_spoki_settings) :
 					_e('<b>Your available contacts are expiring!</b>', "spoki") :
 					_e('<b>Your available contacts are expired!</b>', "spoki")
 				?>
-                <a href="<?php echo $upgrade_url ?>" target="_blank">
-					<?php _e('Upgrade plan now', "spoki") ?>
+                <a href="<?php print($upgrade_url) ?>" target="_blank">
+                    <button type="button" class="button button-primary bg-spoki" style="border: none;">
+						<?php _e('Upgrade plan', "spoki") ?>
+                    </button>
                 </a>
             </p>
         </div>
@@ -63,8 +65,10 @@ if ($has_wc && $has_spoki_settings) :
 									_e('<b>Your available contacts are expiring!</b>', "spoki") :
 									_e('<b>Your available contacts are expired!</b>', "spoki")
 								?>
-                                <a href="<?php echo $upgrade_url ?>" target="_blank">
-									<?php _e('Upgrade plan now', "spoki") ?>
+                                <a href="<?php print($upgrade_url) ?>" target="_blank">
+                                    <button type="button" class="button button-primary bg-spoki" style="border: none;">
+										<?php _e('Upgrade plan', "spoki") ?>
+                                    </button>
                                 </a>
                             </p>
 						<?php endif ?>
@@ -98,8 +102,11 @@ if ($has_wc && $has_spoki_settings) :
 						printf(__('Your plan <i>"%1$s"</i> will automatically renew the <i>%2$s</i> for the price of <b>%3$s</b>.', "spoki"), $this->options['account_info']['plan']['name'], $plan_end ? $plan_end : '--', $price);
 					} ?>
                 </span>
-                <a href="<?php echo $upgrade_url ?>" target="_blank">
-					<?php _e("Upgrade plan", "spoki") ?>
+                <br/>
+                <a href="<?php print($upgrade_url) ?>" target="_blank">
+                    <button type="button" class="button button-primary bg-spoki" style="border: none; margin-top: 0.5rem">
+						<?php _e('Upgrade plan', "spoki") ?>
+                    </button>
                 </a>
                 <p class="note">
                     <small>

@@ -134,19 +134,20 @@ if (false == $has_wc) : ?>
                             <img class="example" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/tracking_example.png' ?>"/>
                         </td>
                     </tr>
-					<?php /*
-                <tr>
-                    <td>
-                        <input type="checkbox" id="check_cart_abandoned"
-                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_abandoned]"
-                               value="1" <?php if (isset($this->options['woocommerce']['cart_abandoned'])) echo checked(1, $this->options['woocommerce']['cart_abandoned'], false) ?>>
-                        <label for="check_cart_abandoned"><?php _e('Cart abandoned', "spoki") ?></label>
-                        <blockquote>
-                            <code>message here</code>
-                        </blockquote>
-                    </td>
-                </tr>
-                */ ?>
+                    <tr>
+                        <td>
+                            <input type="checkbox" disabled >
+                            <label>
+								<?php _e('Abandoned carts', "spoki") ?>
+                                <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Abandoned Carts') ?>">
+									<?php _e('Enable here', "spoki") ?>
+                                </a>
+                            </label>
+                            <p class="description">
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e("Send abandoned cart WhatsApp messages to customers and reduce dropout rates.", "spoki") ?>
+                            </p>
+                        </td>
+                    </tr>
                 </table>
             </fieldset>
         </div>

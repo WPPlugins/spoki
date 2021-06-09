@@ -1,31 +1,35 @@
 === Spoki - Chat Buttons and WooCommerce notifications ===
 Contributors: reddoak
-Tags: whatsapp, woocommerce, whatsapp business, whatsapp notification, click to chat, chat button, woo commerce, whatsapp api, bottom chat, whatsapp automation, woocommerce whatsapp, whatsapp support chat
+Tags: whatsapp,whatsapp plugin,abandoned cart,whatsapp notification,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.11
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!
+Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
 
 == Description ==
 
-**Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!**
+**Increase your sales with Spoki plugin!**
+**Spoki allow to add WhatsApp button chat on your web-site, send order notifications and recovery cart using WhatsApp**
 
 ## With Spoki you can:
 
- - 🖥 Insert the Whatsapp Floating Button on your website
- - 🛍 Insert Whatsapp Chat Buttons For WooCommerce (Shop page, Product page, Cart page)
- - 💬 Send multilanguage WooCommerce notifications via WhatsApp to your customers
+- 🛒 Recover Abandoned Carts sending notifications massage via WhatsApp
+- 💬 Send multilanguage WooCommerce notifications via WhatsApp to your customers
+- 🖥 Insert the Whatsapp Floating Button on your website
+- 🛍 Insert Whatsapp Chat Buttons For WooCommerce (Shop page, Product page, Cart page)
 
-[Demo](https://woocommerce.spoki.it/) | [What is Spoki?](https://spoki.it/spoki-flex/) | [Support](https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20info%20about%20Spoki%20Plugin.%20Grazie%20:%29)
+[Demo](https://woocommerce.spoki.it/) | [What is Spoki?](https://spoki.it/spoki-flex/) | [Support](https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20info%20about%20Spoki%20Plugin.)
 
 ## 🚀 The advantages of using Spoki in your Business
 
 Spoki gives you the ability to:
 
+- Increase your sales recovering the Abandoned Cart
+- Spoki nofities you of the presence of abandoned carts in your Wordpress store
 - Communicate quickly and directly with your customers via WhatsApp
 - Be on the most used communication channel in the world
 - Achieve a competitive advantage over your competitors who use less user friendly communication channels
@@ -35,6 +39,55 @@ Spoki gives you the ability to:
 - Reach message open rates close to 100%
 - Interact more easily with your customers
 - No account activation costs
+
+## 🛒  Recovery Cart
+Spoki nofities you of the presence of abandoned carts in your Wordpress store and send automatic reminder on cus-tomers’ WhatsApp to complete order.
+
+Spoki plugin allow you to:
+- Track: orders, customer names and WhatsApp Number, as soon as they’re entered at checkout
+- Send automatic notification recovery message, to your customer, via WhatsApp
+- Notify: you will be notified by email when purchase is complete
+- Easy to use
+- Track abandoned carts and configure automatic recov-ery WhatsApp message to be sent to potential custom-ers.
+- Use Official API WhatsApp
+
+When a user adds a product to the cart but does not check out.
+After a selected time (15’, for example) the cart will be tag as “abandoned”. Spoki will capture the cart information as: cart date, customer email address, WhatsApp number, cart items, price.
+
+You could use this info to contact the customer via WhatsApp end request him/her to complete check out.
+
+If the purchase is not completed within 15 minutes, it starts sending an automated message to your customer on WhatsApp.
+The recovery message includes: page checkout link, text message for remind to complete the purchase, item added to cart items, price.
+
+## 💬 Send WooCommerce notifications via WhatsApp
+With the Spoki Plugin you can send order status notifications to your customers on WhatsApp!
+
+Spoki is the Wordpress plugin that uses the official WhatsApp Business API to:
+
+ - automatically send updates on the status of the order
+ - notify the tracking number via a note to the customer
+
+### What Spoki can do for you 💡
+
+💥 Spoki helps you make communications with your customers faster and more direct through Spoki Flex plans!
+
+🔁 With Spoki you can **send notifications on the status of the order** directly to your customer's **WhatsApp** number, inform them about **order status updates** or send notifications regarding the **tracking number** via an order note to the customer.
+
+💥 **You will be able to manage 10 free contacts every month**
+Each month Spoki will allow you to manage 10 free contacts per month.
+
+[See the plans](https://spoki.it/spoki-flex-acquista-pacchetti-flex/spoki-flex-packages/)
+
+💥 **No activation fee**
+You will not be charged any account activation fees to use Spoki
+
+💥 **Personalize your messages**
+✏️ With Spoki each order notification message sent to your customer will contain:
+
+✅ the name of your store
+🏷 the number of the order placed
+💻 the support link to contact in case of assistance
+📞 the WhatsApp number to use in case of assistance
 
 ## 💬 Insert chat buttons
 💬 You can install fixed WhatsApp chat buttons on your website, on the product page and in the product list, thus encouraging interaction with the user in specific moments of their purchase journey.
@@ -74,36 +127,6 @@ Add WhatsApp button on cart page and increase your sales!
 
 *ex. "Hello I would like to know the delivery times on this product [Product Name, ID, Price, Quantity, Link]"*
 
-## 💬 Send WooCommerce notifications via WhatsApp
-With the Spoki Plugin you can send order status notifications to your customers on WhatsApp!
-
-Spoki is the Wordpress plugin that uses the official WhatsApp Business API to:
-
- - automatically send updates on the status of the order
- - notify the tracking number via a note to the customer
-
-### What Spoki can do for you 💡
-
-💥 Spoki helps you make communications with your customers faster and more direct through Spoki Flex plans!
-
-🔁 With Spoki you can **send notifications on the status of the order** directly to your customer's **WhatsApp** number, inform them about **order status updates** or send notifications regarding the **tracking number** via an order note to the customer.
-
-💥 **You will be able to manage 10 free contacts every month**
-Each month Spoki will allow you to manage 10 free contacts per month.
-
-[See the plans](https://spoki.it/spoki-flex-acquista-pacchetti-flex/spoki-flex-packages/)
-
-💥 **No activation fee**
-You will not be charged any account activation fees to use Spoki
-
-💥 **Personalize your messages**
-✏️ With Spoki each order notification message sent to your customer will contain:
-
-✅ the name of your store
-🏷 the number of the order placed
-💻 the support link to contact in case of assistance
-📞 the WhatsApp number to use in case of assistance
-
 ### How to Install Spoki 🔍
 ✔️ Download the Spoki plugin - Install and activate it
 ✔️ Enter your WhatsApp number
@@ -111,6 +134,8 @@ You will not be charged any account activation fees to use Spoki
 ✔️ Activate the WhatsApp chat buttons
 
 ## Why choose Spoki 🤩
+- Recover abandoned carts
+- Increase sales
 - Receive messages on your WhatsApp number
 - Use Official WhatsApp APIs
 - Ready to use (configurable in less than 1 minute)
@@ -151,6 +176,10 @@ If your customers click on the fixed chat button on your site, they will send a 
 11. Settings | Spoki Admin (v2.0.10)
 
 == Changelog ==
+
+= 2.1.0 - 2021-06-09 =
+* Abandoned cart feature settings
+* Number prefill in onboarding
 
 = 2.0.11 - 2021-05-31 =
 * Fixed WhatsApp icon visibility in FAB on Safari

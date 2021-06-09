@@ -20,13 +20,13 @@ if (!$has_wc && !$has_phone) : ?>
                         <input type="text" class="regular-text spoki-phone-prefix"
                                name="<?php echo SPOKI_OPTIONS ?>[onboarding][prefix]"
                                required
-                               value="<?php if (isset($this->options['onboarding']['prefix']) && trim($this->options['onboarding']['prefix']) != '') echo $this->options['onboarding']['prefix'] ?>"
+                               value="<?php echo (isset($this->options['onboarding']['prefix']) && trim($this->options['onboarding']['prefix']) != '') ? $this->options['onboarding']['prefix'] : (isset($this->options['prefix']) ? $this->options['prefix'] : '') ?>"
                                placeholder="+39"
                         />
                         <input type="tel" class="regular-text" required
                                name="<?php echo SPOKI_OPTIONS ?>[onboarding][telephone]"
                                placeholder="3331234567"
-                               value="<?php echo (isset($this->options['onboarding']['telephone']) && $this->options['onboarding']['telephone'] != '') ? ($this->options['onboarding']['telephone']) : $this->options['telephone'] ?>"
+                               value="<?php echo (isset($this->options['onboarding']['telephone']) && $this->options['onboarding']['telephone'] != '') ? ($this->options['onboarding']['telephone']) : (isset($this->options['telephone']) ? $this->options['telephone'] : '') ?>"
                         />
                     </div>
                     <p class="description">
@@ -58,13 +58,13 @@ if ($has_wc && !$has_spoki_keys) : ?>
                         <input type="text" class="regular-text spoki-phone-prefix"
                                name="<?php echo SPOKI_OPTIONS ?>[onboarding][prefix]"
 							   required
-                               value="<?php if (isset($this->options['onboarding']['prefix']) && trim($this->options['onboarding']['prefix']) != '') echo $this->options['onboarding']['prefix'] ?>"
+                               value="<?php echo (isset($this->options['onboarding']['prefix']) && trim($this->options['onboarding']['prefix']) != '') ? $this->options['onboarding']['prefix'] : (isset($this->options['prefix']) ? $this->options['prefix'] : '') ?>"
                                placeholder="+39"
                         />
                         <input type="tel" class="regular-text" required
                                name="<?php echo SPOKI_OPTIONS ?>[onboarding][telephone]"
                                placeholder="3331234567"
-                               value="<?php echo (isset($this->options['onboarding']['telephone']) && $this->options['onboarding']['telephone'] != '') ? ($this->options['onboarding']['telephone']) : $this->options['telephone'] ?>"
+                               value="<?php echo (isset($this->options['onboarding']['telephone']) && $this->options['onboarding']['telephone'] != '') ? ($this->options['onboarding']['telephone']) : (isset($this->options['telephone']) ? $this->options['telephone'] : '') ?>"
                         />
                     </div>
 
@@ -97,7 +97,7 @@ if ($has_wc && !$has_spoki_keys) : ?>
             <tr>
                 <th scope="row">
                     <label for="<?php echo SPOKI_OPTIONS ?>[onboarding][email]">
-						<?php _e('Email', "spoki") ?>
+						<?php _e('Your best email', "spoki") ?>
                     </label>
                 </th>
                 <td>

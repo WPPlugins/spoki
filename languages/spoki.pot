@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and WooCommerce Notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.0.11\n"
+"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-05-31T07:56:18+00:00\n"
+"POT-Creation-Date: 2021-06-09T15:43:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -19,7 +19,7 @@ msgid "Spoki - Chat Buttons and WooCommerce Notifications"
 msgstr ""
 
 #. Description of the plugin
-msgid "Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!"
+msgid "Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp."
 msgstr ""
 
 #. Author of the plugin
@@ -30,128 +30,95 @@ msgstr ""
 msgid "https://reddoak.com"
 msgstr ""
 
-#: includes/page-setup.php:12
+#. translators: %1$s: Abandoned Carts link.
+#: includes/page-setup.php:19
+msgid "<strong>Warning!</strong> Visitors may have abandoned their cart! Discover the new <a href=\"%1$s\">Abandoned Carts</a> feature and reduce dropout rates."
+msgstr ""
+
+#: includes/page-setup.php:26
 msgid "Spoki"
 msgstr ""
 
-#: includes/page-setup.php:17
+#: includes/page-setup.php:33
 msgid "Please insert a valid telephone number!"
 msgstr ""
 
-#: includes/page-setup.php:19
-#: includes/page-setup.php:39
+#: includes/page-setup.php:35
+#: includes/page-setup.php:60
+#: spoki.php:136
 #: views/html-settings.php:21
 msgid "Settings"
 msgstr ""
 
-#: includes/page-setup.php:27
+#: includes/page-setup.php:43
 msgid "Dashboard"
 msgstr ""
 
-#: includes/page-setup.php:30
+#: includes/page-setup.php:47
+#: spoki.php:133
+#: views/html-abandoned-carts.php:11
+msgid "Abandoned Carts"
+msgstr ""
+
+#: includes/page-setup.php:49
+#: spoki.php:132
+msgid "New"
+msgstr ""
+
+#: includes/page-setup.php:54
+#: spoki.php:134
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/page-setup.php:57
+#: spoki.php:135
 #: views/html-floating-button.php:5
 msgid "Floating Button"
 msgstr ""
 
-#: includes/page-setup.php:33
-msgid "WooCommerce"
-msgstr ""
-
-#: includes/page-setup.php:36
-#: views/html-abandoned-carts.php:7
-msgid "Abandoned Carts"
-msgstr ""
-
-#: includes/page-setup.php:56
+#: includes/page-setup.php:77
 msgid "Feedback"
 msgstr ""
 
-#: includes/page-setup.php:63
+#: includes/page-setup.php:84
 msgid "Need Support?"
 msgstr ""
 
-#: spoki.php:604
-#: spoki.php:679
-#: views/html-woocommerce.php:194
-#: views/html-woocommerce.php:370
+#: spoki.php:656
+#: spoki.php:731
+#: views/html-woocommerce.php:195
+#: views/html-woocommerce.php:371
 msgid "Request support on WhatsApp"
 msgstr ""
 
-#: spoki.php:608
-#: spoki.php:633
-#: spoki.php:683
-#: views/html-woocommerce.php:212
-#: views/html-woocommerce.php:388
-#: views/html-woocommerce.php:564
+#: spoki.php:660
+#: spoki.php:685
+#: spoki.php:735
+#: views/html-woocommerce.php:213
+#: views/html-woocommerce.php:389
+#: views/html-woocommerce.php:565
 msgid "Hi, I want to buy:"
 msgstr ""
 
-#: spoki.php:629
-#: views/html-woocommerce.php:546
+#: spoki.php:681
+#: views/html-woocommerce.php:547
 msgid "Order via WhatsApp"
 msgstr ""
 
-#: views/html-abandoned-carts.php:12
-msgid "Would you be happy to have the abandoned carts feature?"
-msgstr ""
-
 #: views/html-abandoned-carts.php:14
-msgid "Let us know!"
+msgid "<b>Send abandoned cart WhatsApp messages</b> to customers and reduce dropout rates."
 msgstr ""
 
-#: views/html-account-overview.php:18
-#: views/html-account-overview.php:63
-msgid "<b>Your available contacts are expiring!</b>"
+#: views/html-abandoned-carts.php:24
+msgid "Enable Tracking"
 msgstr ""
 
-#: views/html-account-overview.php:19
-#: views/html-account-overview.php:64
-msgid "<b>Your available contacts are expired!</b>"
+#: views/html-abandoned-carts.php:32
+msgid "Start capturing abandoned carts"
 msgstr ""
 
-#: views/html-account-overview.php:22
-#: views/html-account-overview.php:67
-msgid "Upgrade plan now"
-msgstr ""
-
-#: views/html-account-overview.php:44
-msgid "Contacts overview"
-msgstr ""
-
-#: views/html-account-overview.php:53
-msgid "Available contacts"
-msgstr ""
-
-#: views/html-account-overview.php:56
-msgid "New contacts to whom you can send unlimited messages until"
-msgstr ""
-
-#: views/html-account-overview.php:57
-msgid "the current plan expiration date"
-msgstr ""
-
-#: views/html-account-overview.php:78
-msgid "Active contacts"
-msgstr ""
-
-#: views/html-account-overview.php:81
-msgid "Contacts you have sent at least one message since"
-msgstr ""
-
-#: views/html-account-overview.php:82
-msgid "the activation date"
-msgstr ""
-
-#. translators: %3$s: Plane price.
-#: views/html-account-overview.php:98
-msgid "Your plan <i>\"%1$s\"</i> will automatically renew the <i>%2$s</i> for the price of <b>%3$s</b>."
-msgstr ""
-
-#: views/html-account-overview.php:102
-msgid "Upgrade plan"
-msgstr ""
-
-#: views/html-account-overview.php:106
+#: views/html-abandoned-carts.php:34
+#: views/html-account-overview.php:113
 #: views/html-floating-button.php:24
 #: views/html-floating-button.php:40
 #: views/html-floating-button.php:62
@@ -171,35 +138,128 @@ msgstr ""
 #: views/html-settings.php:112
 #: views/html-settings.php:130
 #: views/html-woocommerce.php:132
-#: views/html-woocommerce.php:178
-#: views/html-woocommerce.php:197
-#: views/html-woocommerce.php:214
-#: views/html-woocommerce.php:231
-#: views/html-woocommerce.php:248
-#: views/html-woocommerce.php:267
-#: views/html-woocommerce.php:286
-#: views/html-woocommerce.php:305
-#: views/html-woocommerce.php:337
-#: views/html-woocommerce.php:354
-#: views/html-woocommerce.php:373
-#: views/html-woocommerce.php:391
-#: views/html-woocommerce.php:408
-#: views/html-woocommerce.php:425
-#: views/html-woocommerce.php:444
-#: views/html-woocommerce.php:463
-#: views/html-woocommerce.php:482
-#: views/html-woocommerce.php:514
-#: views/html-woocommerce.php:549
-#: views/html-woocommerce.php:566
-#: views/html-woocommerce.php:583
-#: views/html-woocommerce.php:600
-#: views/html-woocommerce.php:619
-#: views/html-woocommerce.php:638
-#: views/html-woocommerce.php:657
+#: views/html-woocommerce.php:147
+#: views/html-woocommerce.php:179
+#: views/html-woocommerce.php:198
+#: views/html-woocommerce.php:215
+#: views/html-woocommerce.php:232
+#: views/html-woocommerce.php:249
+#: views/html-woocommerce.php:268
+#: views/html-woocommerce.php:287
+#: views/html-woocommerce.php:306
+#: views/html-woocommerce.php:338
+#: views/html-woocommerce.php:355
+#: views/html-woocommerce.php:374
+#: views/html-woocommerce.php:392
+#: views/html-woocommerce.php:409
+#: views/html-woocommerce.php:426
+#: views/html-woocommerce.php:445
+#: views/html-woocommerce.php:464
+#: views/html-woocommerce.php:483
+#: views/html-woocommerce.php:515
+#: views/html-woocommerce.php:550
+#: views/html-woocommerce.php:567
+#: views/html-woocommerce.php:584
+#: views/html-woocommerce.php:601
+#: views/html-woocommerce.php:620
+#: views/html-woocommerce.php:639
+#: views/html-woocommerce.php:658
 msgid "Note"
 msgstr ""
 
-#: views/html-account-overview.php:106
+#: views/html-abandoned-carts.php:34
+msgid "Cart will be considered abandoned if order is not completed in <b>15 minutes</b>"
+msgstr ""
+
+#: views/html-abandoned-carts.php:41
+msgid "Notify recovery to admin"
+msgstr ""
+
+#. translators: %1$s: Email
+#: views/html-abandoned-carts.php:52
+msgid "This option will send an email to <i>%1$s</i> on new order recovery"
+msgstr ""
+
+#: views/html-abandoned-carts.php:61
+msgid "Enable Webhook"
+msgstr ""
+
+#: views/html-abandoned-carts.php:65
+msgid "Spoki PRO"
+msgstr ""
+
+#: views/html-abandoned-carts.php:76
+msgid " Allows you to trigger webhook automatically upon cart abandonment and recovery"
+msgstr ""
+
+#: views/html-abandoned-carts.php:84
+#: views/html-woocommerce.php:10
+#: views/html-woocommerce.php:668
+msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
+msgstr ""
+
+#: views/html-abandoned-carts.php:92
+msgid "Upgrade plan and start capturing abandoned carts!"
+msgstr ""
+
+#: views/html-abandoned-carts.php:94
+msgid "Pick a Spoki paid plan to start capturing abandoned carts and reducing dropout rates."
+msgstr ""
+
+#: views/html-abandoned-carts.php:98
+msgid "Pick a plan"
+msgstr ""
+
+#: views/html-account-overview.php:18
+#: views/html-account-overview.php:65
+msgid "<b>Your available contacts are expiring!</b>"
+msgstr ""
+
+#: views/html-account-overview.php:19
+#: views/html-account-overview.php:66
+msgid "<b>Your available contacts are expired!</b>"
+msgstr ""
+
+#: views/html-account-overview.php:23
+#: views/html-account-overview.php:70
+#: views/html-account-overview.php:108
+msgid "Upgrade plan"
+msgstr ""
+
+#: views/html-account-overview.php:46
+msgid "Contacts overview"
+msgstr ""
+
+#: views/html-account-overview.php:55
+msgid "Available contacts"
+msgstr ""
+
+#: views/html-account-overview.php:58
+msgid "New contacts to whom you can send unlimited messages until"
+msgstr ""
+
+#: views/html-account-overview.php:59
+msgid "the current plan expiration date"
+msgstr ""
+
+#: views/html-account-overview.php:82
+msgid "Active contacts"
+msgstr ""
+
+#: views/html-account-overview.php:85
+msgid "Contacts you have sent at least one message since"
+msgstr ""
+
+#: views/html-account-overview.php:86
+msgid "the activation date"
+msgstr ""
+
+#. translators: %3$s: Plane price.
+#: views/html-account-overview.php:102
+msgid "Your plan <i>\"%1$s\"</i> will automatically renew the <i>%2$s</i> for the price of <b>%3$s</b>."
+msgstr ""
+
+#: views/html-account-overview.php:113
 msgid "The contact is a person with whom you can send unlimited notifications during the monthly subscription period."
 msgstr ""
 
@@ -208,16 +268,16 @@ msgid "Insert the fixed WhatsApp chat button on your website and receive informa
 msgstr ""
 
 #: views/html-floating-button.php:14
-#: views/html-woocommerce.php:166
-#: views/html-woocommerce.php:325
-#: views/html-woocommerce.php:502
+#: views/html-woocommerce.php:167
+#: views/html-woocommerce.php:326
+#: views/html-woocommerce.php:503
 msgid "Enable"
 msgstr ""
 
 #: views/html-floating-button.php:22
-#: views/html-woocommerce.php:175
-#: views/html-woocommerce.php:334
-#: views/html-woocommerce.php:511
+#: views/html-woocommerce.php:176
+#: views/html-woocommerce.php:335
+#: views/html-woocommerce.php:512
 msgid "Enable the button"
 msgstr ""
 
@@ -226,9 +286,9 @@ msgid "If you enable the chat button you make it visible on all pages of the sit
 msgstr ""
 
 #: views/html-floating-button.php:31
-#: views/html-woocommerce.php:204
-#: views/html-woocommerce.php:380
-#: views/html-woocommerce.php:556
+#: views/html-woocommerce.php:205
+#: views/html-woocommerce.php:381
+#: views/html-woocommerce.php:557
 msgid "Customer Message"
 msgstr ""
 
@@ -257,23 +317,23 @@ msgid "Select where to display the button on the screen"
 msgstr ""
 
 #: views/html-floating-button.php:69
-#: views/html-woocommerce.php:221
-#: views/html-woocommerce.php:398
-#: views/html-woocommerce.php:573
+#: views/html-woocommerce.php:222
+#: views/html-woocommerce.php:399
+#: views/html-woocommerce.php:574
 msgid "Color"
 msgstr ""
 
 #: views/html-floating-button.php:79
-#: views/html-woocommerce.php:231
-#: views/html-woocommerce.php:408
-#: views/html-woocommerce.php:583
+#: views/html-woocommerce.php:232
+#: views/html-woocommerce.php:409
+#: views/html-woocommerce.php:584
 msgid "Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)"
 msgstr ""
 
 #: views/html-floating-button.php:86
-#: views/html-woocommerce.php:238
-#: views/html-woocommerce.php:415
-#: views/html-woocommerce.php:590
+#: views/html-woocommerce.php:239
+#: views/html-woocommerce.php:416
+#: views/html-woocommerce.php:591
 msgid "Border type"
 msgstr ""
 
@@ -282,23 +342,23 @@ msgid "Circle"
 msgstr ""
 
 #: views/html-floating-button.php:93
-#: views/html-woocommerce.php:245
-#: views/html-woocommerce.php:422
-#: views/html-woocommerce.php:597
+#: views/html-woocommerce.php:246
+#: views/html-woocommerce.php:423
+#: views/html-woocommerce.php:598
 msgid "Squared"
 msgstr ""
 
 #: views/html-floating-button.php:94
-#: views/html-woocommerce.php:244
-#: views/html-woocommerce.php:421
-#: views/html-woocommerce.php:596
+#: views/html-woocommerce.php:245
+#: views/html-woocommerce.php:422
+#: views/html-woocommerce.php:597
 msgid "Rounded"
 msgstr ""
 
 #: views/html-floating-button.php:97
-#: views/html-woocommerce.php:248
-#: views/html-woocommerce.php:425
-#: views/html-woocommerce.php:600
+#: views/html-woocommerce.php:249
+#: views/html-woocommerce.php:426
+#: views/html-woocommerce.php:601
 msgid "Choose the button border type"
 msgstr ""
 
@@ -444,8 +504,7 @@ msgid "Insert the name of your shop."
 msgstr ""
 
 #: views/html-onboarding.php:100
-#: views/html-settings.php:74
-msgid "Email"
+msgid "Your best email"
 msgstr ""
 
 #: views/html-onboarding.php:114
@@ -502,6 +561,10 @@ msgstr ""
 
 #: views/html-settings.php:53
 msgid "Your customers will send messages to this WhatsApp number"
+msgstr ""
+
+#: views/html-settings.php:74
+msgid "Email"
 msgstr ""
 
 #: views/html-settings.php:89
@@ -654,6 +717,8 @@ msgid ""
 "<b>Integrate WhatsApp to your eCommerce!</b>\n"
 "<h2>With Spoki you can:</h2>\n"
 "<ul>\n"
+"<li>🛒 Recover abandoned carts via WhatsApp</li>\n"
+"<li>🛍 Increase your sales in simple and automatic way</li>\n"
 "<li>🖥 Insert the Whatsapp Floating Button on your website</li>\n"
 "<li>🛍 Insert Whatsapp Chat Buttons For WooCommerce (Shop page, Product page, Cart page)</li>\n"
 "<li>💬 Send multilanguage WooCommerce notifications via WhatsApp to your customers</li>\n"
@@ -662,6 +727,8 @@ msgid ""
 "<h2>🚀 The advantages of using Spoki in your Business</h2>\n"
 "<p>Spoki gives you the ability to:</p>\n"
 "<ul>\n"
+"<li>- Increase your sales recovering the Abandoned Cart</li>\n"
+"<li>- Integrate WhatsApp in you communication strategy</li>\n"
 "<li>- Communicate quickly and directly with your customers via WhatsApp</li>\n"
 "<li>- Be on the most used communication channel in the world</li>\n"
 "<li>- Achieve a competitive advantage over your competitors who use less user friendly communication channels</li>\n"
@@ -674,6 +741,8 @@ msgid ""
 "</ul>\n"
 "<h2>Why choose Spoki 🤩</h2>\n"
 "<ul>\n"
+"<li>- Send messages to recover abandoned carts on WhatsApp</li>\n"
+"<li>- Open rate massages close to 100%</li>\n"
 "<li>- Receive messages on your WhatsApp number</li>\n"
 "<li>- Use Official WhatsApp APIs</li>\n"
 "<li>- Ready to use (configurable in less than 1 minute)</li>\n"
@@ -687,28 +756,23 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: views/html-woocommerce.php:10
-#: views/html-woocommerce.php:667
-msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
-msgstr ""
-
 #: views/html-woocommerce.php:18
 #: views/html-woocommerce.php:27
 msgid "Order status"
 msgstr ""
 
 #: views/html-woocommerce.php:19
-#: views/html-woocommerce.php:157
+#: views/html-woocommerce.php:158
 msgid "Shop page"
 msgstr ""
 
 #: views/html-woocommerce.php:20
-#: views/html-woocommerce.php:316
+#: views/html-woocommerce.php:317
 msgid "Product page"
 msgstr ""
 
 #: views/html-woocommerce.php:21
-#: views/html-woocommerce.php:493
+#: views/html-woocommerce.php:494
 msgid "Cart page"
 msgstr ""
 
@@ -776,107 +840,119 @@ msgstr ""
 msgid "All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!"
 msgstr ""
 
-#: views/html-woocommerce.php:158
+#: views/html-woocommerce.php:141
+msgid "Abandoned carts"
+msgstr ""
+
+#: views/html-woocommerce.php:143
+msgid "Enable here"
+msgstr ""
+
+#: views/html-woocommerce.php:147
+msgid "Send abandoned cart WhatsApp messages to customers and reduce dropout rates."
+msgstr ""
+
+#: views/html-woocommerce.php:159
 msgid "Add a WhatsApp button for every product in the shop page."
 msgstr ""
 
-#: views/html-woocommerce.php:178
+#: views/html-woocommerce.php:179
 msgid "If you enable the chat button, you make it visible in the product list"
 msgstr ""
 
-#: views/html-woocommerce.php:185
-#: views/html-woocommerce.php:361
-#: views/html-woocommerce.php:537
+#: views/html-woocommerce.php:186
+#: views/html-woocommerce.php:362
+#: views/html-woocommerce.php:538
 msgid "Button text (CTA)"
 msgstr ""
 
-#: views/html-woocommerce.php:197
-#: views/html-woocommerce.php:373
-#: views/html-woocommerce.php:549
+#: views/html-woocommerce.php:198
+#: views/html-woocommerce.php:374
+#: views/html-woocommerce.php:550
 msgid "Enter the text visible on the button"
 msgstr ""
 
-#: views/html-woocommerce.php:214
+#: views/html-woocommerce.php:215
 msgid "Preset message in chat that the customer can send via a button to request product information"
 msgstr ""
 
-#: views/html-woocommerce.php:255
-#: views/html-woocommerce.php:432
-#: views/html-woocommerce.php:607
+#: views/html-woocommerce.php:256
+#: views/html-woocommerce.php:433
+#: views/html-woocommerce.php:608
 msgid "Spece before button"
 msgstr ""
 
-#: views/html-woocommerce.php:267
-#: views/html-woocommerce.php:444
-#: views/html-woocommerce.php:619
+#: views/html-woocommerce.php:268
+#: views/html-woocommerce.php:445
+#: views/html-woocommerce.php:620
 msgid "Set the margin top value of the button"
 msgstr ""
 
-#: views/html-woocommerce.php:274
-#: views/html-woocommerce.php:451
-#: views/html-woocommerce.php:626
+#: views/html-woocommerce.php:275
+#: views/html-woocommerce.php:452
+#: views/html-woocommerce.php:627
 msgid "Space after button"
 msgstr ""
 
-#: views/html-woocommerce.php:286
-#: views/html-woocommerce.php:463
-#: views/html-woocommerce.php:638
+#: views/html-woocommerce.php:287
+#: views/html-woocommerce.php:464
+#: views/html-woocommerce.php:639
 msgid "Set the margin bottom value of the button"
 msgstr ""
 
-#: views/html-woocommerce.php:293
-#: views/html-woocommerce.php:470
-#: views/html-woocommerce.php:645
+#: views/html-woocommerce.php:294
+#: views/html-woocommerce.php:471
+#: views/html-woocommerce.php:646
 msgid "Font size"
 msgstr ""
 
-#: views/html-woocommerce.php:305
-#: views/html-woocommerce.php:482
-#: views/html-woocommerce.php:657
+#: views/html-woocommerce.php:306
+#: views/html-woocommerce.php:483
+#: views/html-woocommerce.php:658
 msgid "Set the font size of the button"
 msgstr ""
 
-#: views/html-woocommerce.php:317
+#: views/html-woocommerce.php:318
 msgid "Add the WhatsApp button on the product detail page."
 msgstr ""
 
-#: views/html-woocommerce.php:337
+#: views/html-woocommerce.php:338
 msgid "If you enable the chat button you make it visible in the product detail"
 msgstr ""
 
-#: views/html-woocommerce.php:344
+#: views/html-woocommerce.php:345
 msgid "Button position"
 msgstr ""
 
-#: views/html-woocommerce.php:350
+#: views/html-woocommerce.php:351
 msgid "After Add to Cart Button"
 msgstr ""
 
-#: views/html-woocommerce.php:351
+#: views/html-woocommerce.php:352
 msgid "After Short Description"
 msgstr ""
 
-#: views/html-woocommerce.php:354
+#: views/html-woocommerce.php:355
 msgid "Choose where to insert the chat button"
 msgstr ""
 
-#: views/html-woocommerce.php:391
-#: views/html-woocommerce.php:566
+#: views/html-woocommerce.php:392
+#: views/html-woocommerce.php:567
 msgid "The customer will send you the following message via WhatsApp whenever press on this button"
 msgstr ""
 
-#: views/html-woocommerce.php:494
+#: views/html-woocommerce.php:495
 msgid "Add a WhatsApp button in the cart page."
 msgstr ""
 
-#: views/html-woocommerce.php:514
+#: views/html-woocommerce.php:515
 msgid "If you enable the chat button you make it visible in the cart page"
 msgstr ""
 
-#: views/html-woocommerce.php:521
+#: views/html-woocommerce.php:522
 msgid "Hide \"Proceed to Checkout\" button"
 msgstr ""
 
-#: views/html-woocommerce.php:530
+#: views/html-woocommerce.php:531
 msgid "Hide \"Proceed to Checkout\" button and show the WhatsApp button only in the cart page"
 msgstr ""
