@@ -154,7 +154,7 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
 					<?php
 					if ($has_spoki_keys && isset($this->options['account_info']['plan']['name'])) {
 						echo "<b>" . $this->options['account_info']['plan']['name'] . "</b> ";
-						echo "<a href='" . $this->options['account_info']['upgrade_url'] . "' target='_blank'>" . __('Change plan', "spoki") . "</a>";
+						echo "<a href='" . $this->options['account_info']['upgrade_url'] . "' target='_blank'><button type='button' class='button button-primary bg-spoki' style='border: none;'>" . __('Change plan', "spoki") . "</button></a>";
 					} else {
 						_e('There is no associated Spoki plan.<br/>If you already have a Spoki account insert your Spoki keys below, if not', "spoki");
 						echo " <a href='" . Spoki()->get_plan_link(false) . "' target='_blank'>" . __('enable Spoki Free', "spoki") . "</a>.";

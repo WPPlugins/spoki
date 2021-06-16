@@ -122,6 +122,55 @@
     max-height: 65%;
 }
 
+.spoki-fixed-btn-label {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 6px 12px;
+    background-color: white;
+    width: max-content;
+    max-width: 60vw;
+    box-shadow: #00122e2e 0 1px 50px 0;
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.spoki-fixed-btn-label.hide-not-hover {
+    display: none;
+}
+
+#spoki-fixed-btn:active .spoki-fixed-btn-label.hide-not-hover,
+#spoki-fixed-btn:focus .spoki-fixed-btn-label.hide-not-hover,
+#spoki-fixed-btn:hover .spoki-fixed-btn-label.hide-not-hover {
+    display: block;
+}
+
+.spoki-fixed-btn-popup {
+    position: absolute;
+    right: -5px;
+    top: -5px;
+    background-color: #f44336;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-size: 10px;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    z-index: 1;
+}
+
 @media (max-width: 575px) {
     #spoki-fixed-btn.hidden-mobile {
         display: none !important;

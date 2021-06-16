@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.1.0
+ * Version:           2.2.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -264,7 +264,9 @@ final class WpSpoki
 				if (isset($this->options['woocommerce']['order_note_added']) && $this->options['woocommerce']['order_note_added'] == 1) {
 					add_action('woocommerce_order_note_added', array($this, 'send_woocommerce_note_alert'), 10, 2);
 				}
-
+				if (isset($this->options['woocommerce']['leave_review']) && $this->options['woocommerce']['leave_review'] == 1) {
+					add_action('woocommerce_order_status_completed', array($this, 'send_woocommerce_review_alert'), 10, 2);
+				}
 				if (isset($this->options['woocommerce']['cart_button_hide_checkout_button_check']) && $this->options['woocommerce']['cart_button_hide_checkout_button_check'] == 1) {
 					add_action('woocommerce_proceed_to_checkout', array($this, 'disable_checkout_button'), 1);
 				}
@@ -295,6 +297,17 @@ final class WpSpoki
 	}
 
 	/**
+	 * Send the Spoki notification for review
+	 *
+	 * @param $order_get_id
+	 */
+	public function send_woocommerce_review_alert($order_get_id)
+	{
+		$review_link = (isset($this->options['woocommerce']['leave_review_link']) && $this->options['woocommerce']['leave_review_link'] != "") ? $this->options['woocommerce']['leave_review_link'] : "";
+		$this->send_woocommerce_order_alert($order_get_id, 'order.review', ["review_link" => $review_link]);
+	}
+
+	/**
 	 * Send the Spoki notification for order created
 	 *
 	 * @param $order_get_id
@@ -318,13 +331,15 @@ final class WpSpoki
 	 * Send the Spoki notification for order status
 	 *
 	 * @param $order_get_id
+	 * @param $target
+	 * @param $additional_data
 	 */
-	public function send_woocommerce_order_alert($order_get_id, $target)
+	public function send_woocommerce_order_alert($order_get_id, $target, $additional_data = [])
 	{
 		$order = wc_get_order($order_get_id);
 		$shop = ["shop" => $this->shop];
 		$order_data = (isset($order) && false != $order ? $order->get_data() : ["id" => $order_get_id]);
-		$this->spoki_send(array_merge($order_data, $shop), $target);
+		$this->spoki_send(array_merge($order_data, $shop, $additional_data), $target);
 	}
 
 	/**
@@ -463,6 +478,7 @@ final class WpSpoki
 		$has_cart_button = isset($this->options['woocommerce']['cart_button_check']) && $this->options['woocommerce']['cart_button_check'] == 1;
 		$has_single_product_button = isset($this->options['woocommerce']['single_product_button_check']) && $this->options['woocommerce']['single_product_button_check'] == 1;
 		$has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
+		$has_woocommerce = is_plugin_active('woocommerce/woocommerce.php');
 		$has_notifications = (is_plugin_active('woocommerce/woocommerce.php')) && (
 				(isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1) ||
 				(isset($this->options['woocommerce']['order_created']) && $this->options['woocommerce']['order_created'] == 1) ||
@@ -481,6 +497,7 @@ final class WpSpoki
 				"language" => $this->shop['language'],
 				"email" => $this->shop['email'],
 				"telephone" => $this->shop['telephone'],
+				"has_woocommerce" => $has_woocommerce,
 				"is_plugin_active" => true,
 				"is_widget_fixed_enabled" => $has_fixed_support_button,
 				"is_widget_woo_shop_enabled" => $has_product_item_listing_button,
@@ -574,7 +591,7 @@ final class WpSpoki
 	{
 		echo "<script>(() => Array.from(document.getElementsByClassName('spoki-shadowed-button')).forEach(el => {
     		const content = document.importNode(el, true);
-    		const shadowRoot = el.attachShadow({mode: 'closed'});
+    		const shadowRoot = el.attachShadow({mode: 'open'});
     		el.innerHTML = '';
     		const style = document.createElement('style');
     		style.innerHTML = document.getElementById('spoki-style-buttons').innerHTML.replace(/(\\r\\n|\\n|\\r)/gm, '');
@@ -634,14 +651,35 @@ final class WpSpoki
 			$color = isset($this->options['buttons']['fixed_support_button_color']) ? $this->options['buttons']['fixed_support_button_color'] : '#23D366';
 			$bottom_space = isset($this->options['buttons']['fixed_support_button_bottom_space']) ? $this->options['buttons']['fixed_support_button_bottom_space'] : '12';
 			$side_space = isset($this->options['buttons']['fixed_support_button_side_space']) ? $this->options['buttons']['fixed_support_button_side_space'] : '12';
-			$wa_link = "https://api.whatsapp.com/send/?phone=$phone&text=" . urlencode($text);
+			$wa_link = SPOKI_BASE_API_BUTTONS . "?type=1&phone=$phone&text=" . urlencode($text);
+
+			$spoki_fixed_btn_label = "";
+			$has_label = isset($this->options['buttons']['fixed_support_button_show_label']) && $this->options['buttons']['fixed_support_button_show_label'] == 1;
+			if ($has_label) {
+				$show_on_hover = (isset($this->options['buttons']['fixed_support_button_show_label_on_hover']) && $this->options['buttons']['fixed_support_button_show_label_on_hover'] == 1) ? 'hide-not-hover' : '';
+				$label_space = intval($size) + 12;
+				$label_content = (isset($this->options['buttons']['fixed_support_button_label_content']) && $this->options['buttons']['fixed_support_button_label_content'] != "") ? $this->options['buttons']['fixed_support_button_label_content'] : __('Chat with us 👋', "spoki");
+				$label_font_size = (isset($this->options['buttons']['fixed_support_button_label_font_size']) && $this->options['buttons']['fixed_support_button_label_font_size'] != "") ? $this->options['buttons']['fixed_support_button_label_font_size'] : '16';
+				$label_text_color = isset($this->options['buttons']['fixed_support_button_label_text_color']) ? $this->options['buttons']['fixed_support_button_label_text_color'] : '#333333';
+				$label_background_color = isset($this->options['buttons']['fixed_support_button_label_background_color']) ? $this->options['buttons']['fixed_support_button_label_background_color'] : '#FFFFFF';
+				$label_border_radius = $border_type == 'squared' ? '0' : '10';
+				$label_delay = intval((isset($this->options['buttons']['fixed_support_button_label_delay']) && $this->options['buttons']['fixed_support_button_label_delay'] != "") ? $this->options['buttons']['fixed_support_button_label_delay'] : '0') * 1000;
+				$spoki_fixed_btn_label = "<div class='spoki-fixed-btn-label $show_on_hover' style='display:none;$position:{$label_space}px;font-size:{$label_font_size}px;color:$label_text_color;background-color:$label_background_color;border-radius:{$label_border_radius}px;'>$label_content</div><script>(function (d) {setTimeout(function (){try {d.querySelector('#spoki-shadowed-fixed-button').shadowRoot.querySelector('.spoki-fixed-btn-label').style.display ='';} catch (e) {console.log(e)}}, $label_delay)})(document)</script>";
+			}
+
+			$spoki_fixed_btn_popup = "";
+			$has_popup = isset($this->options['buttons']['fixed_support_button_show_popup']) && $this->options['buttons']['fixed_support_button_show_popup'] == 1;
+			if ($has_popup) {
+				$spoki_fixed_btn_popup_delay = intval((isset($this->options['buttons']['fixed_support_button_popup_delay']) && $this->options['buttons']['fixed_support_button_popup_delay'] != "") ? $this->options['buttons']['fixed_support_button_popup_delay'] : '0') * 1000;
+				$spoki_fixed_btn_popup = "<span class='spoki-fixed-btn-popup' style='display: none'>1</span><script>(function (d) {setTimeout(function (){try {d.querySelector('#spoki-shadowed-fixed-button').shadowRoot.querySelector('.spoki-fixed-btn-popup').style.display ='';} catch (e) {console.log(e)}}, $spoki_fixed_btn_popup_delay)})(document)</script>";
+			}
 
 			$hidden_mobile = isset($this->options['buttons']['fixed_support_button_hide_mobile']) && $this->options['buttons']['fixed_support_button_hide_mobile'] == 1 ? "hidden-mobile" : "";
 			$hidden_tablet = isset($this->options['buttons']['fixed_support_button_hide_tablet']) && $this->options['buttons']['fixed_support_button_hide_tablet'] == 1 ? "hidden-tablet" : "";
 			$hidden_desktop = isset($this->options['buttons']['fixed_support_button_hide_desktop']) && $this->options['buttons']['fixed_support_button_hide_desktop'] == 1 ? "hidden-desktop" : "";
 			$class = "$hidden_mobile $hidden_tablet $hidden_desktop";
 
-			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' class='$class' style='$position:{$side_space}px;bottom:{$bottom_space}px;'><a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;height:{$size}px;width:{$size}px;' href='$wa_link' target='_blank'>" . spoki_get_wa_logo($size) . "</a></div></div>";
+			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' class='$class' style='$position:{$side_space}px;bottom:{$bottom_space}px;'>{$spoki_fixed_btn_label}{$spoki_fixed_btn_popup}<a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;height:{$size}px;width:{$size}px;' href='$wa_link' target='_blank'>" . spoki_get_wa_logo($size) . "</a></div></div>";
 		}
 	}
 
@@ -667,7 +705,7 @@ final class WpSpoki
 		$font_size = isset($this->options['woocommerce']['product_item_listing_button_font_size']) ? $this->options['woocommerce']['product_item_listing_button_font_size'] : '12';
 		$border_type = isset($this->options['woocommerce']['product_item_listing_button_border']) ? $this->options['woocommerce']['product_item_listing_button_border'] : 'rounded';
 
-		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $font_size);
+		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $font_size, true);
 	}
 
 	/**
@@ -707,7 +745,7 @@ final class WpSpoki
 			$final_message .= "%0D%0A%0D%0A(ID:%20$product_id)%20*$encoded_title*%20$price%20x$qty%0D%0A$encoded_product_url";
 		}
 
-		$href = "https://api.whatsapp.com/send?phone=$phone&text=$final_message";
+		$href = SPOKI_BASE_API_BUTTONS . "?type=4&phone=$phone&text=$final_message";
 		$title = "$cta";
 		$class = 'button spoki-button size-4';
 		$border_type = isset($this->options['woocommerce']['cart_button_border']) ? $this->options['woocommerce']['cart_button_border'] : 'rounded';
@@ -743,7 +781,7 @@ final class WpSpoki
 		$font_size = isset($this->options['woocommerce']['single_product_button_font_size']) ? $this->options['woocommerce']['single_product_button_font_size'] : '12';
 		$border_type = isset($this->options['woocommerce']['single_product_button_border']) ? $this->options['woocommerce']['single_product_button_border'] : 'rounded';
 
-		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $font_size, $position);
+		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $font_size, false, $position);
 	}
 
 	/**
@@ -755,7 +793,7 @@ final class WpSpoki
 	 * @param $message
 	 * @param null $position
 	 */
-	public function render_product_button($product, $phone, $cta, $message, $color = '#23D366', $border_type = 'rounded', $margin_top = '4', $margin_bottom = '4', $font_size = '12', $position = null)
+	public function render_product_button($product, $phone, $cta, $message, $color = '#23D366', $border_type = 'rounded', $margin_top = '4', $margin_bottom = '4', $font_size = '12', $is_listing = false, $position = null)
 	{
 		$product_url = $product->get_permalink();
 		$product_title = $product->get_name();
@@ -779,7 +817,8 @@ final class WpSpoki
 		$encoded_product_url = urlencode($product_url);
 
 		$final_message = "$encoded_message%0D%0A%0D%0A(ID:%20$product_id)%20*$encoded_title*%20$price%0D%0A$encoded_product_url";
-		$href = "https://api.whatsapp.com/send?phone=$phone&text=$final_message";
+		$type = $is_listing ? '2' : '3';
+		$href = SPOKI_BASE_API_BUTTONS . "?type={$type}&phone=$phone&text=$final_message";
 		$title = "$cta $product_title";
 		$icon_size = intval($font_size) < 16 ? 16 : $font_size;
 

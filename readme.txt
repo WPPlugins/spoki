@@ -4,7 +4,7 @@ Tags: whatsapp,whatsapp plugin,abandoned cart,whatsapp notification,button chat 
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,19 +163,25 @@ If your customers click on the fixed chat button on your site, they will send a 
 
 == Screenshots ==
 
-1. WhatsApp floating button | Website
-2. WhatsApp buttons | Website Shop Page
-3. WhatsApp button | Website Product Page
-4. WhatsApp button | Website Cart Page
-5. Dashboard | Spoki Admin (v2.0.10)
-6. WooCommerce notifications | Spoki Admin (v2.0.10)
-7. WhatsApp floating button | Spoki Admin (v2.0.10)
-8. WhatsApp shop page buttons | Spoki Admin (v2.0.10)
-9. WhatsApp product page button | Spoki Admin (v2.0.10)
-10. WhatsApp cart page button | Spoki Admin (v2.0.10)
-11. Settings | Spoki Admin (v2.0.10)
+1. WhatsApp floating button | Website (v2.2.0)
+2. WhatsApp buttons | Website Shop Page (v2.2.0)
+3. WhatsApp button | Website Product Page (v2.2.0)
+4. WhatsApp button | Website Cart Page (v2.2.0)
+5. Dashboard | Spoki Admin (v2.2.0)
+6. WooCommerce notifications | Spoki Admin (v2.2.0)
+7. WhatsApp floating button | Spoki Admin (v2.2.0)
+8. WhatsApp shop page buttons | Spoki Admin (v2.2.0)
+9. WhatsApp product page button | Spoki Admin (v2.2.0)
+10. WhatsApp cart page button | Spoki Admin (v2.2.0)
+11. Abandoned Carts | Spoki Admin (v2.2.0)
+12. Settings | Spoki Admin (v2.2.0)
 
 == Changelog ==
+
+= 2.2.0 - 2021-06-16 =
+* Review notification with external link after 5 days from order completation
+* Label for Floating Button
+* Pop-up for Floating Button
 
 = 2.1.0 - 2021-06-09 =
 * Abandoned cart feature settings

@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.1.0\n"
+"Project-Id-Version: Spoki 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-06-09T15:43:42+00:00\n"
-"PO-Revision-Date: 2021-06-09 17:45+0200\n"
+"POT-Creation-Date: 2021-06-16T14:59:00+00:00\n"
+"PO-Revision-Date: 2021-06-16 17:51+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -53,21 +53,21 @@ msgstr "Impostazioni"
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: includes/page-setup.php:47 spoki.php:133 views/html-abandoned-carts.php:11
-msgid "Abandoned Carts"
-msgstr "Carrelli Abbandonati"
+#: includes/page-setup.php:46 spoki.php:135 views/html-floating-button.php:5
+msgid "Floating Button"
+msgstr "Pulsante Fisso"
 
-#: includes/page-setup.php:49 spoki.php:132
-msgid "New"
-msgstr "Nuovo"
-
-#: includes/page-setup.php:54 spoki.php:134
+#: includes/page-setup.php:49 spoki.php:134
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/page-setup.php:57 spoki.php:135 views/html-floating-button.php:5
-msgid "Floating Button"
-msgstr "Pulsante Fisso"
+#: includes/page-setup.php:53 spoki.php:133 views/html-abandoned-carts.php:11
+msgid "Abandoned Carts"
+msgstr "Carrelli Abbandonati"
+
+#: includes/page-setup.php:55 spoki.php:132 views/html-woocommerce.php:140
+msgid "New"
+msgstr "Nuovo"
 
 #: includes/page-setup.php:77
 msgid "Feedback"
@@ -77,15 +77,19 @@ msgstr "Feedback"
 msgid "Need Support?"
 msgstr "Richiedi Supporto"
 
-#: spoki.php:656 spoki.php:731 views/html-woocommerce.php:195 views/html-woocommerce.php:371
+#: spoki.php:661 views/html-floating-button.php:222
+msgid "Chat with us 👋"
+msgstr "Chatta con noi 👋"
+
+#: spoki.php:694 spoki.php:769 views/html-woocommerce.php:251 views/html-woocommerce.php:427
 msgid "Request support on WhatsApp"
 msgstr "Richiedi assistenza su WhatsApp"
 
-#: spoki.php:660 spoki.php:685 spoki.php:735 views/html-woocommerce.php:213 views/html-woocommerce.php:389 views/html-woocommerce.php:565
+#: spoki.php:698 spoki.php:723 spoki.php:773 views/html-woocommerce.php:269 views/html-woocommerce.php:445 views/html-woocommerce.php:621
 msgid "Hi, I want to buy:"
 msgstr "Salve, vorrei acquistare:"
 
-#: spoki.php:681 views/html-woocommerce.php:547
+#: spoki.php:719 views/html-woocommerce.php:603
 msgid "Order via WhatsApp"
 msgstr "Ordina su WhatsApp"
 
@@ -101,8 +105,8 @@ msgstr "Abilita il monitoraggio"
 msgid "Start capturing abandoned carts"
 msgstr "Inizia a tracciare i carrelli abbandonati"
 
-#: views/html-abandoned-carts.php:34 views/html-account-overview.php:113 views/html-floating-button.php:24 views/html-floating-button.php:40 views/html-floating-button.php:62 views/html-floating-button.php:79 views/html-floating-button.php:97 views/html-floating-button.php:116 views/html-floating-button.php:135 views/html-floating-button.php:154 views/html-floating-button.php:171 views/html-floating-button.php:188 views/html-floating-button.php:205 views/html-onboarding.php:33 views/html-onboarding.php:72 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-settings.php:53 views/html-settings.php:112 views/html-settings.php:130 views/html-woocommerce.php:132 views/html-woocommerce.php:147 views/html-woocommerce.php:179 views/html-woocommerce.php:198 views/html-woocommerce.php:215 views/html-woocommerce.php:232 views/html-woocommerce.php:249 views/html-woocommerce.php:268 views/html-woocommerce.php:287 views/html-woocommerce.php:306 views/html-woocommerce.php:338
-#: views/html-woocommerce.php:355 views/html-woocommerce.php:374 views/html-woocommerce.php:392 views/html-woocommerce.php:409 views/html-woocommerce.php:426 views/html-woocommerce.php:445 views/html-woocommerce.php:464 views/html-woocommerce.php:483 views/html-woocommerce.php:515 views/html-woocommerce.php:550 views/html-woocommerce.php:567 views/html-woocommerce.php:584 views/html-woocommerce.php:601 views/html-woocommerce.php:620 views/html-woocommerce.php:639 views/html-woocommerce.php:658
+#: views/html-abandoned-carts.php:34 views/html-account-overview.php:113 views/html-floating-button.php:24 views/html-floating-button.php:40 views/html-floating-button.php:62 views/html-floating-button.php:79 views/html-floating-button.php:97 views/html-floating-button.php:116 views/html-floating-button.php:135 views/html-floating-button.php:154 views/html-floating-button.php:195 views/html-floating-button.php:240 views/html-floating-button.php:257 views/html-floating-button.php:274 views/html-floating-button.php:315 views/html-floating-button.php:340 views/html-floating-button.php:357 views/html-floating-button.php:374 views/html-onboarding.php:33 views/html-onboarding.php:72 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-settings.php:53 views/html-settings.php:112 views/html-settings.php:130 views/html-woocommerce.php:163 views/html-woocommerce.php:184 views/html-woocommerce.php:203 views/html-woocommerce.php:235 views/html-woocommerce.php:254
+#: views/html-woocommerce.php:271 views/html-woocommerce.php:288 views/html-woocommerce.php:305 views/html-woocommerce.php:324 views/html-woocommerce.php:343 views/html-woocommerce.php:362 views/html-woocommerce.php:394 views/html-woocommerce.php:411 views/html-woocommerce.php:430 views/html-woocommerce.php:448 views/html-woocommerce.php:465 views/html-woocommerce.php:482 views/html-woocommerce.php:501 views/html-woocommerce.php:520 views/html-woocommerce.php:539 views/html-woocommerce.php:571 views/html-woocommerce.php:606 views/html-woocommerce.php:623 views/html-woocommerce.php:640 views/html-woocommerce.php:657 views/html-woocommerce.php:676 views/html-woocommerce.php:695 views/html-woocommerce.php:714
 msgid "Note"
 msgstr "Nota"
 
@@ -131,7 +135,7 @@ msgstr "Spoki PRO"
 msgid " Allows you to trigger webhook automatically upon cart abandonment and recovery"
 msgstr " Consente di attivare automaticamente il webhook in caso di abbandono e recupero del carrello"
 
-#: views/html-abandoned-carts.php:84 views/html-woocommerce.php:10 views/html-woocommerce.php:668
+#: views/html-abandoned-carts.php:84 views/html-woocommerce.php:10 views/html-woocommerce.php:724
 msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
 msgstr "Installa e attiva il plug-in <strong>WooCommerce</strong> per abilitare le funzionalità Spoki per WooCommerce."
 
@@ -200,11 +204,11 @@ msgstr "Il contatto è una persona con cui puoi inviare notifiche illimitate dur
 msgid "Insert the fixed WhatsApp chat button on your website and receive information requests from your customers, to your number."
 msgstr "Inserisci il pulsante fisso WhatsApp di chat sul tuo sito web e ricevi le richieste di informazioni dai tuoi clienti, sul tuo numero."
 
-#: views/html-floating-button.php:14 views/html-woocommerce.php:167 views/html-woocommerce.php:326 views/html-woocommerce.php:503
+#: views/html-floating-button.php:14 views/html-woocommerce.php:223 views/html-woocommerce.php:382 views/html-woocommerce.php:559
 msgid "Enable"
 msgstr "Abilita"
 
-#: views/html-floating-button.php:22 views/html-woocommerce.php:176 views/html-woocommerce.php:335 views/html-woocommerce.php:512
+#: views/html-floating-button.php:22 views/html-woocommerce.php:232 views/html-woocommerce.php:391 views/html-woocommerce.php:568
 msgid "Enable the button"
 msgstr "Attiva il pulsante"
 
@@ -212,7 +216,7 @@ msgstr "Attiva il pulsante"
 msgid "If you enable the chat button you make it visible on all pages of the site"
 msgstr "Se attivi il pulsante di chat lo rendi visibile in tutte le pagine del sito"
 
-#: views/html-floating-button.php:31 views/html-woocommerce.php:205 views/html-woocommerce.php:381 views/html-woocommerce.php:557
+#: views/html-floating-button.php:31 views/html-floating-button.php:216 views/html-woocommerce.php:261 views/html-woocommerce.php:437 views/html-woocommerce.php:613
 msgid "Customer Message"
 msgstr "Messaggio del cliente"
 
@@ -240,15 +244,15 @@ msgstr "Destra"
 msgid "Select where to display the button on the screen"
 msgstr "Seleziona dove visualizzare il pulsante sullo schermo"
 
-#: views/html-floating-button.php:69 views/html-woocommerce.php:222 views/html-woocommerce.php:399 views/html-woocommerce.php:574
+#: views/html-floating-button.php:69 views/html-floating-button.php:247 views/html-woocommerce.php:278 views/html-woocommerce.php:455 views/html-woocommerce.php:630
 msgid "Color"
 msgstr "Colore"
 
-#: views/html-floating-button.php:79 views/html-woocommerce.php:232 views/html-woocommerce.php:409 views/html-woocommerce.php:584
+#: views/html-floating-button.php:79 views/html-woocommerce.php:288 views/html-woocommerce.php:465 views/html-woocommerce.php:640
 msgid "Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)"
 msgstr "Imposta il colore di sfondo del pulsante (Consigliato: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)"
 
-#: views/html-floating-button.php:86 views/html-woocommerce.php:239 views/html-woocommerce.php:416 views/html-woocommerce.php:591
+#: views/html-floating-button.php:86 views/html-woocommerce.php:295 views/html-woocommerce.php:472 views/html-woocommerce.php:647
 msgid "Border type"
 msgstr "Tipo bordo"
 
@@ -256,15 +260,15 @@ msgstr "Tipo bordo"
 msgid "Circle"
 msgstr "Rotondo"
 
-#: views/html-floating-button.php:93 views/html-woocommerce.php:246 views/html-woocommerce.php:423 views/html-woocommerce.php:598
+#: views/html-floating-button.php:93 views/html-woocommerce.php:302 views/html-woocommerce.php:479 views/html-woocommerce.php:654
 msgid "Squared"
 msgstr "Quadrato"
 
-#: views/html-floating-button.php:94 views/html-woocommerce.php:245 views/html-woocommerce.php:422 views/html-woocommerce.php:597
+#: views/html-floating-button.php:94 views/html-woocommerce.php:301 views/html-woocommerce.php:478 views/html-woocommerce.php:653
 msgid "Rounded"
 msgstr "Arrotondato"
 
-#: views/html-floating-button.php:97 views/html-woocommerce.php:249 views/html-woocommerce.php:426 views/html-woocommerce.php:601
+#: views/html-floating-button.php:97 views/html-woocommerce.php:305 views/html-woocommerce.php:482 views/html-woocommerce.php:657
 msgid "Choose the button border type"
 msgstr "Scegli il tipo di bordo del pulsante"
 
@@ -293,86 +297,170 @@ msgid "Set the size of the button"
 msgstr "Imposta la dimensione del pulsante"
 
 #: views/html-floating-button.php:161
+msgid "Label"
+msgstr "Etichetta"
+
+#: views/html-floating-button.php:163
+msgid "Display a label for your floating button to entice the user to click on the button."
+msgstr "Mostra un’etichetta per il tuo pulsante fisso per invogliare l’utente a cliccare sul pulsante."
+
+#: views/html-floating-button.php:169
+msgid "Enable label"
+msgstr "Abilita etichetta"
+
+#: views/html-floating-button.php:177
+msgid "Show label"
+msgstr "Mostra etichetta"
+
+#: views/html-floating-button.php:183 views/html-floating-button.php:303
+msgid "Delay"
+msgstr "Delay"
+
+#: views/html-floating-button.php:192 views/html-floating-button.php:312
+msgid "seconds"
+msgstr "secondi"
+
+#: views/html-floating-button.php:195
+msgid "Show the label after this delay (0 = immediately)"
+msgstr "Mostra l’etichetta dopo questo delay (0 = immediatamente)"
+
+#: views/html-floating-button.php:202
+msgid "Show on hover"
+msgstr "Mostra al passaggio del mouse"
+
+#: views/html-floating-button.php:210
+msgid "Show label only on button hover"
+msgstr "Mostra etichetta solo al passaggio del mouse sul pulsante"
+
+#: views/html-floating-button.php:228 views/html-woocommerce.php:350 views/html-woocommerce.php:527 views/html-woocommerce.php:702
+msgid "Font size"
+msgstr "Dimensione del font"
+
+#: views/html-floating-button.php:240
+msgid "Set the font size of the label"
+msgstr "Imposta la dimensione del carattere dell’etichetta"
+
+#: views/html-floating-button.php:257
+msgid "Set the color of the text of the label (Suggested: <i>#333333</i> - <i>rgb(51, 51, 51)</i>)"
+msgstr "Imposta il colore del testo del pulsante (Consigliato: <i>#333333</i> - <i>rgb(51, 51, 51)</i>)"
+
+#: views/html-floating-button.php:264
+msgid "Background Color"
+msgstr "Colore di sfondo"
+
+#: views/html-floating-button.php:274
+msgid "Set the background color of the label (Suggested: <i>#FFFFFF</i> - <i>rgb(255, 255, 255)</i>)"
+msgstr "Imposta il colore di sfondo del pulsante (Consigliato: <i>#FFFFFF</i> - <i>rgb(255, 255, 255)</i>)"
+
+#: views/html-floating-button.php:281
+msgid "Pop-up"
+msgstr "Pop-up"
+
+#: views/html-floating-button.php:283
+msgid "Show the unread message pop-up to entice the user to click on the button."
+msgstr "Mostra il pop-up di messaggio non letto per invogliare l’utente a fare clic sul pulsante."
+
+#: views/html-floating-button.php:289
+msgid "Enable pop-up"
+msgstr "Abilita pop-up"
+
+#: views/html-floating-button.php:297
+msgid "Show pop-up"
+msgstr "Mostra pop-up"
+
+#: views/html-floating-button.php:315
+msgid "Show the pop-up after this delay (0 = immediately)"
+msgstr "Mostra il pop-up dopo questo delay (0 = immediatamente)"
+
+#: views/html-floating-button.php:322
+msgid "Visibility rules"
+msgstr "Regole di visibilità"
+
+#: views/html-floating-button.php:324
+msgid "Set custom visibility rules for the floating button."
+msgstr "Imposta regole di visibilità personalizzate per il pulsante fisso."
+
+#: views/html-floating-button.php:330
 msgid "Hide on Mobile"
 msgstr "Nascondi su Mobile"
 
-#: views/html-floating-button.php:169
+#: views/html-floating-button.php:338
 msgid "Hide Floating Button on Mobile"
 msgstr "Nascondi il Pulsante Fisso su Mobile"
 
-#: views/html-floating-button.php:171
+#: views/html-floating-button.php:340
 msgid "The floating button will be hidden on mobile resolutions"
 msgstr "Il pulsante fisso sarà nascosto per le risoluzioni mobile"
 
-#: views/html-floating-button.php:178
+#: views/html-floating-button.php:347
 msgid "Hide on Tablet"
 msgstr "Nascondi su Tablet"
 
-#: views/html-floating-button.php:186
+#: views/html-floating-button.php:355
 msgid "Hide Floating Button on Tablet"
 msgstr "Nascondi il Pulsante Fisso su Tablet"
 
-#: views/html-floating-button.php:188
+#: views/html-floating-button.php:357
 msgid "The floating button will be hidden on tablet resolutions"
 msgstr "Il pulsante fisso sarà nascosto sulle risoluzioni tablet"
 
-#: views/html-floating-button.php:195
+#: views/html-floating-button.php:364
 msgid "Hide on Desktop"
 msgstr "Nascondi su Desktop"
 
-#: views/html-floating-button.php:203
+#: views/html-floating-button.php:372
 msgid "Hide Floating Button on Desktop"
 msgstr "Nascondi il Pulsante Fisso su Desktop"
 
-#: views/html-floating-button.php:205
+#: views/html-floating-button.php:374
 msgid "The floating button will be hidden on desktop resolutions"
 msgstr "Il pulsante fisso sarà nascosto sulle risoluzioni desktop"
 
-#: views/html-floating-button.php:212
+#: views/html-floating-button.php:381
 msgid "Hide on Post Page"
 msgstr "Nascondi in pagina Articolo"
 
-#: views/html-floating-button.php:219
+#: views/html-floating-button.php:388
 msgid "Hide Floating Button on all Single Post pages"
 msgstr "Nascondi il Pulsante Fisso in tutte le pagine Articolo"
 
-#: views/html-floating-button.php:225
+#: views/html-floating-button.php:394
 msgid "Hide on Single Page"
 msgstr "Nascondi in Pagine Singole"
 
-#: views/html-floating-button.php:232
+#: views/html-floating-button.php:401
 msgid "Hide Floating Button on all Single pages"
 msgstr "Nascondi il Pulsante Fisso in tutte le pagine Singole"
 
-#: views/html-floating-button.php:239
+#: views/html-floating-button.php:408
 msgid "Hide on Shop Page"
 msgstr "Nascondi in Pagina negozio"
 
-#: views/html-floating-button.php:246
+#: views/html-floating-button.php:415
 msgid "Hide Floating Button on Shop page"
 msgstr "Nascondi il Pulsante Fisso nella pagina Negozio"
 
-#: views/html-floating-button.php:252
+#: views/html-floating-button.php:421
 msgid "Hide on Product Page"
 msgstr "Nascondi nella Pagina Prodotto"
 
-#: views/html-floating-button.php:259
+#: views/html-floating-button.php:428
 msgid "Hide Floating Button on all Product Detail pages"
 msgstr "Nascondi il Pulsante Fisso in tutte le pagine di Dettaglio Prodotto"
 
-#: views/html-floating-button.php:265
+#: views/html-floating-button.php:434
 msgid "Hide on Cart Page"
 msgstr "Nascondi nel Carrello"
 
-#: views/html-floating-button.php:272
+#: views/html-floating-button.php:441
 msgid "Hide Floating Button on Cart page"
 msgstr "Nascondi il Pulsante Fisso nella pagina Carrello"
 
-#: views/html-floating-button.php:278
+#: views/html-floating-button.php:447
 msgid "Hide on Checkout"
 msgstr "Nascondi nel Checkout"
 
-#: views/html-floating-button.php:285
+#: views/html-floating-button.php:454
 msgid "Hide Floating Button on Checkout pages"
 msgstr "Nascondi il Pulsante Fisso nelle pagine di Chackout"
 
@@ -674,7 +762,7 @@ msgstr ""
 "<h2>Perché scegliere Spoki 🤩</h2>\n"
 "<ul>\n"
 "<li>- Invii messaggi per il recupero dei carrelli direttamente sul numero WhatsApp del cliente</li>\n"
-"<li>- Tasso di apertura dei messaggi vicini al 100%</li>\n"
+"<li>- Tasso di apertura dei messaggi vicini al 100&percnt;</li>\n"
 "<li>- Ricevi messaggi sul tuo numero WhatsApp</li>\n"
 "<li>- Utilizzo delle API ufficiali di WhatsApp</li>\n"
 "<li>- Ready to use (configurabile in meno di 1 minuto)</li>\n"
@@ -690,15 +778,15 @@ msgstr ""
 msgid "Order status"
 msgstr "Stato ordine"
 
-#: views/html-woocommerce.php:19 views/html-woocommerce.php:158
+#: views/html-woocommerce.php:19 views/html-woocommerce.php:214
 msgid "Shop page"
 msgstr "Pagina negozio"
 
-#: views/html-woocommerce.php:20 views/html-woocommerce.php:317
+#: views/html-woocommerce.php:20 views/html-woocommerce.php:373
 msgid "Product page"
 msgstr "Pagina prodotto"
 
-#: views/html-woocommerce.php:21 views/html-woocommerce.php:494
+#: views/html-woocommerce.php:21 views/html-woocommerce.php:550
 msgid "Cart page"
 msgstr "Pagina carrello"
 
@@ -730,141 +818,160 @@ msgstr "Lingua notifiche"
 msgid "Test notifications"
 msgstr "Testa notifiche"
 
-#: views/html-woocommerce.php:86
+#: views/html-woocommerce.php:84
 msgid "Order created"
 msgstr "Ordine creato"
 
-#: views/html-woocommerce.php:89
+#: views/html-woocommerce.php:91 views/html-woocommerce.php:109 views/html-woocommerce.php:127 views/html-woocommerce.php:149 views/html-woocommerce.php:177 views/html-woocommerce.php:199
+msgid "Enable notification"
+msgstr "Abilita notifiche"
+
+#: views/html-woocommerce.php:94
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been created! 👍 Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato creato! 👍 Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
 
-#: views/html-woocommerce.php:99
+#: views/html-woocommerce.php:102
 msgid "Order updated"
 msgstr "Ordine aggiornato"
 
-#: views/html-woocommerce.php:102
+#: views/html-woocommerce.php:112
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is \"[ORDER_STATUS]\". Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato aggiornato e il suo stato è “[ORDER_STATUS]”. Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
 
-#: views/html-woocommerce.php:112
+#: views/html-woocommerce.php:120
 msgid "Order deleted"
 msgstr "Ordine annullato"
 
-#: views/html-woocommerce.php:115
+#: views/html-woocommerce.php:130
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is CANCELED. Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato aggiornato e il suo stato è “ANNULLATO”. Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
 
-#: views/html-woocommerce.php:125
+#: views/html-woocommerce.php:138
+msgid "Leave a review"
+msgstr "Lascia una recensione"
+
+#: views/html-woocommerce.php:153
+msgid "Hi [FIRST_NAME]! Thank you for purchasing from [SHOP_NAME]! How satisfied are you with your purchase? Leave us a review here [REVIEW_LINK]"
+msgstr "Ciao [FIRST_NAME]! Grazie per aver acquistato da [SHOP_NAME]! Quanto sei soddisfatto del tuo acquisto? Lasciaci una recensione qui [REVIEW_LINK]"
+
+#: views/html-woocommerce.php:156
+msgid "Review link"
+msgstr "Link recensione"
+
+#: views/html-woocommerce.php:160
+msgid "Leave empty to get review to your WhatsApp telephone"
+msgstr "Lascia vuoto per ricevere la recensione sul tuo telefono WhatsApp"
+
+#: views/html-woocommerce.php:163
+msgid "After <b>5 days</b> from the completion of the order the customer will receive this message that will allow you to receive public reviews wherever you want."
+msgstr "Dopo <b>5 giorni</b> dal completamento dell’ordine il cliente riceverà questo messaggio che ti permetterà di ricevere recensioni pubbliche dove preferisci."
+
+#: views/html-woocommerce.php:170
 msgid "Tracking number added"
 msgstr "Numero di tracciamento aggiunto"
 
-#: views/html-woocommerce.php:128
+#: views/html-woocommerce.php:180
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been shipped! 🚀 Here the shipping info: [SHIPPING_INFO] Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr "👋 Ciao [FIRST_NAME], il tuo ordine n° “[ORDER_NUMBER]” 🛍 del negozio “[SHOP_NAME]” è stato spedito! 🚀 Ecco le informazioni sulla spedizione: [SHIPPING_INFO] Hai bisogno di aiuto? ➡️➡️➡️ [CONTACT_LINK]"
 
-#: views/html-woocommerce.php:132
+#: views/html-woocommerce.php:184
 msgid "All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!"
 msgstr "Tutti i campi relativi al Tracking Number sono automatici fatta eccezione del campo [SHIPPING_INFO] che dovrai compilare inserendo nella nota: “[tracking] seguito dal numero di tracciamento” che vorrai inserire nella nota. GLS si integra in automatico!"
 
-#: views/html-woocommerce.php:141
+#: views/html-woocommerce.php:192
 msgid "Abandoned carts"
 msgstr "Carrelli Abbandonati"
 
-#: views/html-woocommerce.php:143
-msgid "Enable here"
-msgstr "Abilita qui"
-
-#: views/html-woocommerce.php:147
+#: views/html-woocommerce.php:203
 msgid "Send abandoned cart WhatsApp messages to customers and reduce dropout rates."
 msgstr "Invia messaggi WhatsApp di carrello abbandonato ai clienti e riduci i tassi di abbandono."
 
-#: views/html-woocommerce.php:159
+#: views/html-woocommerce.php:215
 msgid "Add a WhatsApp button for every product in the shop page."
 msgstr "Aggiungi un pulsante WhatsApp per ogni prodotto nella pagina negozio."
 
-#: views/html-woocommerce.php:179
+#: views/html-woocommerce.php:235
 msgid "If you enable the chat button, you make it visible in the product list"
 msgstr "Se attivi il pulsante di chat lo rendi visibile nell’elenco dei prodotti"
 
-#: views/html-woocommerce.php:186 views/html-woocommerce.php:362 views/html-woocommerce.php:538
+#: views/html-woocommerce.php:242 views/html-woocommerce.php:418 views/html-woocommerce.php:594
 msgid "Button text (CTA)"
 msgstr "Testo pulsante (CTA)"
 
-#: views/html-woocommerce.php:198 views/html-woocommerce.php:374 views/html-woocommerce.php:550
+#: views/html-woocommerce.php:254 views/html-woocommerce.php:430 views/html-woocommerce.php:606
 msgid "Enter the text visible on the button"
 msgstr "Inserisci il testo visibile sul pulsante"
 
-#: views/html-woocommerce.php:215
+#: views/html-woocommerce.php:271
 msgid "Preset message in chat that the customer can send via a button to request product information"
 msgstr "Messaggio preimpostato in chat che il cliente potrà inviare tramite pulsante per richiedere info sui prodotti"
 
-#: views/html-woocommerce.php:256 views/html-woocommerce.php:433 views/html-woocommerce.php:608
+#: views/html-woocommerce.php:312 views/html-woocommerce.php:489 views/html-woocommerce.php:664
 msgid "Spece before button"
 msgstr "Spazio prima del pulsante"
 
-#: views/html-woocommerce.php:268 views/html-woocommerce.php:445 views/html-woocommerce.php:620
+#: views/html-woocommerce.php:324 views/html-woocommerce.php:501 views/html-woocommerce.php:676
 msgid "Set the margin top value of the button"
 msgstr "Inserisci il valore del margine superiore del pulsante"
 
-#: views/html-woocommerce.php:275 views/html-woocommerce.php:452 views/html-woocommerce.php:627
+#: views/html-woocommerce.php:331 views/html-woocommerce.php:508 views/html-woocommerce.php:683
 msgid "Space after button"
 msgstr "Spazio dopo il pulsante"
 
-#: views/html-woocommerce.php:287 views/html-woocommerce.php:464 views/html-woocommerce.php:639
+#: views/html-woocommerce.php:343 views/html-woocommerce.php:520 views/html-woocommerce.php:695
 msgid "Set the margin bottom value of the button"
 msgstr "Inserisci il valore del margine inferiore del pulsante"
 
-#: views/html-woocommerce.php:294 views/html-woocommerce.php:471 views/html-woocommerce.php:646
-msgid "Font size"
-msgstr "Dimensione del font"
-
-#: views/html-woocommerce.php:306 views/html-woocommerce.php:483 views/html-woocommerce.php:658
+#: views/html-woocommerce.php:362 views/html-woocommerce.php:539 views/html-woocommerce.php:714
 msgid "Set the font size of the button"
 msgstr "Imposta la dimensione del carattere del pulsante"
 
-#: views/html-woocommerce.php:318
+#: views/html-woocommerce.php:374
 msgid "Add the WhatsApp button on the product detail page."
 msgstr "Aggiungi il pulsante WhatsApp nella pagina di dettaglio del prodotto."
 
-#: views/html-woocommerce.php:338
+#: views/html-woocommerce.php:394
 msgid "If you enable the chat button you make it visible in the product detail"
 msgstr "Se attivi il pulsante di chat lo rendi visibile nel dettaglio prodotto"
 
-#: views/html-woocommerce.php:345
+#: views/html-woocommerce.php:401
 msgid "Button position"
 msgstr "Posizione pulsante"
 
-#: views/html-woocommerce.php:351
+#: views/html-woocommerce.php:407
 msgid "After Add to Cart Button"
 msgstr "Dopo il pulsante Aggiungi al carrello"
 
-#: views/html-woocommerce.php:352
+#: views/html-woocommerce.php:408
 msgid "After Short Description"
 msgstr "Dopo la descrizione breve"
 
-#: views/html-woocommerce.php:355
+#: views/html-woocommerce.php:411
 msgid "Choose where to insert the chat button"
 msgstr "Scegli dove inserire il pulsante di chat"
 
-#: views/html-woocommerce.php:392 views/html-woocommerce.php:567
+#: views/html-woocommerce.php:448 views/html-woocommerce.php:623
 msgid "The customer will send you the following message via WhatsApp whenever press on this button"
 msgstr "Il cliente ti invierà il seguente messaggio tramite WhatsApp ogni volta che preme questo pulsante"
 
-#: views/html-woocommerce.php:495
+#: views/html-woocommerce.php:551
 msgid "Add a WhatsApp button in the cart page."
 msgstr "Aggiungi il pulsante WhatsApp nella pagina del carrello."
 
-#: views/html-woocommerce.php:515
+#: views/html-woocommerce.php:571
 msgid "If you enable the chat button you make it visible in the cart page"
 msgstr "Se attivi il pulsante di chat lo rendi visibile nella pagina carrello"
 
-#: views/html-woocommerce.php:522
+#: views/html-woocommerce.php:578
 msgid "Hide \"Proceed to Checkout\" button"
 msgstr "Nascondi il pulsante “Procedi con l’ordine”"
 
-#: views/html-woocommerce.php:531
+#: views/html-woocommerce.php:587
 msgid "Hide \"Proceed to Checkout\" button and show the WhatsApp button only in the cart page"
 msgstr "Nascondi il pulsante “Procedi con l’ordine” e mostra solo il pulsaste WhatsApp nella pagina carrello"
+
+#~ msgid "Enable here"
+#~ msgstr "Abilita qui"
 
 #~ msgid "Add WhatsApp chat button on your website and send WooCommerce status order notifications using WhatsApp!"
 #~ msgstr "Aggiungi il pulsante di chat WhatsApp sul tuo sito e invia notifiche WhatsApp sullo stato dell’ordine WooCommerce ai clienti!"

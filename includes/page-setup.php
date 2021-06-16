@@ -42,19 +42,19 @@ if ($has_wc && ($is_free || !$has_abandoned_carts)): ?>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Welcome') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Welcome') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('Dashboard', "spoki"); ?>
         </a>
-        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Abandoned Carts') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Abandoned Carts') ? 'nav-tab-active' : ''; ?>">
-            <div class="nav-tab-content">
-                <?php _e('Abandoned Carts', "spoki"); ?>
-				<?php if (!$has_abandoned_carts): ?>
-                    <div class="spoki-badge"><?php _e('New', "spoki") ?> 🎉</div>
-				<?php endif; ?>
-            </div>
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Floating Button') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Floating Button') ? 'nav-tab-active' : ''; ?>">
+			<?php _e('Floating Button', "spoki"); ?>
         </a>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('WooCommerce') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'WooCommerce') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('WooCommerce', "spoki"); ?>
         </a>
-        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Floating Button') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Floating Button') ? 'nav-tab-active' : ''; ?>">
-			<?php _e('Floating Button', "spoki"); ?>
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Abandoned Carts') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Abandoned Carts') ? 'nav-tab-active' : ''; ?>">
+            <div class="nav-tab-content">
+				<?php _e('Abandoned Carts', "spoki"); ?>
+				<?php if (!$has_abandoned_carts): ?>
+                    <div class="spoki-badge"><?php _e('New', "spoki") ?> 🎉</div>
+				<?php endif; ?>
+            </div>
         </a>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Settings') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Settings') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('Settings', "spoki"); ?>

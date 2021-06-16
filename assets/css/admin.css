@@ -203,4 +203,6 @@
     color: black;
     font-weight: normal;
     white-space: nowrap;
+    width: max-content;
+    box-sizing: border-box;
 }

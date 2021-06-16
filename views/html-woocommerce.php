@@ -79,11 +79,16 @@ if (false == $has_wc) : ?>
 
                 <table class="form-table">
                     <tr>
+                        <th>
+                            <label for="check_order_created">
+                                <b><?php _e('Order created', "spoki") ?></b>
+                            </label>
+                        </th>
                         <td>
                             <input class="notification-check" type="checkbox" id="check_order_created"
                                    name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_created]"
                                    value="1" <?php if (isset($this->options['woocommerce']['order_created'])) echo checked(1, $this->options['woocommerce']['order_created'], false) ?>>
-                            <label for="check_order_created"><?php _e('Order created', "spoki") ?></label>
+                            <label for="check_order_created"><?php _e('Enable notification', "spoki") ?></label>
                             <blockquote>
                                 <code id="order_created_template">
 									<?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been created! 👍 Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
@@ -92,11 +97,16 @@ if (false == $has_wc) : ?>
                         </td>
                     </tr>
                     <tr>
+                        <th>
+                            <label for="check_order_updated">
+                                <b><?php _e('Order updated', "spoki") ?></b>
+                            </label>
+                        </th>
                         <td>
                             <input class="notification-check" type="checkbox" id="check_order_updated"
                                    name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_updated]"
                                    value="1" <?php if (isset($this->options['woocommerce']['order_updated'])) echo checked(1, $this->options['woocommerce']['order_updated'], false) ?>>
-                            <label for="check_order_updated"><?php _e('Order updated', "spoki") ?></label>
+                            <label for="check_order_updated"><?php _e('Enable notification', "spoki") ?></label>
                             <blockquote>
                                 <code id="order_updated_template">
 									<?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is \"[ORDER_STATUS]\". Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
@@ -105,11 +115,16 @@ if (false == $has_wc) : ?>
                         </td>
                     </tr>
                     <tr>
+                        <th>
+                            <label for="check_order_deleted">
+                                <b><?php _e('Order deleted', "spoki") ?></b>
+                            </label>
+                        </th>
                         <td>
                             <input class="notification-check" type="checkbox" id="check_order_deleted"
                                    name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_deleted]"
                                    value="1" <?php if (isset($this->options['woocommerce']['order_deleted'])) echo checked(1, $this->options['woocommerce']['order_deleted'], false) ?>>
-                            <label for="check_order_deleted"><?php _e('Order deleted', "spoki") ?></label>
+                            <label for="check_order_deleted"><?php _e('Enable notification', "spoki") ?></label>
                             <blockquote>
                                 <code id="order_deleted_template">
 									<?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is CANCELED. Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
@@ -118,11 +133,48 @@ if (false == $has_wc) : ?>
                         </td>
                     </tr>
                     <tr>
+                        <th>
+                            <label for="leave_review" style="align-items: center;display: inline-flex;">
+                                <span><b><?php _e('Leave a review', "spoki") ?></b></span>
+								<?php if (!isset($this->options['woocommerce']['leave_review']) || $this->options['woocommerce']['leave_review'] != 1): ?>
+                                    <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
+								<?php endif ?>
+                            </label>
+                        </th>
+                        <td>
+                            <input class="notification-check" type="checkbox" id="leave_review"
+                                   name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review]"
+                                   value="1" <?php if (isset($this->options['woocommerce']['leave_review'])) echo checked(1, $this->options['woocommerce']['leave_review'], false) ?>>
+                            <label for="leave_review">
+                                <?php _e('Enable notification', "spoki") ?>
+                            </label>
+                            <blockquote>
+                                <code id="leave_review_template">
+									<?php _e("Hi [FIRST_NAME]! Thank you for purchasing from [SHOP_NAME]! How satisfied are you with your purchase? Leave us a review here [REVIEW_LINK]", "spoki") ?>
+                                </code>
+                            </blockquote>
+                            <label><?php _e('Review link', "spoki") ?>:</label>
+                            <input type="text" class="regular-text"
+                                   name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review_link]"
+                                   value="<?php if (isset($this->options['woocommerce']['leave_review_link']) && trim($this->options['woocommerce']['leave_review_link']) != '') echo $this->options['woocommerce']['leave_review_link'] ?>"
+                                   placeholder="<?php _e('Leave empty to get review to your WhatsApp telephone', "spoki") ?>"
+                            />
+                            <p class="description">
+                                <b><?php _e("Note", "spoki") ?></b>: <?php _e("After <b>5 days</b> from the completion of the order the customer will receive this message that will allow you to receive public reviews wherever you want.", "spoki") ?>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label for="check_order_note_added">
+                                <b><?php _e('Tracking number added', "spoki") ?></b>
+                            </label>
+                        </th>
                         <td>
                             <input class="notification-check" type="checkbox" id="check_order_note_added"
                                    name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_note_added]"
                                    value="1" <?php if (isset($this->options['woocommerce']['order_note_added'])) echo checked(1, $this->options['woocommerce']['order_note_added'], false) ?>>
-                            <label for="check_order_note_added"><?php _e('Tracking number added', "spoki") ?></label>
+                            <label for="check_order_note_added"><?php _e('Enable notification', "spoki") ?></label>
                             <blockquote>
                                 <code id="tracking_template">
 									<?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been shipped! 🚀 Here the shipping info: [SHIPPING_INFO] Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
@@ -135,12 +187,16 @@ if (false == $has_wc) : ?>
                         </td>
                     </tr>
                     <tr>
+                        <th>
+                            <label>
+                                <b><?php _e('Abandoned carts', "spoki") ?></b>
+                            </label>
+                        </th>
                         <td>
                             <input type="checkbox" disabled >
                             <label>
-								<?php _e('Abandoned carts', "spoki") ?>
                                 <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Abandoned Carts') ?>">
-									<?php _e('Enable here', "spoki") ?>
+									<?php _e('Enable notification', "spoki") ?>
                                 </a>
                             </label>
                             <p class="description">
@@ -206,7 +262,7 @@ if (false == $has_wc) : ?>
                             </label>
                         </th>
                         <td>
-                        <textarea class="regular-text"
+                            <textarea class="regular-text"
                                   name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_text]"
                                   id="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_text]"
                                   rows="5"
@@ -696,6 +752,13 @@ if (false == $has_wc) : ?>
                     "es": "👋 Hola [FIRST_NAME], tu número de pedido [ORDER_NUMBER] 🛍 de la tienda [SHOP_NAME] ha sido actualizado y su estado es Cancelado. 👍 ¿Necesitas ayuda? ➡️➡️➡️ [CONTACT_LINK] <i>no contestes a este mensaje</i>",
                     "pt": "👋 Olá [FIRST_NAME], o número do pedido [ORDER_NUMBER] 🛍 da loja [SHOP_NAME] foi atualizado e seu status é Cancelled.👍 Precisa de ajuda? ➡️➡️➡️ [CONTACT_LINK] <i>não responda a essa mensagem</i>",
                     "fr": "👋 Salut [FIRST_NAME], votre commande n°[ORDER_NUMBER] 🛍 de votre compte [SHOP_NAME] a été mise à jour et son état est Annulé. 👍 Vous avez besoin d’aide? ➡️➡️➡️ [CONTACT_LINK] <i>ne pas répondre</i>",
+                },
+                "leave_review": {
+                    "en": "Hi [FIRST_NAME], thank you for purchasing from [SHOP_NAME]! How satisfied are you with your purchase? Leave us a review here [REVIEW_LINK] <i>do not reply to this message</i>",
+                    "it": "Ciao [FIRST_NAME], grazie di aver acquistato da [SHOP_NAME]! Quanto sei soddisfatto del tuo acquisto? Lasciaci una recensione qui [REVIEW_LINK] <i>non rispondere a questo messaggio</i>",
+                    "es": "Hola [FIRST_NAME], ¡gracias por haber comprado en [SHOP_NAME]! ¿Cuánto estás satisfecho de tu compra? Déjanos una reseña aquí [REVIEW_LINK] <i>no contestes a este mensaje</i>",
+                    "pt": "Olá [FIRST_NAME], obrigado por comprar em [SHOP_NAME]! Quão satisfeito você está com sua compra? Deixe-nos um comentário aqui [REVIEW_LINK] <i>não responda a esta mensagem</i>",
+                    "fr": "Salut [FIRST_NAME], merci d'avoir acheté chez [SHOP_NAME]! Comment étiez-vous satisfait de votre achat? Laissez un commentaire ici [REVIEW_LINK] <i>ne pas répondre</i>",
                 },
                 "tracking": {
                     "en": "👋 Hi [FIRST_NAME], we have some news about your order n° [ORDER_NUMBER] 🛍 for the store [SHOP_NAME]! Here the shipping info: [SHIPPING_INFO]👍 Do you need support? ➡️➡️➡️ [CONTACT_LINK] <i>do not reply to this message</i>",

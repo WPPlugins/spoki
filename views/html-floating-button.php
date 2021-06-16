@@ -155,6 +155,175 @@ $has_wc = is_plugin_active('woocommerce/woocommerce.php');
                 </p>
             </td>
         </tr>
+    </table>
+    <br/>
+    <hr/>
+    <h3><?php _e('Label', "spoki") ?></h3>
+    <p class="description">
+		<?php _e("Display a label for your floating button to entice the user to click on the button.", "spoki") ?>
+    </p>
+    <table class="form-table" role="presentation">
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_label]">
+					<?php _e('Enable label', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="checkbox" id="fixed_support_button_show_label"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_label]"
+                       value="1" <?php if (isset($this->options['buttons']['fixed_support_button_show_label'])) echo checked(1, $this->options['buttons']['fixed_support_button_show_label'], false) ?>>
+
+                <label for="fixed_support_button_show_label"><?php _e('Show label', "spoki") ?></label>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_label_delay">
+					<?php _e('Delay', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <label>
+                    <input type="number" id="fixed_support_button_label_delay"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_delay]"
+                           min="0"
+                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_label_delay']) && $this->options['buttons']['fixed_support_button_label_delay'] !== '') ? $this->options['buttons']['fixed_support_button_label_delay'] : '0' ?>">
+					<?php _e('seconds', "spoki") ?>
+                </label>
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Show the label after this delay (0 = immediately)', "spoki") ?>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_label_on_hover]">
+					<?php _e('Show on hover', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="checkbox" id="fixed_support_button_show_label_on_hover"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_label_on_hover]"
+                       value="1" <?php if (isset($this->options['buttons']['fixed_support_button_show_label_on_hover'])) echo checked(1, $this->options['buttons']['fixed_support_button_show_label_on_hover'], false) ?>>
+
+                <label for="fixed_support_button_show_label_on_hover"><?php _e('Show label only on button hover', "spoki") ?></label>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_content]">
+					<?php _e('Customer Message', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <textarea class="regular-text" rows="1"
+                          name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_content]"
+                          placeholder="<?php _e('Chat with us 👋', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_label_content']) && $this->options['buttons']['fixed_support_button_label_content'] !== '') echo $this->options['buttons']['fixed_support_button_label_content'] ?></textarea>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_label_font_size">
+					<?php _e('Font size', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <label>
+                    <input type="number" id="fixed_support_button_label_font_size"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_font_size]"
+                           placeholder="16"
+                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_label_font_size']) && $this->options['buttons']['fixed_support_button_label_font_size'] !== '') ? $this->options['buttons']['fixed_support_button_label_font_size'] : '16' ?>">
+                    px
+                </label>
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the font size of the label', "spoki") ?>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_label_text_color">
+					<?php _e('Color', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="color"
+                       id="fixed_support_button_label_text_color"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_text_color]"
+                       value="<?php echo (isset($this->options['buttons']['fixed_support_button_label_text_color']) && $this->options['buttons']['fixed_support_button_label_text_color'] !== '') ? $this->options['buttons']['fixed_support_button_label_text_color'] : '#333333' ?>"
+                >
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the color of the text of the label (Suggested: <i>#333333</i> - <i>rgb(51, 51, 51)</i>)', "spoki") ?>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_label_background_color">
+					<?php _e('Background Color', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="color"
+                       id="fixed_support_button_label_background_color"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_background_color]"
+                       value="<?php echo (isset($this->options['buttons']['fixed_support_button_label_background_color']) && $this->options['buttons']['fixed_support_button_label_background_color'] !== '') ? $this->options['buttons']['fixed_support_button_label_background_color'] : '#FFFFFF' ?>"
+                >
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the label (Suggested: <i>#FFFFFF</i> - <i>rgb(255, 255, 255)</i>)', "spoki") ?>
+                </p>
+            </td>
+        </tr>
+    </table>
+    <br/>
+    <hr/>
+    <h3><?php _e('Pop-up', "spoki") ?></h3>
+    <p class="description">
+		<?php _e("Show the unread message pop-up to entice the user to click on the button.", "spoki") ?>
+    </p>
+    <table class="form-table" role="presentation">
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_popup]">
+					<?php _e('Enable pop-up', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="checkbox" id="fixed_support_button_show_popup"
+                       name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_popup]"
+                       value="1" <?php if (isset($this->options['buttons']['fixed_support_button_show_popup'])) echo checked(1, $this->options['buttons']['fixed_support_button_show_popup'], false) ?>>
+
+                <label for="fixed_support_button_show_label"><?php _e('Show pop-up', "spoki") ?></label>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <label for="fixed_support_button_popup_delay">
+					<?php _e('Delay', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <label>
+                    <input type="number" id="fixed_support_button_popup_delay"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_popup_delay]"
+                           min="0"
+                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_popup_delay']) && $this->options['buttons']['fixed_support_button_popup_delay'] !== '') ? $this->options['buttons']['fixed_support_button_popup_delay'] : '0' ?>">
+					<?php _e('seconds', "spoki") ?>
+                </label>
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Show the pop-up after this delay (0 = immediately)', "spoki") ?>
+                </p>
+            </td>
+        </tr>
+    </table>
+    <br/>
+    <hr/>
+    <h3><?php _e('Visibility rules', "spoki") ?></h3>
+    <p class="description">
+		<?php _e("Set custom visibility rules for the floating button.", "spoki") ?>
+    </p>
+    <table class="form-table" role="presentation">
         <tr>
             <th scope="row">
                 <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_mobile]">
