@@ -1,10 +1,10 @@
-=== Spoki - Chat Buttons and WooCommerce notifications ===
+=== Spoki - Chat Buttons and WooCommerce Notifications ===
 Contributors: reddoak
 Tags: whatsapp,whatsapp plugin,abandoned cart,whatsapp notification,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,25 +163,41 @@ If your customers click on the fixed chat button on your site, they will send a 
 
 == Screenshots ==
 
-1. WhatsApp floating button | Website (v2.2.0)
-2. WhatsApp buttons | Website Shop Page (v2.2.0)
-3. WhatsApp button | Website Product Page (v2.2.0)
-4. WhatsApp button | Website Cart Page (v2.2.0)
-5. Dashboard | Spoki Admin (v2.2.0)
-6. WooCommerce notifications | Spoki Admin (v2.2.0)
-7. WhatsApp floating button | Spoki Admin (v2.2.0)
-8. WhatsApp shop page buttons | Spoki Admin (v2.2.0)
-9. WhatsApp product page button | Spoki Admin (v2.2.0)
-10. WhatsApp cart page button | Spoki Admin (v2.2.0)
-11. Abandoned Carts | Spoki Admin (v2.2.0)
-12. Settings | Spoki Admin (v2.2.0)
+1. WhatsApp floating button | Website (v2.3.0)
+2. WhatsApp buttons | Website Shop Page (v2.3.0)
+3. WhatsApp button | Website Product Page (v2.3.0)
+4. WhatsApp button | Website Cart Page (v2.3.0)
+5. Statistics | Spoki Admin (v2.3.0)
+6. Customer Notifications | Spoki Admin (v2.3.0)
+7. Seller Notifications | Spoki Admin (v2.3.0)
+8. Abandoned Carts | Spoki Admin (v2.3.0)
+9. Floating Button | Spoki Admin (v2.3.0)
+10. Shop Page | Spoki Admin (v2.3.0)
+11. Product Page | Spoki Admin (v2.3.0)
+12. Cart Page | Spoki Admin (v2.3.0)
+13. Website Buttons | Spoki Admin (v2.3.0)
+14. QR Code | Spoki Admin (v2.3.0)
+15. Settings | Spoki Admin (v2.3.0)
+16. What's New? | Spoki Admin (v2.3.0)
 
 == Changelog ==
+
+= 2.3.0 - 2021-06-23 =
+* Statistics in Dashboard
+* Send Order Created notification to seller
+* Website Buttons
+* QR Code
+* Put product WA button after buy now buttons if exists
+* Attached Spoki in WooCommerce submenu
+* Images in FAB settings for Label & badge
+* Reorganized menu
+* Added "What's New" tab
+* Minor fixes
 
 = 2.2.0 - 2021-06-16 =
 * Review notification with external link after 5 days from order completation
 * Label for Floating Button
-* Pop-up for Floating Button
+* Badge for Floating Button
 
 = 2.1.0 - 2021-06-09 =
 * Abandoned cart feature settings

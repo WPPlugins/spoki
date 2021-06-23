@@ -1,39 +1,30 @@
-/* Spoki Account Overview */
-.spoki-account-overview {
-    border: 1px solid #c3c4c7;
-    margin: 1em 0;
-    padding: 1.5em;
-    background-color: white;
+.spoki-dashboard {
+    display: flex;
+    flex-direction: column;
 }
 
-/* Spoki Account Overview Header */
-.spoki-account-overview .header {
-    width: 100%;
-    display: flex;
-    align-items: center;
+.spoki-account-overview {
+
 }
 
 .spoki-account-overview .header .title {
-    font-weight: 500;
-    line-height: 1;
-    margin-left: 8px;
-    padding: 0;
 }
 
 .spoki-account-overview .header .active-contacts-icon {
     position: relative;
-    width: 45px;
+    width: 30px;
     text-align: left;
+    margin-right: 8px;
 }
 
 .spoki-account-overview .header .active-contacts-icon .anticon-team {
-    font-size: 30px;
+    font-size: 20px;
 }
 
 .spoki-account-overview .header .active-contacts-icon .anticon-message {
-    font-size: 15px;
+    font-size: 10px;
     position: absolute;
-    left: 25px;
+    left: 18px;
     top: 0;
 }
 
@@ -41,56 +32,63 @@
 .spoki-account-overview .body {
     width: 100%;
     display: flex;
-    padding-top: 1.5em;
     justify-content: space-between;
 }
 
-.spoki-account-overview .body .statistic {
+.spoki-statistic {
+    box-sizing: border-box;
     display: flex;
     align-items: flex-start;
     width: 50%;
+    padding-right: 0.5rem;
 }
 
-.spoki-account-overview .body .statistic:first-child {
+.spoki-statistic:first-child {
     padding-right: 1em;
 }
 
-.spoki-account-overview .body .statistic .coins {
+.spoki-statistic .coins {
     font-size: 5em;
     font-weight: 300;
     margin-right: .2em;
     line-height: 1;
 }
 
-.spoki-account-overview .body .statistic .coins.ok {
+.spoki-statistic .coins.ok {
 }
 
-.spoki-account-overview .body .statistic .coins.expiring {
+.spoki-statistic .coins.expiring {
     color: #dba617;
 }
 
-.spoki-account-overview .body .statistic .coins.expired {
+.spoki-statistic .coins.expired {
     color: #d63638;
 }
 
-.spoki-account-overview .body .statistic .label {
+.spoki-statistic .label {
     line-height: 1;
     margin: .5em 0 .2em;
     font-weight: 500;
 }
 
-.spoki-account-overview .body .statistic .subtitle {
+.spoki-statistic .subtitle {
     padding: 0;
     line-height: 1.1;
 }
 
+.spoki-statistic.disabled,
+.spoki-statistic.disabled .label,
+.spoki-statistic.disabled .subtitle
+{
+    color: #CCCCCC;
+}
+
 /* Spoki Account Overview Footer */
 .spoki-account-overview .footer {
-    padding-top: 2em;
 }
 
 .spoki-account-overview .footer .note {
-    margin-top: 1em;
+    margin-top: 0.25rem;
     margin-bottom: 0;
 }
 
@@ -99,11 +97,11 @@
         flex-direction: column;
     }
 
-    .spoki-account-overview .body .statistic {
+    .spoki-statistic {
         width: 100%;
     }
 
-    .spoki-account-overview .body .statistic:first-child {
+    .spoki-statistic:first-child {
         padding-right: 0;
         margin-bottom: 1.5em;
     }

@@ -3,18 +3,20 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$tabs = ['Welcome', 'Floating Button', 'WooCommerce', 'Abandoned Carts', 'Settings'];
+$tabs = ['welcome', 'buttons', 'customer-notifications', 'seller-notifications', 'abandoned-carts', 'settings', 'news'];
 $GLOBALS['current_tab'] = isset($_GET['tab']) && in_array($_GET['tab'], $tabs) ? $_GET['tab'] : $tabs[0];
 $has_telephone = isset($this->options['telephone']) && $this->options['telephone'] != '';
 $has_wc = is_plugin_active('woocommerce/woocommerce.php');
 $is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
+$has_seller_notifications = isset($this->options['woocommerce']['order_created_to_seller']) && $this->options['woocommerce']['order_created_to_seller'] == 1;
+$has_spoki_settings = isset($this->options['secret']) && $this->options['secret'] != '' && isset($this->options['delivery_url']) && $this->options['delivery_url'] != '';
 
 if ($has_wc && ($is_free || !$has_abandoned_carts)): ?>
     <div class="notice notice-warning">
         <p>
 			<?php
-            $link = "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode('Abandoned Carts');
+            $link = "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=abandoned-carts";
 			/* translators: %1$s: Abandoned Carts link. */
             printf(__('<strong>Warning!</strong> Visitors may have abandoned their cart! Discover the new <a href="%1$s">Abandoned Carts</a> feature and reduce dropout rates.', "spoki"), $link) ?>
         </p>
@@ -31,7 +33,7 @@ if ($has_wc && ($is_free || !$has_abandoned_carts)): ?>
         <div class="notice notice-error">
             <p>
 				<?php _e('Please insert a valid telephone number!', "spoki"); ?>
-                <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Settings') ?>">
+                <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=settings">
 					<?php _e('Settings', "spoki") ?>
                 </a>
             </p>
@@ -39,35 +41,48 @@ if ($has_wc && ($is_free || !$has_abandoned_carts)): ?>
 	<?php } ?>
 
     <h2 class="nav-tab-wrapper">
-        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Welcome') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Welcome') ? 'nav-tab-active' : ''; ?>">
-			<?php _e('Dashboard', "spoki"); ?>
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=welcome" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'welcome') ? 'nav-tab-active' : ''; ?>">
+			<?php _e((!$has_wc || !$has_spoki_settings) ? 'Welcome' : 'Statistics', "spoki"); ?>
         </a>
-        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Floating Button') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Floating Button') ? 'nav-tab-active' : ''; ?>">
-			<?php _e('Floating Button', "spoki"); ?>
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=buttons" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'buttons') ? 'nav-tab-active' : ''; ?>">
+			<?php _e('Buttons', "spoki"); ?>
         </a>
-        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('WooCommerce') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'WooCommerce') ? 'nav-tab-active' : ''; ?>">
-			<?php _e('WooCommerce', "spoki"); ?>
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=customer-notifications" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'customer-notifications') ? 'nav-tab-active' : ''; ?>">
+			<?php _e('Customer Notifications', "spoki"); ?>
         </a>
-        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Abandoned Carts') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Abandoned Carts') ? 'nav-tab-active' : ''; ?>">
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=seller-notifications" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'seller-notifications') ? 'nav-tab-active' : ''; ?>">
             <div class="nav-tab-content">
-				<?php _e('Abandoned Carts', "spoki"); ?>
-				<?php if (!$has_abandoned_carts): ?>
-                    <div class="spoki-badge"><?php _e('New', "spoki") ?> 🎉</div>
+				<?php _e('Seller Notifications', "spoki"); ?>
+				<?php if (!$has_seller_notifications): ?>
+                    <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
 				<?php endif; ?>
             </div>
         </a>
-        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Settings') ?>" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'Settings') ? 'nav-tab-active' : ''; ?>">
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'abandoned-carts') ? 'nav-tab-active' : ''; ?>">
+            <div class="nav-tab-content">
+				<?php _e('Abandoned Carts', "spoki"); ?>
+				<?php if (!$has_abandoned_carts): ?>
+                    <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
+				<?php endif; ?>
+            </div>
+        </a>
+        <a style="margin-right: 1rem;"href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=settings" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'settings') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('Settings', "spoki"); ?>
+        </a>
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=news" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'news') ? 'nav-tab-active' : ''; ?>">
+			<?php _e('What\'s New?', "spoki"); ?>
         </a>
     </h2>
 
     <form name="spoki-options-form" method="post" action="options.php">
 		<?php settings_fields('wp-spoki-option');
 		require_once SPOKI_DIR . 'views/html-welcome.php';
-		require_once SPOKI_DIR . 'views/html-floating-button.php';
-		require_once SPOKI_DIR . 'views/html-woocommerce.php';
+		require_once SPOKI_DIR . 'views/html-buttons.php';
+		require_once SPOKI_DIR . 'views/html-customer-notifications.php';
+		require_once SPOKI_DIR . 'views/html-seller-notifications.php';
 		require_once SPOKI_DIR . 'views/html-abandoned-carts.php';
 		require_once SPOKI_DIR . 'views/html-settings.php';
+		require_once SPOKI_DIR . 'views/html-news.php';
 		?>
     </form>
 

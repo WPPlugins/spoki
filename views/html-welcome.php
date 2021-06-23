@@ -1,9 +1,11 @@
 <?php
-$is_current_tab = $GLOBALS['current_tab'] == 'Welcome';
+$has_wc = is_plugin_active('woocommerce/woocommerce.php');
+$is_current_tab = $GLOBALS['current_tab'] == 'welcome';
+$has_spoki_settings = isset($this->options['secret']) && $this->options['secret'] != '' && isset($this->options['delivery_url']) && $this->options['delivery_url'] != '';
 
-if ($is_current_tab) : ?>
-	<?php Spoki()->check_secret_status(); ?>
-	<?php include_once 'html-onboarding.php'; ?>
-	<?php include_once 'html-account-overview.php'; ?>
-	<?php include_once 'html-spoki-overview.php'; ?>
-<?php endif; ?>
+if ($is_current_tab) {
+	Spoki()->check_secret_status();
+	if (!$has_spoki_settings) include_once 'html-onboarding.php';
+	if ($has_spoki_settings) include_once 'html-account-overview.php';
+	if (!$has_wc || !$has_spoki_settings) include_once 'html-spoki-overview.php';
+}

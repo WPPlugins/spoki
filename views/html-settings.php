@@ -1,6 +1,6 @@
 <?php
 $has_wc = is_plugin_active('woocommerce/woocommerce.php');
-$is_current_tab = $GLOBALS['current_tab'] == 'Settings';
+$is_current_tab = $GLOBALS['current_tab'] == 'settings';
 $has_valid_secret = isset($this->options['secret_status']['code']) && $this->options['secret_status']['code'] == 200;
 $has_key = (isset($this->options['secret']) && trim($this->options['secret']) != '') || (isset($this->options['delivery_url']) && trim($this->options['delivery_url']) != '');
 $has_spoki_keys = (isset($this->options['secret']) && trim($this->options['secret']) != '') && (isset($this->options['delivery_url']) && trim($this->options['delivery_url']) != '');
@@ -17,7 +17,7 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
     <div class="notice notice-error">
         <p>
             <b><?php _e('Your Spoki keys are not valid!', "spoki"); ?></b>
-            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=<?php echo urlencode('Settings') ?>">
+            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=settings">
 				<?php _e('Settings', "spoki") ?>
             </a>
         </p>

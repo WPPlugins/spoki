@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.2.0
+ * Version:           2.3.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -10,7 +10,13 @@
  * License:           GPLv2
  */
 
-define('SPOKI_DIR', plugin_dir_path(__FILE__));
+define('SPOKI_PLUGIN_FILE', __FILE__);
+define('SPOKI_BASE', plugin_basename(SPOKI_PLUGIN_FILE));
+define('SPOKI_DIR', plugin_dir_path(SPOKI_PLUGIN_FILE));
+define('SPOKI_URL', plugins_url('/', SPOKI_PLUGIN_FILE));
+define('SPOKI_SETTING_TABLE', 'spoki_setting');
+define('SPOKI_ABANDONMENT_TABLE', 'spoki_abandonment');
+
 include_once SPOKI_DIR . 'includes/constants.php';
 include_once SPOKI_DIR . 'includes/spoki-functions.php';
 
@@ -23,7 +29,9 @@ function add_cron_interval($schedules)
 	return $schedules;
 }
 
-$spoki = Spoki();
+add_action('plugins_loaded', function () {
+	Spoki();
+}, 9);
 
 function Spoki()
 {
@@ -33,7 +41,7 @@ function Spoki()
 final class WpSpoki
 {
 	protected static $_instance = null;
-	private $version = '';
+	public $version = '';
 	private $langs = '';
 	public $shop = [];
 
@@ -56,23 +64,58 @@ final class WpSpoki
 		$this->version = $data['ver'];
 		$this->langs = $data['langs'];
 		$this->options = get_option(SPOKI_OPTIONS);
+
+		$billing_data = isset($this->options['billing_data']) ? $this->options['billing_data'] : [];
+		$has_fixed_support_button = isset($this->options['buttons']['fixed_support_button_check']) && $this->options['buttons']['fixed_support_button_check'] == 1;
+		$has_product_item_listing_button = isset($this->options['woocommerce']['product_item_listing_button_check']) && $this->options['woocommerce']['product_item_listing_button_check'] == 1;
+		$has_cart_button = isset($this->options['woocommerce']['cart_button_check']) && $this->options['woocommerce']['cart_button_check'] == 1;
+		$has_single_product_button = isset($this->options['woocommerce']['single_product_button_check']) && $this->options['woocommerce']['single_product_button_check'] == 1;
+		$has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
+		$has_order_updated_notification = (isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1);
+		$has_order_created_notification = (isset($this->options['woocommerce']['order_created']) && $this->options['woocommerce']['order_created'] == 1);
+		$has_order_deleted_notification = (isset($this->options['woocommerce']['order_deleted']) && $this->options['woocommerce']['order_deleted'] == 1);
+		$has_order_note_added_notification = (isset($this->options['woocommerce']['order_note_added']) && $this->options['woocommerce']['order_note_added'] == 1);
+		$has_leave_review_notification = (isset($this->options['woocommerce']['leave_review']) && $this->options['woocommerce']['leave_review'] == 1);
+		$has_notifications = (
+			$has_order_updated_notification ||
+			$has_order_created_notification ||
+			$has_order_deleted_notification ||
+			$has_order_note_added_notification ||
+			$has_leave_review_notification
+		);
+		$has_order_created_to_seller_notification = (isset($this->options['woocommerce']['order_created_to_seller']) && $this->options['woocommerce']['order_created_to_seller'] == 1);
+
 		$this->shop = [
-			"name" => isset($this->options['shop_name']) ? $this->options['shop_name'] : get_bloginfo('name'),
+			"name" => $this->options['shop_name'] ?? get_bloginfo('name'),
 			"url" => get_bloginfo('url'),
-			"email" => isset($this->options['email']) ? $this->options['email'] : get_bloginfo('admin_email'),
-			"language" => isset($this->options['language']) ? $this->options['language'] : get_bloginfo('language'),
-			"telephone" => (isset($this->options['prefix']) ? $this->options['prefix'] : '') . (isset($this->options['telephone']) ? $this->options['telephone'] : ''),
-			"contact_link" => isset($this->options['account_info']['contact_link']) ? $this->options['account_info']['contact_link'] : null,
+			"email" => $this->options['email'] ?? get_bloginfo('admin_email'),
+			"language" => $this->options['language'] ?? get_bloginfo('language'),
+			"telephone" => ($this->options['prefix'] ?? '') . ($this->options['telephone'] ?? ''),
+			"contact_link" => $this->options['account_info']['contact_link'] ?? null,
+			"billing_data" => $billing_data,
+			"has_fixed_support_button" => $has_fixed_support_button,
+			"has_product_item_listing_button" => $has_product_item_listing_button,
+			"has_cart_button" => $has_cart_button,
+			"has_single_product_button" => $has_single_product_button,
+			"has_abandoned_carts" => $has_abandoned_carts,
+			"has_order_updated_notification" => $has_order_updated_notification,
+			"has_order_created_notification" => $has_order_created_notification,
+			"has_order_deleted_notification" => $has_order_deleted_notification,
+			"has_order_note_added_notification" => $has_order_note_added_notification,
+			"has_leave_review_notification" => $has_leave_review_notification,
+			"has_notifications" => $has_notifications,
+			"has_order_created_to_seller_notification" => $has_order_created_to_seller_notification,
 		];
 
 		add_action('init', 'spoki_update_po_file');
 		add_action('admin_menu', array($this, 'add_option_menu'));
-		add_action('admin_menu', array($this, 'add_submenu'));
+		add_action('admin_menu', array($this, 'add_submenu'), 99);
 		add_filter("plugin_action_links_" . plugin_basename(__FILE__), array($this, 'plugin_settings_link'));
 		add_action('wp_enqueue_scripts', array($this, 'add_styles'));
 		add_action('admin_enqueue_scripts', array($this, 'add_admin_styles'));
 		add_action('updated_option', array($this, 'on_option_added'), 10, 3);
 		add_action('spoki_cron_hook', array($this, 'check_secret_status'));
+		add_filter('auto_update_plugin', array($this, 'auto_update_plugin'), 10, 2);
 
 		if (!wp_next_scheduled('spoki_cron_hook')) {
 			$this->check_secret_status();
@@ -80,9 +123,9 @@ final class WpSpoki
 		}
 
 		$this->includes();
+		$this->render_buttons();
 		$this->handle_woocommerce();
 		$this->handle_abandoned_carts();
-		$this->render_buttons();
 	}
 
 	/**
@@ -101,7 +144,7 @@ final class WpSpoki
 	 */
 	public function plugin_settings_link($links)
 	{
-		$settings_link = '<a href="options-general.php?page=' . SPOKI_PLUGIN_NAME . '">' . __('Settings', SPOKI_PLUGIN_NAME) . '</a>';
+		$settings_link = '<a href="admin.php?page=' . SPOKI_PLUGIN_NAME . '">' . __('Settings', SPOKI_PLUGIN_NAME) . '</a>';
 		array_unshift($links, $settings_link);
 		return $links;
 	}
@@ -128,12 +171,33 @@ final class WpSpoki
 	 */
 	function add_submenu()
 	{
-		$has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
-		$badge = !$has_abandoned_carts ? '<span class="update-plugins bg-spoki" style="min-width: max-content;"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
-		add_submenu_page('spoki', __('Abandoned Carts', "spoki"), "<div style='display:flex;align-items:center;'>" . __('Abandoned Carts', "spoki") . $badge . "</div>", 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=" . urlencode('Abandoned Carts'));
-		add_submenu_page('spoki', __('WooCommerce', "spoki"), __('WooCommerce', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=" . urlencode('WooCommerce'));
-		add_submenu_page('spoki', __('Floating Button', "spoki"), __('Floating Button', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=" . urlencode('Floating Button'));
-		add_submenu_page('spoki', __('Settings', "spoki"), __('Settings', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=" . urlencode('Settings'));
+		$is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
+		$has_woocommerce = is_plugin_active('woocommerce/woocommerce.php');
+		$badge_abandoned_carts = !$this->shop['has_abandoned_carts'] ? '<span class="update-plugins bg-spoki" style="min-width: max-content"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
+		$badge_seller_notifications = !$this->shop['has_order_created_to_seller_notification'] ? '<span class="update-plugins bg-spoki" style="min-width: max-content"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
+
+		add_submenu_page('spoki', __('Statistics', "spoki"), __('Statistics', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=welcome");
+		add_submenu_page('spoki', __('Buttons', "spoki"), __('Buttons', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=buttons");
+		add_submenu_page('spoki', __('Customer Notifications', "spoki"), __('Customer Notifications', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=customer-notifications");
+		add_submenu_page('spoki', __('Seller Notifications', "spoki"), "<div style='display:flex;align-items:center;'>" . __('Seller Notifications', "spoki") . $badge_seller_notifications . "</div>", 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=seller-notifications");
+		add_submenu_page('spoki', __('Abandoned Carts', "spoki"), "<div style='display:flex;align-items:center;'>" . __('Abandoned Carts', "spoki") . $badge_abandoned_carts . "</div>", 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=abandoned-carts");
+		add_submenu_page('spoki', __('Settings', "spoki"), __('Settings', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=settings");
+		if ($is_free) {
+			add_submenu_page('spoki', __('Upgrade', "spoki"), "<span class='color-spoki text-bold'>⇡ " . __('Upgrade', "spoki") . "</span>", 'manage_options', $this->get_plan_link(true));
+		}
+
+		if ($has_woocommerce) {
+			add_submenu_page(
+				'woocommerce',
+				__('Spoki', "spoki"),
+				__('Spoki', "spoki"),
+				'manage_options',
+				"admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=welcome",
+				null,
+				8
+			);
+		}
+
 	}
 
 	/**
@@ -172,6 +236,17 @@ final class WpSpoki
 	}
 
 	/**
+	 * Enable plugin autoupdate
+	 */
+	function auto_update_plugin($update, $item)
+	{
+		$plugins = array('spoki');
+		if (in_array($item->slug, $plugins))
+			return true;
+		else return $update;
+	}
+
+	/**
 	 * Handle option submit
 	 *
 	 * @param $option
@@ -189,7 +264,7 @@ final class WpSpoki
 					"prefix" => $value['onboarding']['prefix'],
 					"onboarding" => null,
 				]);
-				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=' . urlencode('Floating Button'));
+				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=buttons');
 				header("Location: {$url}");
 				exit;
 			}
@@ -211,9 +286,10 @@ final class WpSpoki
 							"order_updated" => 1,
 							"order_deleted" => 1,
 							"order_note_added" => 1,
+							"leave_review" => 1,
 						],
 					]);
-					$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=' . urlencode('WooCommerce'));
+					$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
 					header("Location: {$url}");
 					exit;
 				}
@@ -235,10 +311,81 @@ final class WpSpoki
 				}
 
 				if ($keys_changed) {
-					$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=' . urlencode('Welcome'));
+					$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=welcome');
 					header("Location: {$url}");
 					exit;
 				}
+			}
+
+			/** Enable all notifications from dashboard */
+			if (isset($value['enable_notifications']) && $value['enable_notifications'] == 1) {
+				$this->update_options(get_option(SPOKI_OPTIONS), [
+					"enable_notifications" => 0,
+					"woocommerce" => [
+						"order_created" => 1,
+						"order_updated" => 1,
+						"order_deleted" => 1,
+						"order_note_added" => 1,
+						"leave_review" => 1,
+					]
+				]);
+				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
+				header("Location: {$url}");
+				exit;
+			}
+
+			/** Enable order status notifications from dashboard */
+			if (isset($value['enable_order_status_notifications']) && $value['enable_order_status_notifications'] == 1) {
+				$this->update_options(get_option(SPOKI_OPTIONS), [
+					"enable_order_status_notifications" => 0,
+					"woocommerce" => [
+						"order_created" => 1,
+						"order_updated" => 1,
+						"order_deleted" => 1,
+					]
+				]);
+				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
+				header("Location: {$url}");
+				exit;
+			}
+
+			/** Enable seller notifications from dashboard */
+			if (isset($value['enable_seller_notifications']) && $value['enable_seller_notifications'] == 1) {
+				$this->update_options(get_option(SPOKI_OPTIONS), [
+					"enable_seller_notifications" => 0,
+					"woocommerce" => [
+						"order_created_to_seller" => 1,
+					]
+				]);
+				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=seller-notifications');
+				header("Location: {$url}");
+				exit;
+			}
+
+			/** Enable leave review notification from dashboard */
+			if (isset($value['enable_leave_review_notification']) && $value['enable_leave_review_notification'] == 1) {
+				$this->update_options(get_option(SPOKI_OPTIONS), [
+					"enable_leave_review_notification" => 0,
+					"woocommerce" => [
+						"leave_review" => 1,
+					]
+				]);
+				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
+				header("Location: {$url}");
+				exit;
+			}
+
+			/** Enable enable order note added notification from dashboard */
+			if (isset($value['enable_order_note_added_notification']) && $value['enable_order_note_added_notification'] == 1) {
+				$this->update_options(get_option(SPOKI_OPTIONS), [
+					"enable_order_note_added_notification" => 0,
+					"woocommerce" => [
+						"order_note_added" => 1,
+					]
+				]);
+				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
+				header("Location: {$url}");
+				exit;
 			}
 		}
 	}
@@ -253,6 +400,9 @@ final class WpSpoki
 			if (is_plugin_active('woocommerce/woocommerce.php')) {
 				if (isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1) {
 					add_action('woocommerce_order_status_changed', array($this, 'send_woocommerce_order_updated_alert'), 10, 3);
+				}
+				if (isset($this->options['woocommerce']['order_created_to_seller']) && $this->options['woocommerce']['order_created_to_seller'] == 1) {
+					add_action('woocommerce_checkout_order_created', array($this, 'send_woocommerce_order_created_to_seller_alert'), 10, 3);
 				}
 				if (isset($this->options['woocommerce']['order_created']) && $this->options['woocommerce']['order_created'] == 1) {
 					add_action('woocommerce_checkout_order_created', array($this, 'send_woocommerce_order_created_alert'), 10, 3);
@@ -280,9 +430,8 @@ final class WpSpoki
 	 */
 	public function handle_abandoned_carts()
 	{
-		if (isset($this->options['abandoned_carts']['enable_tracking_check']) && $this->options['abandoned_carts']['enable_tracking_check'] == 1) {
-			// Add script to track the cart abandonment.
-			add_action('woocommerce_after_checkout_form', array($this, 'track_abandoned_cart'));
+		if (isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1) {
+			// TODO
 		}
 	}
 
@@ -305,6 +454,16 @@ final class WpSpoki
 	{
 		$review_link = (isset($this->options['woocommerce']['leave_review_link']) && $this->options['woocommerce']['leave_review_link'] != "") ? $this->options['woocommerce']['leave_review_link'] : "";
 		$this->send_woocommerce_order_alert($order_get_id, 'order.review', ["review_link" => $review_link]);
+	}
+
+	/**
+	 * Send the Spoki notification for order notify
+	 *
+	 * @param $order_get_id
+	 */
+	public function send_woocommerce_order_created_to_seller_alert($order_get_id)
+	{
+		$this->send_woocommerce_order_alert($order_get_id, 'order.notify');
 	}
 
 	/**
@@ -470,58 +629,48 @@ final class WpSpoki
 	 */
 	public function check_spoki_status()
 	{
-		$secret = isset($this->options['secret']) ? $this->options['secret'] : null;
-		$billing_data = isset($this->options['billing_data']) ? $this->options['billing_data'] : [];
-
-		$has_fixed_support_button = isset($this->options['buttons']['fixed_support_button_check']) && $this->options['buttons']['fixed_support_button_check'] == 1;
-		$has_product_item_listing_button = isset($this->options['woocommerce']['product_item_listing_button_check']) && $this->options['woocommerce']['product_item_listing_button_check'] == 1;
-		$has_cart_button = isset($this->options['woocommerce']['cart_button_check']) && $this->options['woocommerce']['cart_button_check'] == 1;
-		$has_single_product_button = isset($this->options['woocommerce']['single_product_button_check']) && $this->options['woocommerce']['single_product_button_check'] == 1;
-		$has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
+		$secret = $this->options['secret'] ?? null;
 		$has_woocommerce = is_plugin_active('woocommerce/woocommerce.php');
-		$has_notifications = (is_plugin_active('woocommerce/woocommerce.php')) && (
-				(isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1) ||
-				(isset($this->options['woocommerce']['order_created']) && $this->options['woocommerce']['order_created'] == 1) ||
-				(isset($this->options['woocommerce']['order_deleted']) && $this->options['woocommerce']['order_deleted'] == 1) ||
-				(isset($this->options['woocommerce']['order_note_added']) && $this->options['woocommerce']['order_note_added'] == 1)
-			);
-
 		$request_params = [
 			"headers" => [
 				"Authorization" => $secret,
 				"language" => $this->shop['language'],
 			],
 			"body" => [
+				"is_plugin_active" => true,
+				"plugin_version" => $this->version,
 				"url" => $this->shop['url'],
 				"name" => $this->shop['name'],
 				"language" => $this->shop['language'],
 				"email" => $this->shop['email'],
 				"telephone" => $this->shop['telephone'],
 				"has_woocommerce" => $has_woocommerce,
-				"is_plugin_active" => true,
-				"is_widget_fixed_enabled" => $has_fixed_support_button,
-				"is_widget_woo_shop_enabled" => $has_product_item_listing_button,
-				"is_widget_woo_item_enabled" => $has_single_product_button,
-				"is_widget_woo_cart_enabled" => $has_cart_button,
-				"is_widget_woo_checkout_enabled" => $has_cart_button,
-				"is_woo_send_enabled" => $has_notifications,
-				"is_abandoned_carts_enabled" => $has_abandoned_carts,
-				"plugin_version" => $this->version,
+				"is_widget_fixed_enabled" => $this->shop['has_fixed_support_button'],
+				"is_widget_woo_shop_enabled" => $this->shop['has_product_item_listing_button'],
+				"is_widget_woo_item_enabled" => $this->shop['has_single_product_button'],
+				"is_widget_woo_cart_enabled" => $this->shop['has_cart_button'],
+				"is_widget_woo_checkout_enabled" => $this->shop['has_cart_button'],
+				"is_abandoned_carts_enabled" => $this->shop['has_abandoned_carts'],
+				"is_woo_send_enabled" => $has_woocommerce && $this->shop['has_notifications'],
+				"is_order_updated_notification_enabled" => $this->shop['has_order_updated_notification'],
+				"is_order_created_notification_enabled" => $this->shop['has_order_created_notification'],
+				"is_order_deleted_notification_enabled" => $this->shop['has_order_deleted_notification'],
+				"is_order_note_added_notification_enabled" => $this->shop['has_order_note_added_notification'],
+				"is_leave_review_notification_enabled" => $this->shop['has_leave_review_notification'],
 				"contact_link" => $this->shop['contact_link'] ?: '',
-				"zip_code" => $billing_data['zip_code'] ?: '',
-				"province" => $billing_data['province'] ?: '',
-				"country" => $billing_data['country'] ?: '',
-				"route" => $billing_data['route'] ?: '',
-				"city" => $billing_data['city'] ?: '',
-				"vat_number" => $billing_data['vat_number'] ?: '',
-				"vat_name" => $billing_data['vat_name'] ?: '',
-				"c_f" => $billing_data['c_f'] ?: '',
-				"pec" => $billing_data['pec'] ?: '',
-				"sid" => $billing_data['sid'] ?: '',
+				"zip_code" => $this->shop['billing_data']['zip_code'] ?: '',
+				"province" => $this->shop['billing_data']['province'] ?: '',
+				"country" => $this->shop['billing_data']['country'] ?: '',
+				"route" => $this->shop['billing_data']['route'] ?: '',
+				"city" => $this->shop['billing_data']['city'] ?: '',
+				"vat_number" => $this->shop['billing_data']['vat_number'] ?: '',
+				"vat_name" => $this->shop['billing_data']['vat_name'] ?: '',
+				"c_f" => $this->shop['billing_data']['c_f'] ?: '',
+				"pec" => $this->shop['billing_data']['pec'] ?: '',
+				"sid" => $this->shop['billing_data']['sid'] ?: '',
 			],
 		];
-		$response = wp_remote_post($this->api_status, $request_params);
-		return $response;
+		return wp_remote_post($this->api_status, $request_params);
 	}
 
 	/**
@@ -549,12 +698,12 @@ final class WpSpoki
 
 		// Product Item Listing Button
 		if ($has_product_item_listing_button) {
-			add_action('woocommerce_after_shop_loop_item', array($this, 'render_product_item_listing_button'), 20);
+			add_action('woocommerce_after_shop_loop_item', array($this, 'render_product_item_listing_button'), 99);
 		}
 
 		// Cart Page Button
 		if ($has_cart_button) {
-			add_action('woocommerce_after_cart_totals', array($this, 'render_cart_button'), 20);
+			add_action('woocommerce_after_cart_totals', array($this, 'render_cart_button'), 99);
 		}
 
 		// Single Product Page Button
@@ -562,14 +711,14 @@ final class WpSpoki
 			$position = isset($this->options['woocommerce']['single_product_button_position']) ? $this->options['woocommerce']['single_product_button_position'] : 'after_atc';
 			switch ($position) {
 				case 'under_atc':
-					add_action('woocommerce_after_add_to_cart_form', array($this, 'render_single_product_button'), 5);
+					add_action('woocommerce_after_add_to_cart_form', array($this, 'render_single_product_button'), 99);
 					break;
 				case 'after_shortdesc':
-					add_action('woocommerce_before_add_to_cart_form', array($this, 'render_single_product_button'), 5);
+					add_action('woocommerce_before_add_to_cart_form', array($this, 'render_single_product_button'), 99);
 					break;
 				case 'after_atc':
 				default:
-					add_action('woocommerce_after_add_to_cart_button', array($this, 'render_single_product_button'), 5);
+					add_action('woocommerce_after_add_to_cart_button', array($this, 'render_single_product_button'), 99);
 					break;
 			}
 		}
@@ -593,6 +742,7 @@ final class WpSpoki
     		const content = document.importNode(el, true);
     		const shadowRoot = el.attachShadow({mode: 'open'});
     		el.innerHTML = '';
+    		el.className = el.className.replace('spoki-shadowed-button', '');
     		const style = document.createElement('style');
     		style.innerHTML = document.getElementById('spoki-style-buttons').innerHTML.replace(/(\\r\\n|\\n|\\r)/gm, '');
     		shadowRoot.appendChild(style);
@@ -845,6 +995,16 @@ final class WpSpoki
 	}
 
 	/**
+	 * Get the link to change plan to pro
+	 *
+	 * @return string
+	 */
+	public function get_pro_plan_link(): string
+	{
+		return 'https://spoki.it/piani-e-prezzi-spoki-pro/?';
+	}
+
+	/**
 	 * Update Spoki options
 	 *
 	 * @param $current_options
@@ -897,11 +1057,6 @@ final class WpSpoki
 				'message' => wp_remote_retrieve_response_message($response)
 			]]);
 		}
-	}
-
-	public function track_abandoned_cart()
-	{
-
 	}
 }
 

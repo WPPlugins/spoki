@@ -8,10 +8,39 @@
 
 .bg-spoki {
     background-color: #16D46D !important;
+    color: black !important;
+}
+
+.color-spoki {
+    color: #16D46D !important;
 }
 
 .bg-spoki-secondary {
     background-color: #C3AAE2 !important;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.d-flex{
+    display: flex;
+}
+
+.w-50 {
+    width: 50%;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.flex-direction-column {
+    flex-direction: column;
+}
+
+.align-items-center {
+    align-items: center;
 }
 
 .spoki-admin .title {
@@ -151,6 +180,47 @@
     justify-content: center;
 }
 
+/* ---------- Spoki Card ---------- */
+
+.spoki-card {
+    position: relative;
+    margin: 2rem 0.5rem 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #c3c4c7;
+    background-color: white;
+}
+
+.spoki-card-header {
+    height: 50px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #c3c4c7;
+    box-sizing: border-box;
+}
+
+.spoki-card-header .title {
+    text-align: left;
+    margin: 0;
+}
+
+.spoki-card-header .button {
+    margin-top: 0 !important;
+}
+
+.spoki-card-body {
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.spoki-card-footer {
+    padding: 16px;
+    box-sizing: border-box;
+}
+
 #spoki-support {
     right: 145px;
     background-color: #C3AAE2;
@@ -205,4 +275,14 @@
     white-space: nowrap;
     width: max-content;
     box-sizing: border-box;
+}
+
+@media only screen and (max-width: 767px) {
+    .flex-direction-xs-column {
+        flex-direction: column;
+    }
+
+    .w-xs-100 {
+        width: 100%;
+    }
 }

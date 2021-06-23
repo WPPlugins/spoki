@@ -1,6 +1,6 @@
 <?php
 $has_wc = is_plugin_active('woocommerce/woocommerce.php');
-$is_current_tab = $GLOBALS['current_tab'] == 'Abandoned Carts';
+$is_current_tab = $GLOBALS['current_tab'] == 'abandoned-carts';
 $is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 $is_pro = isset($this->options['account_info']['plan']['slug']) && strpos($this->options['account_info']['plan']['slug'], 'pro') !== false;
 $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
@@ -61,7 +61,7 @@ $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking'
                             <?php _e('Enable Webhook', "spoki") ?>
                         </label>
 						<?php if (!$is_pro): ?>
-                            <a href="<?php print(Spoki()->get_plan_link(true)) ?>" target="_blank" style="text-decoration: none">
+                            <a href="<?php print(Spoki()->get_pro_plan_link()) ?>" target="_blank" style="text-decoration: none">
                                 <div class="spoki-badge bg-spoki-secondary"><?php _e('Spoki PRO', "spoki") ?></div>
                             </a>
 						<?php endif ?>
@@ -89,13 +89,13 @@ $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking'
 		<?php if ($is_free) : ?>
            <div class="spoki-upgrade-card">
                 <img src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/logo.svg' ?>" alt="spoki logo">
-                <h3><?php _e('Upgrade plan and start capturing abandoned carts!', "spoki") ?></h3>
+                <h3><?php _e('Upgrade Plan and start capturing abandoned carts!', "spoki") ?></h3>
                 <p>
 				    <?php _e('Pick a Spoki paid plan to start capturing abandoned carts and reducing dropout rates.', "spoki") ?>
                 </p>
                 <a href="<?php print(Spoki()->get_plan_link(true)) ?>" target="_blank">
                     <button type="button" class="button button-primary bg-spoki" style="border: none">
-				       <?php _e('Pick a plan', "spoki") ?>
+                        ⇡ <?php _e('Upgrade Plan', "spoki") ?>
                     </button>
                 </a>
            </div>
