@@ -2,7 +2,7 @@
 $has_wc = is_plugin_active('woocommerce/woocommerce.php');
 $is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 $is_current_tab = $GLOBALS['current_tab'] == 'customer-notifications';
-$has_abandoned_carts = !$is_free && isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
+$has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
 if (!$has_wc) : ?>
     <div class="notice notice-error">
         <p>

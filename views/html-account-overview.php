@@ -120,6 +120,23 @@ if ($has_wc) :
             </div>
 
             <!-- Abandoned Carts Overview -->
+			<?php
+			$conversion_rate = 0;
+			$abandoned_report = ["no_of_orders" => 0, "revenue" => 0];
+            $recovered_report = ["no_of_orders" => 0, "revenue" => 0];
+            if ($has_abandoned_carts) {
+				$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
+				$abandoned_report = $spoki_abandoned_carts->get_report_by_type(SPOKI_CART_ABANDONED_ORDER);
+				$recovered_report = $spoki_abandoned_carts->get_report_by_type(SPOKI_CART_COMPLETED_ORDER);
+				$conversion_rate = 0;
+				$total_orders    = ( $recovered_report['no_of_orders'] + $abandoned_report['no_of_orders'] );
+				if ( $total_orders ) {
+					$conversion_rate = ( $recovered_report['no_of_orders'] / $total_orders ) * 100;
+				}
+				global  $woocommerce;
+            }
+			$conversion_rate = number_format_i18n( $conversion_rate, 2 );
+			?>
             <div class="spoki-card">
                 <div class="spoki-card-header">
                     <div class="d-flex align-items-center">
@@ -144,7 +161,7 @@ if ($has_wc) :
                 <div class="spoki-card-body d-flex flex-direction-xs-column">
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
                         <span class="coins">
-                            <?php echo 0 ?>
+                            <?php echo $abandoned_report['no_of_orders'] ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Recoverable Orders", "spoki") ?></h3>
@@ -164,7 +181,7 @@ if ($has_wc) :
                     </div>
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
                         <span class="coins">
-                            <?php echo 0 ?>
+                            <?php echo $recovered_report['no_of_orders'] ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Recovered Orders", "spoki") ?></h3>
@@ -182,31 +199,11 @@ if ($has_wc) :
 							<?php endif; ?>
                         </div>
                     </div>
-                    <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
-                        <span class="coins">
-                            <?php echo 0 ?>
-                        </span>
-                        <div>
-                            <h3 class="label"><?php _e("Lost Orders", "spoki") ?></h3>
-                            <p class="subtitle">
-                                <small>
-									<?php _e("Total lost orders", "spoki") ?>.
-                                </small>
-                            </p>
-							<?php if (!$has_abandoned_carts): ?>
-                                <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts">
-                                    <button type="button" class="button button-link">
-										<?php _e('Enable tracking', "spoki") ?>
-                                    </button>
-                                </a>
-							<?php endif; ?>
-                        </div>
-                    </div>
                 </div>
                 <div class="spoki-card-body d-flex flex-direction-xs-column">
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
-                        <span class="coins">
-                            <?php echo 0 ?>
+                        <span class="coins small">
+                            <?php echo esc_attr(get_woocommerce_currency_symbol()) . esc_attr(number_format_i18n($abandoned_report['revenue'], 2)); ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Recoverable Revenue", "spoki") ?></h3>
@@ -225,8 +222,8 @@ if ($has_wc) :
                         </div>
                     </div>
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
-                        <span class="coins">
-                            <?php echo 0 ?>
+                        <span class="coins small">
+                            <?php echo esc_attr(get_woocommerce_currency_symbol()) . esc_attr(number_format_i18n($recovered_report['revenue'], 2)); ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Recovered Revenue", "spoki") ?></h3>
@@ -245,8 +242,8 @@ if ($has_wc) :
                         </div>
                     </div>
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
-                        <span class="coins">
-                            <?php echo 0 ?>
+                        <span class="coins small">
+                            <?php echo esc_attr( $conversion_rate ) . '%'; ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Recovery Rate", "spoki") ?></h3>

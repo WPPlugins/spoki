@@ -54,6 +54,10 @@
     line-height: 1;
 }
 
+.spoki-statistic .coins.small {
+    font-size: 3em;
+}
+
 .spoki-statistic .coins.ok {
 }
 

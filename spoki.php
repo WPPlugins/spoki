@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.3.0
+ * Version:           2.3.1
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -30,6 +30,7 @@ function add_cron_interval($schedules)
 }
 
 add_action('plugins_loaded', function () {
+	/** Init Spoki */
 	Spoki();
 }, 9);
 
@@ -84,6 +85,7 @@ final class WpSpoki
 			$has_leave_review_notification
 		);
 		$has_order_created_to_seller_notification = (isset($this->options['woocommerce']['order_created_to_seller']) && $this->options['woocommerce']['order_created_to_seller'] == 1);
+		$has_cart_recovered_to_seller_notification = (isset($this->options['abandoned_carts']['notify_to_admin']) && $this->options['abandoned_carts']['notify_to_admin'] == 1);
 
 		$this->shop = [
 			"name" => $this->options['shop_name'] ?? get_bloginfo('name'),
@@ -105,7 +107,11 @@ final class WpSpoki
 			"has_leave_review_notification" => $has_leave_review_notification,
 			"has_notifications" => $has_notifications,
 			"has_order_created_to_seller_notification" => $has_order_created_to_seller_notification,
+			"has_cart_recovered_to_seller_notification" => $has_cart_recovered_to_seller_notification,
 		];
+
+		register_activation_hook(SPOKI_PLUGIN_FILE, array($this, 'activation_reset'));
+		register_deactivation_hook(SPOKI_PLUGIN_FILE, array($this, 'deactivation_reset'));
 
 		add_action('init', 'spoki_update_po_file');
 		add_action('admin_menu', array($this, 'add_option_menu'));
@@ -114,9 +120,9 @@ final class WpSpoki
 		add_action('wp_enqueue_scripts', array($this, 'add_styles'));
 		add_action('admin_enqueue_scripts', array($this, 'add_admin_styles'));
 		add_action('updated_option', array($this, 'on_option_added'), 10, 3);
-		add_action('spoki_cron_hook', array($this, 'check_secret_status'));
 		add_filter('auto_update_plugin', array($this, 'auto_update_plugin'), 10, 2);
 
+		add_action('spoki_cron_hook', array($this, 'check_secret_status'));
 		if (!wp_next_scheduled('spoki_cron_hook')) {
 			$this->check_secret_status();
 			wp_schedule_event(time(), 'every_day', 'spoki_cron_hook');
@@ -288,6 +294,10 @@ final class WpSpoki
 							"order_note_added" => 1,
 							"leave_review" => 1,
 						],
+						"abandoned_carts" => [
+							"enable_tracking" => 1,
+							"notify_to_admin" => 1,
+						]
 					]);
 					$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
 					header("Location: {$url}");
@@ -430,9 +440,34 @@ final class WpSpoki
 	 */
 	public function handle_abandoned_carts()
 	{
+
 		if (isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1) {
-			// TODO
+			$this->initialize_cart_abandonment_tables();
+			include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
+			$Abandonment = Spoki_Abandoned_Carts::instance();
+			$spokiDomain = $Abandonment->get_spoki_setting_by_meta("spoki_domain");
+			$Abandonment->set_spoki_setting_by_meta("plugin_activated", "true");
+			$Abandonment->schedule_hook();
+			do_action('spoki_cartflow_ca_init');
+		} elseif (wp_next_scheduled('spoki_abandoned_carts_cron_hook')) {
+			include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
+			$Abandonment = Spoki_Abandoned_Carts::instance();
+			$Abandonment->unschedule_hook();
 		}
+	}
+
+	/**
+	 * Create new database tables for plugin updates.
+	 *
+	 * @return void
+	 */
+	public function initialize_cart_abandonment_tables()
+	{
+
+		include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts-db.php';
+		$db = Spoki_Abandoned_Carts_Db::instance();
+		$db->create_tables();
+		$db->init_tables();
 	}
 
 	/**
@@ -454,6 +489,32 @@ final class WpSpoki
 	{
 		$review_link = (isset($this->options['woocommerce']['leave_review_link']) && $this->options['woocommerce']['leave_review_link'] != "") ? $this->options['woocommerce']['leave_review_link'] : "";
 		$this->send_woocommerce_order_alert($order_get_id, 'order.review', ["review_link" => $review_link]);
+	}
+
+	/**
+	 * Send the Spoki notification for abandoned cart
+	 *
+	 * @param $data
+	 * @return bool
+	 */
+	public function send_woocommerce_abandoned_cart_alert($data): bool
+	{
+		$shop = ["shop" => $this->shop];
+		return $this->spoki_send(array_merge($data, $shop), 'order.abandoned_cart');
+	}
+
+	/**
+	 * Send the Spoki notification for abandoned cart recovered to seller
+	 *
+	 * @param $order_id
+	 */
+	public function send_woocommerce_abandoned_cart_recovered_alert($order_id)
+	{
+		$has_cart_recovered_to_seller_notification = (isset($this->options['abandoned_carts']['notify_to_admin']) && $this->options['abandoned_carts']['notify_to_admin'] == 1);
+
+		if ($has_cart_recovered_to_seller_notification) {
+			$this->send_woocommerce_order_alert($order_id, 'order.resumed_cart');
+		}
 	}
 
 	/**
@@ -631,44 +692,58 @@ final class WpSpoki
 	{
 		$secret = $this->options['secret'] ?? null;
 		$has_woocommerce = is_plugin_active('woocommerce/woocommerce.php');
+
+		$body = [
+			"is_plugin_active" => true,
+			"plugin_version" => $this->version,
+			"url" => $this->shop['url'],
+			"name" => $this->shop['name'],
+			"language" => $this->shop['language'],
+			"email" => $this->shop['email'],
+			"telephone" => $this->shop['telephone'],
+			"has_woocommerce" => $has_woocommerce,
+			"is_widget_fixed_enabled" => $this->shop['has_fixed_support_button'],
+			"is_widget_woo_shop_enabled" => $this->shop['has_product_item_listing_button'],
+			"is_widget_woo_item_enabled" => $this->shop['has_single_product_button'],
+			"is_widget_woo_cart_enabled" => $this->shop['has_cart_button'],
+			"is_widget_woo_checkout_enabled" => $this->shop['has_cart_button'],
+			"is_abandoned_carts_enabled" => $this->shop['has_abandoned_carts'],
+			"is_woo_send_enabled" => $has_woocommerce && $this->shop['has_notifications'],
+			"is_order_updated_notification_enabled" => $this->shop['has_order_updated_notification'],
+			"is_order_created_notification_enabled" => $this->shop['has_order_created_notification'],
+			"is_order_deleted_notification_enabled" => $this->shop['has_order_deleted_notification'],
+			"is_order_note_added_notification_enabled" => $this->shop['has_order_note_added_notification'],
+			"is_leave_review_notification_enabled" => $this->shop['has_leave_review_notification'],
+			"has_cart_recovered_to_seller_notification" => $this->shop['has_cart_recovered_to_seller_notification'],
+			"contact_link" => $this->shop['contact_link'] ?: '',
+			"zip_code" => $this->shop['billing_data']['zip_code'] ?: '',
+			"province" => $this->shop['billing_data']['province'] ?: '',
+			"country" => $this->shop['billing_data']['country'] ?: '',
+			"route" => $this->shop['billing_data']['route'] ?: '',
+			"city" => $this->shop['billing_data']['city'] ?: '',
+			"vat_number" => $this->shop['billing_data']['vat_number'] ?: '',
+			"vat_name" => $this->shop['billing_data']['vat_name'] ?: '',
+			"c_f" => $this->shop['billing_data']['c_f'] ?: '',
+			"pec" => $this->shop['billing_data']['pec'] ?: '',
+			"sid" => $this->shop['billing_data']['sid'] ?: '',
+		];
+
+		if ($this->shop['has_abandoned_carts']) {
+			$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
+			$abandoned_report = $spoki_abandoned_carts->get_report_by_type(SPOKI_CART_ABANDONED_ORDER);
+			$recovered_report = $spoki_abandoned_carts->get_report_by_type(SPOKI_CART_COMPLETED_ORDER);
+			$body["abandoned_carts_reports"] = [
+				"abandoned" => $abandoned_report,
+				"recovered" => $recovered_report,
+			];
+		}
+
 		$request_params = [
 			"headers" => [
 				"Authorization" => $secret,
 				"language" => $this->shop['language'],
 			],
-			"body" => [
-				"is_plugin_active" => true,
-				"plugin_version" => $this->version,
-				"url" => $this->shop['url'],
-				"name" => $this->shop['name'],
-				"language" => $this->shop['language'],
-				"email" => $this->shop['email'],
-				"telephone" => $this->shop['telephone'],
-				"has_woocommerce" => $has_woocommerce,
-				"is_widget_fixed_enabled" => $this->shop['has_fixed_support_button'],
-				"is_widget_woo_shop_enabled" => $this->shop['has_product_item_listing_button'],
-				"is_widget_woo_item_enabled" => $this->shop['has_single_product_button'],
-				"is_widget_woo_cart_enabled" => $this->shop['has_cart_button'],
-				"is_widget_woo_checkout_enabled" => $this->shop['has_cart_button'],
-				"is_abandoned_carts_enabled" => $this->shop['has_abandoned_carts'],
-				"is_woo_send_enabled" => $has_woocommerce && $this->shop['has_notifications'],
-				"is_order_updated_notification_enabled" => $this->shop['has_order_updated_notification'],
-				"is_order_created_notification_enabled" => $this->shop['has_order_created_notification'],
-				"is_order_deleted_notification_enabled" => $this->shop['has_order_deleted_notification'],
-				"is_order_note_added_notification_enabled" => $this->shop['has_order_note_added_notification'],
-				"is_leave_review_notification_enabled" => $this->shop['has_leave_review_notification'],
-				"contact_link" => $this->shop['contact_link'] ?: '',
-				"zip_code" => $this->shop['billing_data']['zip_code'] ?: '',
-				"province" => $this->shop['billing_data']['province'] ?: '',
-				"country" => $this->shop['billing_data']['country'] ?: '',
-				"route" => $this->shop['billing_data']['route'] ?: '',
-				"city" => $this->shop['billing_data']['city'] ?: '',
-				"vat_number" => $this->shop['billing_data']['vat_number'] ?: '',
-				"vat_name" => $this->shop['billing_data']['vat_name'] ?: '',
-				"c_f" => $this->shop['billing_data']['c_f'] ?: '',
-				"pec" => $this->shop['billing_data']['pec'] ?: '',
-				"sid" => $this->shop['billing_data']['sid'] ?: '',
-			],
+			"body" => $body,
 		];
 		return wp_remote_post($this->api_status, $request_params);
 	}
@@ -1014,8 +1089,22 @@ final class WpSpoki
 	{
 		$c_options = is_string($current_options) ? [] : $current_options;
 		if (isset($new_options["woocommerce"])) {
-			$woocommerce = array_merge($c_options["woocommerce"], $new_options["woocommerce"]);
+			$woocommerce = [];
+			if ($c_options["abandoned_carts"]) {
+				$woocommerce = array_merge($c_options["woocommerce"], $new_options["woocommerce"]);
+			} else {
+				$woocommerce = $new_options["woocommerce"];
+			}
 			$new_options["woocommerce"] = $woocommerce;
+		}
+		if (isset($new_options["abandoned_carts"])) {
+			$abandoned_carts = [];
+			if ($c_options["abandoned_carts"]) {
+				$abandoned_carts = array_merge($c_options["abandoned_carts"], $new_options["abandoned_carts"]);
+			} else {
+				$abandoned_carts = $new_options["abandoned_carts"];
+			}
+			$new_options["abandoned_carts"] = $abandoned_carts;
 		}
 		update_option(SPOKI_OPTIONS, array_merge($c_options, $new_options));
 		$this->options = get_option(SPOKI_OPTIONS);
@@ -1057,6 +1146,58 @@ final class WpSpoki
 				'message' => wp_remote_retrieve_response_message($response)
 			]]);
 		}
+	}
+
+	/**
+	 * Activation Reset
+	 */
+	public function activation_reset()
+	{
+		register_uninstall_hook(SPOKI_PLUGIN_FILE, array($this, 'uninstall_plugin'));
+		if (!class_exists('WooCommerce')) {
+			return;
+		}
+		$this->initialize_cart_abandonment_tables();
+		include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
+		$Abandonment = Spoki_Abandoned_Carts::instance();
+		$spokiDomain = $Abandonment->get_spoki_setting_by_meta("spoki_domain");
+		$Abandonment->set_spoki_setting_by_meta("plugin_activated", "true");
+		if ($spokiDomain != null || $spokiDomain != "")
+			$Abandonment->save_webhook_url($spokiDomain);
+		$Abandonment->schedule_hook();
+	}
+
+	/**
+	 * Deactivation Reset
+	 */
+	public function deactivation_reset()
+	{
+		$Abandonment = Spoki_Abandoned_Carts::instance();
+		$Abandonment->unschedule_hook();
+		if (!class_exists('WooCommerce')) {
+			return;
+		}
+		include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
+		$spokiDomain = $Abandonment->get_spoki_setting_by_meta("spoki_domain");
+		$Abandonment->set_spoki_setting_by_meta("plugin_activated", "false");
+		if ($spokiDomain != null || $spokiDomain != "")
+			$Abandonment->disable_webhook_url($spokiDomain);
+	}
+
+	/**
+	 * Uninstall Plugin
+	 */
+	public function uninstall_plugin()
+	{
+		if (!class_exists('WooCommerce')) {
+			return;
+		}
+		include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
+		$Abandonment = Spoki_Abandoned_Carts::instance();
+		$spokiDomain = $Abandonment->get_spoki_setting_by_meta("spoki_domain");
+		$Abandonment->set_spoki_setting_by_meta("plugin_activated", "false");
+		if ($spokiDomain != null || $spokiDomain != "")
+			$Abandonment->disable_webhook_url($spokiDomain);
 	}
 }
 

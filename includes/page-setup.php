@@ -12,7 +12,7 @@ $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking'
 $has_seller_notifications = isset($this->options['woocommerce']['order_created_to_seller']) && $this->options['woocommerce']['order_created_to_seller'] == 1;
 $has_spoki_settings = isset($this->options['secret']) && $this->options['secret'] != '' && isset($this->options['delivery_url']) && $this->options['delivery_url'] != '';
 
-if ($has_wc && ($is_free || !$has_abandoned_carts)): ?>
+if ($has_wc && !$has_abandoned_carts): ?>
     <div class="notice notice-warning">
         <p>
 			<?php
