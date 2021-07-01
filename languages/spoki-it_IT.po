@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.3.1\n"
+"Project-Id-Version: Spoki 2.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-06-30T14:59:28+00:00\n"
-"PO-Revision-Date: 2021-06-30 16:59+0200\n"
+"POT-Creation-Date: 2021-07-01T09:48:10+00:00\n"
+"PO-Revision-Date: 2021-07-01 11:49+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -37,7 +37,7 @@ msgstr "https://reddoak.com"
 msgid "<strong>Warning!</strong> Visitors may have abandoned their cart! Discover the new <a href=\"%1$s\">Abandoned Carts</a> feature and reduce dropout rates."
 msgstr "<strong>Attenzione!</strong> I tuoi visitatori potrebbero aver abbandonato il proprio carrello! Scopri la nuova funzionalità <a href=“%1$s”>Carrelli abbandonati</a> e riduci i tassi di abbandono."
 
-#: includes/page-setup.php:28 spoki.php:198 spoki.php:199
+#: includes/page-setup.php:28 spoki.php:199 spoki.php:200
 msgid "Spoki"
 msgstr "Spoki"
 
@@ -45,27 +45,27 @@ msgstr "Spoki"
 msgid "Please insert a valid telephone number!"
 msgstr "Inserisci un numero di telefono valido!"
 
-#: includes/page-setup.php:37 includes/page-setup.php:70 spoki.php:190 views/html-account-overview.php:156 views/html-account-overview.php:284 views/html-account-overview.php:369 views/html-account-overview.php:419 views/html-account-overview.php:463 views/html-account-overview.php:509 views/html-account-overview.php:553 views/html-settings.php:21
+#: includes/page-setup.php:37 includes/page-setup.php:70 spoki.php:191 views/html-account-overview.php:156 views/html-account-overview.php:284 views/html-account-overview.php:369 views/html-account-overview.php:419 views/html-account-overview.php:463 views/html-account-overview.php:509 views/html-account-overview.php:553 views/html-settings.php:21
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: includes/page-setup.php:48 spoki.php:186
+#: includes/page-setup.php:48 spoki.php:187
 msgid "Buttons"
 msgstr "Pulsanti"
 
-#: includes/page-setup.php:51 spoki.php:187 views/html-account-overview.php:273 views/html-customer-notifications.php:23
+#: includes/page-setup.php:51 spoki.php:188 views/html-account-overview.php:273 views/html-customer-notifications.php:23
 msgid "Customer Notifications"
 msgstr "Notifiche cliente"
 
-#: includes/page-setup.php:55 spoki.php:188 views/html-account-overview.php:357
+#: includes/page-setup.php:55 spoki.php:189 views/html-account-overview.php:357
 msgid "Seller Notifications"
 msgstr "Notifiche venditore"
 
-#: includes/page-setup.php:57 includes/page-setup.php:65 spoki.php:182 spoki.php:183 views/html-customer-notifications.php:72 views/html-customer-notifications.php:109
+#: includes/page-setup.php:57 includes/page-setup.php:65 spoki.php:183 spoki.php:184 views/html-customer-notifications.php:72 views/html-customer-notifications.php:109
 msgid "New"
 msgstr "Nuovo"
 
-#: includes/page-setup.php:63 spoki.php:189 views/html-abandoned-carts.php:10 views/html-account-overview.php:144
+#: includes/page-setup.php:63 spoki.php:190 views/html-abandoned-carts.php:10 views/html-account-overview.php:144
 msgid "Abandoned Carts"
 msgstr "Carrelli Abbandonati"
 
@@ -89,27 +89,27 @@ msgstr "No Grazie"
 msgid "You won't receive further emails from us, thank you!"
 msgstr "Non riceverai più email da noi, grazie!"
 
-#: spoki.php:185
+#: spoki.php:186
 msgid "Statistics"
 msgstr "Statistiche"
 
-#: spoki.php:192
+#: spoki.php:193
 msgid "Upgrade"
 msgstr "Upgrade"
 
-#: spoki.php:886 views/html-buttons.php:247
+#: spoki.php:885 views/html-buttons.php:247
 msgid "Chat with us 👋"
 msgstr "Chatta con noi 👋"
 
-#: spoki.php:919 spoki.php:994 views/html-buttons.php:526 views/html-buttons.php:700
+#: spoki.php:918 spoki.php:993 views/html-buttons.php:526 views/html-buttons.php:700
 msgid "Request support on WhatsApp"
 msgstr "Richiedi assistenza su WhatsApp"
 
-#: spoki.php:923 spoki.php:948 spoki.php:998 views/html-buttons.php:544 views/html-buttons.php:718 views/html-buttons.php:892
+#: spoki.php:922 spoki.php:947 spoki.php:997 views/html-buttons.php:544 views/html-buttons.php:718 views/html-buttons.php:892
 msgid "Hi, I want to buy:"
 msgstr "Salve, vorrei acquistare:"
 
-#: spoki.php:944 views/html-buttons.php:874
+#: spoki.php:943 views/html-buttons.php:874
 msgid "Order via WhatsApp"
 msgstr "Ordina su WhatsApp"
 
@@ -126,7 +126,7 @@ msgid "Start capturing abandoned carts"
 msgstr "Inizia a tracciare i carrelli abbandonati"
 
 #: views/html-abandoned-carts.php:33 views/html-account-overview.php:116 views/html-buttons.php:47 views/html-buttons.php:63 views/html-buttons.php:85 views/html-buttons.php:102 views/html-buttons.php:120 views/html-buttons.php:139 views/html-buttons.php:158 views/html-buttons.php:177 views/html-buttons.php:220 views/html-buttons.php:265 views/html-buttons.php:282 views/html-buttons.php:299 views/html-buttons.php:341 views/html-buttons.php:366 views/html-buttons.php:383 views/html-buttons.php:400 views/html-buttons.php:510 views/html-buttons.php:529 views/html-buttons.php:546 views/html-buttons.php:563 views/html-buttons.php:580 views/html-buttons.php:599 views/html-buttons.php:618 views/html-buttons.php:637 views/html-buttons.php:667 views/html-buttons.php:684 views/html-buttons.php:703 views/html-buttons.php:721 views/html-buttons.php:738 views/html-buttons.php:755 views/html-buttons.php:774 views/html-buttons.php:793 views/html-buttons.php:812 views/html-buttons.php:842
-#: views/html-buttons.php:877 views/html-buttons.php:894 views/html-buttons.php:911 views/html-buttons.php:928 views/html-buttons.php:947 views/html-buttons.php:966 views/html-buttons.php:985 views/html-customer-notifications.php:89 views/html-customer-notifications.php:99 views/html-customer-notifications.php:121 views/html-customer-notifications.php:197 views/html-onboarding.php:33 views/html-onboarding.php:72 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-seller-notifications.php:41 views/html-settings.php:53 views/html-settings.php:112 views/html-settings.php:130
+#: views/html-buttons.php:877 views/html-buttons.php:894 views/html-buttons.php:911 views/html-buttons.php:928 views/html-buttons.php:947 views/html-buttons.php:966 views/html-buttons.php:985 views/html-customer-notifications.php:89 views/html-customer-notifications.php:99 views/html-customer-notifications.php:121 views/html-customer-notifications.php:197 views/html-onboarding.php:33 views/html-onboarding.php:72 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-seller-notifications.php:42 views/html-seller-notifications.php:60 views/html-settings.php:53 views/html-settings.php:112 views/html-settings.php:130
 msgid "Note"
 msgstr "Nota"
 
@@ -155,7 +155,7 @@ msgstr "Spoki PRO"
 msgid " Allows you to trigger webhook automatically upon cart abandonment and recovery"
 msgstr " Consente di attivare automaticamente il webhook in caso di abbandono e recupero del carrello"
 
-#: views/html-abandoned-carts.php:82 views/html-buttons.php:9 views/html-buttons.php:1032 views/html-customer-notifications.php:9 views/html-customer-notifications.php:207 views/html-seller-notifications.php:8 views/html-seller-notifications.php:65
+#: views/html-abandoned-carts.php:82 views/html-buttons.php:9 views/html-buttons.php:1032 views/html-customer-notifications.php:9 views/html-customer-notifications.php:207 views/html-seller-notifications.php:9 views/html-seller-notifications.php:85
 msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
 msgstr "Installa e attiva il plug-in <strong>WooCommerce</strong> per abilitare le funzionalità Spoki per WooCommerce."
 
@@ -167,7 +167,7 @@ msgstr "<b>I tuoi contatti disponibili stanno scadendo!</b>"
 msgid "<b>Your available contacts are expired!</b>"
 msgstr "<b>I tuoi contatti disponibili sono scaduti!</b>"
 
-#: views/html-account-overview.php:23 views/html-account-overview.php:54 views/html-account-overview.php:79 views/html-seller-notifications.php:56
+#: views/html-account-overview.php:23 views/html-account-overview.php:54 views/html-account-overview.php:79 views/html-seller-notifications.php:76
 msgid "Upgrade Plan"
 msgstr "Aggiorna Piano"
 
@@ -284,7 +284,7 @@ msgstr "Numero di tracciamento aggiunto"
 msgid "Total tracking info notifications sent"
 msgstr "Notifiche di informazioni di tracciamento totali inviate"
 
-#: views/html-account-overview.php:381 views/html-customer-notifications.php:129 views/html-seller-notifications.php:27
+#: views/html-account-overview.php:381 views/html-customer-notifications.php:129 views/html-seller-notifications.php:28
 msgid "Order created"
 msgstr "Ordine creato"
 
@@ -804,7 +804,7 @@ msgstr "Inserisci il link del sito web per ottenere una recensione pubblica <i>o
 msgid "Abandoned carts"
 msgstr "Carrelli Abbandonati"
 
-#: views/html-customer-notifications.php:117 views/html-customer-notifications.php:136 views/html-customer-notifications.php:154 views/html-customer-notifications.php:172 views/html-customer-notifications.php:190
+#: views/html-customer-notifications.php:117 views/html-customer-notifications.php:136 views/html-customer-notifications.php:154 views/html-customer-notifications.php:172 views/html-customer-notifications.php:190 views/html-seller-notifications.php:56
 msgid "Enable notification"
 msgstr "Abilita notifiche"
 
@@ -916,32 +916,40 @@ msgstr "privacy policy"
 msgid "Enable Spoki Free"
 msgstr "Abilita Spoki Free"
 
-#: views/html-seller-notifications.php:15
+#: views/html-seller-notifications.php:16
 msgid "Seller notifications"
 msgstr "Notifiche venditore"
 
 #. translators: %1$s: WhatsApp Telephone.
-#: views/html-seller-notifications.php:19
+#: views/html-seller-notifications.php:20
 msgid "Send order notifications via WhatsApp <b>to your WhatsApp Telephone</b> (%1$s)."
 msgstr "Invia notifiche di ordine tramite WhatsApp <b>al tuo telefono WhatsApp</b> (%1$s)."
 
-#: views/html-seller-notifications.php:34
+#: views/html-seller-notifications.php:35
 msgid "Get notified via WhatsApp on order creation"
 msgstr "Ricevi una notifica tramite WhatsApp alla creazione dell’ordine"
 
-#: views/html-seller-notifications.php:37
+#: views/html-seller-notifications.php:38
 msgid "Good news! You have just received an order amounting to [PRICE] on the [SHOP_NAME] store 🥳 Look at the detail [ORDER_LINK]"
 msgstr "Buone notizie! Hai appena ricevuto un ordine di [PRICE] sullo shop [SHOP_NAME] 🥳 Vai al dettaglio dell’ordine [ORDER_LINK]"
 
-#: views/html-seller-notifications.php:41
+#: views/html-seller-notifications.php:42
 msgid "The message will be sent to your WhatsApp telephone."
 msgstr "Il messaggio sarà inviato al tuo telefono WhatsApp."
 
-#: views/html-seller-notifications.php:50
+#: views/html-seller-notifications.php:49
+msgid "Cart recovery"
+msgstr "Carrello recuperato"
+
+#: views/html-seller-notifications.php:60
+msgid "Send cart recovered notification to your WhatsApp Telephone"
+msgstr "Invia la notifica di recupero del carrello al tuo telefono WhatsApp"
+
+#: views/html-seller-notifications.php:70
 msgid "Upgrade Plan and get notified!"
 msgstr "Aggiorna il piano e ricevi le notifiche!"
 
-#: views/html-seller-notifications.php:52
+#: views/html-seller-notifications.php:72
 msgid "Pick a Spoki paid plan to start getting notified via WhatsApp on order creation."
 msgstr "Scegli un piano a pagamento Spoki per iniziare a ricevere notifiche tramite WhatsApp alla creazione dell’ordine."
 

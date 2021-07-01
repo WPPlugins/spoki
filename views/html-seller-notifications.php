@@ -1,6 +1,7 @@
 <?php
-$has_wc = is_plugin_active('woocommerce/woocommerce.php');
+$has_wc = spoki_has_woocommerce();
 $is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
+$has_abandoned_carts_notify_to_admin = isset($this->options['abandoned_carts']['notify_to_admin']) && $this->options['abandoned_carts']['notify_to_admin'] == 1;
 $is_current_tab = $GLOBALS['current_tab'] == 'seller-notifications';
 if (!$has_wc) : ?>
     <div class="notice notice-error">
@@ -40,6 +41,25 @@ if (!$has_wc) : ?>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e("The message will be sent to your WhatsApp telephone.", "spoki") ?>
                         </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label style="align-items: center;display: inline-flex;">
+                            <span><b><?php _e('Cart recovery', "spoki") ?></b></span>
+                        </label>
+                    </th>
+                    <td>
+                        <input type="checkbox" disabled <?php if ($has_abandoned_carts_notify_to_admin) echo checked(1, $this->options['abandoned_carts']['enable_tracking'], false) ?>>
+                        <label>
+                            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts">
+								<?php _e('Enable notification', "spoki") ?>
+                            </a>
+                        </label>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('Send cart recovered notification to your WhatsApp Telephone', "spoki") ?>
+                        </p>
+                        <br/>
                     </td>
                 </tr>
             </table>

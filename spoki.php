@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.3.1
+ * Version:           2.3.2
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -19,6 +19,7 @@ define('SPOKI_ABANDONMENT_TABLE', 'spoki_abandonment');
 
 include_once SPOKI_DIR . 'includes/constants.php';
 include_once SPOKI_DIR . 'includes/spoki-functions.php';
+include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
 
 add_filter('cron_schedules', 'add_cron_interval');
 function add_cron_interval($schedules)
@@ -178,7 +179,7 @@ final class WpSpoki
 	function add_submenu()
 	{
 		$is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
-		$has_woocommerce = is_plugin_active('woocommerce/woocommerce.php');
+		$has_woocommerce = ('woocommerce/woocommerce.php');
 		$badge_abandoned_carts = !$this->shop['has_abandoned_carts'] ? '<span class="update-plugins bg-spoki" style="min-width: max-content"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
 		$badge_seller_notifications = !$this->shop['has_order_created_to_seller_notification'] ? '<span class="update-plugins bg-spoki" style="min-width: max-content"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
 
@@ -407,7 +408,7 @@ final class WpSpoki
 	{
 		if (isset($this->options['secret'])) {
 			include_once(ABSPATH . 'wp-admin/includes/plugin.php');
-			if (is_plugin_active('woocommerce/woocommerce.php')) {
+			if (spoki_has_woocommerce()) {
 				if (isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1) {
 					add_action('woocommerce_order_status_changed', array($this, 'send_woocommerce_order_updated_alert'), 10, 3);
 				}
@@ -443,14 +444,12 @@ final class WpSpoki
 
 		if (isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1) {
 			$this->initialize_cart_abandonment_tables();
-			include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
 			$Abandonment = Spoki_Abandoned_Carts::instance();
 			$spokiDomain = $Abandonment->get_spoki_setting_by_meta("spoki_domain");
 			$Abandonment->set_spoki_setting_by_meta("plugin_activated", "true");
 			$Abandonment->schedule_hook();
 			do_action('spoki_cartflow_ca_init');
 		} elseif (wp_next_scheduled('spoki_abandoned_carts_cron_hook')) {
-			include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
 			$Abandonment = Spoki_Abandoned_Carts::instance();
 			$Abandonment->unschedule_hook();
 		}
@@ -691,7 +690,7 @@ final class WpSpoki
 	public function check_spoki_status()
 	{
 		$secret = $this->options['secret'] ?? null;
-		$has_woocommerce = is_plugin_active('woocommerce/woocommerce.php');
+		$has_woocommerce = spoki_has_woocommerce();
 
 		$body = [
 			"is_plugin_active" => true,
@@ -1158,7 +1157,6 @@ final class WpSpoki
 			return;
 		}
 		$this->initialize_cart_abandonment_tables();
-		include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
 		$Abandonment = Spoki_Abandoned_Carts::instance();
 		$spokiDomain = $Abandonment->get_spoki_setting_by_meta("spoki_domain");
 		$Abandonment->set_spoki_setting_by_meta("plugin_activated", "true");
@@ -1177,7 +1175,6 @@ final class WpSpoki
 		if (!class_exists('WooCommerce')) {
 			return;
 		}
-		include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
 		$spokiDomain = $Abandonment->get_spoki_setting_by_meta("spoki_domain");
 		$Abandonment->set_spoki_setting_by_meta("plugin_activated", "false");
 		if ($spokiDomain != null || $spokiDomain != "")
@@ -1192,7 +1189,6 @@ final class WpSpoki
 		if (!class_exists('WooCommerce')) {
 			return;
 		}
-		include_once SPOKI_DIR . 'modules/abandoned-carts/spoki-abandoned-carts.php';
 		$Abandonment = Spoki_Abandoned_Carts::instance();
 		$spokiDomain = $Abandonment->get_spoki_setting_by_meta("spoki_domain");
 		$Abandonment->set_spoki_setting_by_meta("plugin_activated", "false");

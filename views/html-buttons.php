@@ -1,5 +1,5 @@
 <?php
-$has_wc = is_plugin_active('woocommerce/woocommerce.php');
+$has_wc = spoki_has_woocommerce();
 $sections = ['fab', 'single_product', 'product_item', 'cart', 'other_buttons', 'qr_code'];
 $current_section = isset($_GET['section']) && in_array($_GET['section'], $sections) ? $_GET['section'] : $sections[0];
 $is_current_tab = $GLOBALS['current_tab'] == 'buttons';

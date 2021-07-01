@@ -1,5 +1,5 @@
 <?php
-$has_wc = is_plugin_active('woocommerce/woocommerce.php');
+$has_wc = spoki_has_woocommerce();
 $is_current_tab = $GLOBALS['current_tab'] == 'welcome';
 $has_spoki_settings = isset($this->options['secret']) && $this->options['secret'] != '' && isset($this->options['delivery_url']) && $this->options['delivery_url'] != '';
 

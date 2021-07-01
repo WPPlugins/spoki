@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 $tabs = ['welcome', 'buttons', 'customer-notifications', 'seller-notifications', 'abandoned-carts', 'settings', 'news'];
 $GLOBALS['current_tab'] = isset($_GET['tab']) && in_array($_GET['tab'], $tabs) ? $_GET['tab'] : $tabs[0];
 $has_telephone = isset($this->options['telephone']) && $this->options['telephone'] != '';
-$has_wc = is_plugin_active('woocommerce/woocommerce.php');
+$has_wc = spoki_has_woocommerce();
 $is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
 $has_seller_notifications = isset($this->options['woocommerce']['order_created_to_seller']) && $this->options['woocommerce']['order_created_to_seller'] == 1;

@@ -1,5 +1,5 @@
 <?php
-$has_wc = is_plugin_active('woocommerce/woocommerce.php');
+$has_wc = spoki_has_woocommerce();
 $is_current_tab = $GLOBALS['current_tab'] == 'news';
 
 if ($is_current_tab) : ?>

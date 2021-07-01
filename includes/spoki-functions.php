@@ -1,5 +1,5 @@
 <?php
-
+include_once(ABSPATH.'wp-admin/includes/plugin.php');
 /**
  * Load last .po and .pot
  *
@@ -52,4 +52,15 @@ c2.6-5.3,1.3-9.9-0.7-13.9c-2-4-17.8-42.9-24.4-58.8c-6.4-15.4-13-13.3-17.8-13.6c-
 c-7.3,7.9-27.7,27.1-27.7,66s28.4,76.6,32.3,81.9c4,5.3,55.8,85.2,135.2,119.5c18.9,8.2,33.6,13,45.1,16.7c19,6,36.2,5.2,49.9,3.1
 c15.2-2.3,46.8-19.2,53.4-37.6c6.6-18.5,6.6-34.3,4.6-37.6C500.7,410.1,495.4,408.1,487.5,404.1z"/>
 </svg>';
+}
+
+/**
+ * Check if WooCommerce is installed
+ * @return bool
+ */
+function spoki_has_woocommerce(): bool {
+	if ( !function_exists( 'is_plugin_active' ) ) {
+		return in_array( 'woocommerce/woocommerce.php', (array) get_option( 'active_plugins', array() ) );
+	}
+	return is_plugin_active( 'woocommerce/woocommerce.php');
 }

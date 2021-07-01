@@ -1,5 +1,5 @@
 <?php
-$has_wc = is_plugin_active('woocommerce/woocommerce.php');
+$has_wc = spoki_has_woocommerce();
 $is_current_tab = $GLOBALS['current_tab'] == 'abandoned-carts';
 $is_pro = isset($this->options['account_info']['plan']['slug']) && strpos($this->options['account_info']['plan']['slug'], 'pro') !== false;
 $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
