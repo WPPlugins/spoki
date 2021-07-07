@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.3.2
+ * Version:           2.3.3
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -1089,7 +1089,7 @@ final class WpSpoki
 		$c_options = is_string($current_options) ? [] : $current_options;
 		if (isset($new_options["woocommerce"])) {
 			$woocommerce = [];
-			if ($c_options["abandoned_carts"]) {
+			if (isset($c_options["abandoned_carts"])) {
 				$woocommerce = array_merge($c_options["woocommerce"], $new_options["woocommerce"]);
 			} else {
 				$woocommerce = $new_options["woocommerce"];
@@ -1098,12 +1098,30 @@ final class WpSpoki
 		}
 		if (isset($new_options["abandoned_carts"])) {
 			$abandoned_carts = [];
-			if ($c_options["abandoned_carts"]) {
+			if (isset($c_options["abandoned_carts"])) {
 				$abandoned_carts = array_merge($c_options["abandoned_carts"], $new_options["abandoned_carts"]);
 			} else {
 				$abandoned_carts = $new_options["abandoned_carts"];
 			}
 			$new_options["abandoned_carts"] = $abandoned_carts;
+		}
+		if (isset($new_options["secret_status"])) {
+			$secret_status = [];
+			if (isset($c_options["secret_status"])) {
+				$secret_status = array_merge($c_options["secret_status"], $new_options["secret_status"]);
+			} else {
+				$secret_status = $new_options["secret_status"];
+			}
+			$new_options["secret_status"] = $secret_status;
+		}
+		if (isset($new_options["account_info"])) {
+			$account_info = [];
+			if (isset($c_options["account_info"])) {
+				$account_info = array_merge($c_options["account_info"], $new_options["account_info"]);
+			} else {
+				$account_info = $new_options["account_info"];
+			}
+			$new_options["account_info"] = $account_info;
 		}
 		update_option(SPOKI_OPTIONS, array_merge($c_options, $new_options));
 		$this->options = get_option(SPOKI_OPTIONS);

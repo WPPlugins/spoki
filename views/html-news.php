@@ -10,11 +10,13 @@ if ($is_current_tab) : ?>
                 <li>• <?php _e('Allow Abandoned Carts feature for FREE', "spoki") ?></li>
             </ul>
         </h3>
-<!--        <h3>--><?php //_e('Other changes', "spoki") ?><!--</h3>-->
+        <h4><?php _e('Other changes', "spoki") ?></h4>
         <ul>
             <li>• <?php _e("Auto enable abandoned carts after wc onboarding", "spoki") ?></li>
+            <li>• <?php _e("Put Cart recovery notification in Seller Notifications section", "spoki") ?></li>
             <li>• <?php _e("Minor fixes", "spoki") ?></li>
         </ul>
+        <br/>
         <a href="https://wordpress.org/plugins/spoki/#developers" target="_blank">
 			<button type="button" class="button button-secondary">
                 <?php _e('Complete feature list', "spoki") ?>

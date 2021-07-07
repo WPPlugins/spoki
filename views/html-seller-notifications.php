@@ -1,8 +1,12 @@
 <?php
 $has_wc = spoki_has_woocommerce();
+$is_current_tab = $GLOBALS['current_tab'] == 'seller-notifications';
+if ($is_current_tab) {
+	Spoki()->fetch_account_info();
+}
 $is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 $has_abandoned_carts_notify_to_admin = isset($this->options['abandoned_carts']['notify_to_admin']) && $this->options['abandoned_carts']['notify_to_admin'] == 1;
-$is_current_tab = $GLOBALS['current_tab'] == 'seller-notifications';
+
 if (!$has_wc) : ?>
     <div class="notice notice-error">
         <p>
@@ -20,7 +24,8 @@ if (!$has_wc) : ?>
 			printf(__('Send order notifications via WhatsApp <b>to your WhatsApp Telephone</b> (%1$s).', "spoki"), Spoki()->shop['telephone']) ?><br/>
         </p>
 
-        <fieldset <?php if (!$has_wc || $is_free) : ?>disabled<?php endif ?>>
+
+        <fieldset <?php if ($is_current_tab && (!$has_wc || $is_free)) : ?>disabled<?php endif ?>>
             <table class="form-table">
                 <tr>
                     <th>

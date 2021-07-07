@@ -1,10 +1,11 @@
 <?php
+$is_current_tab = $GLOBALS['current_tab'] == 'welcome';
 $has_wc = spoki_has_woocommerce();
 
 /** Spoki Account Overview */
-if ($has_wc) :
+if ($has_wc && $is_current_tab) :
 	Spoki()->fetch_account_info();
-	$is_current_tab = $GLOBALS['current_tab'] == 'welcome';
+	$is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 	$plan_start = isset($this->options['account_info']['plan']['start_datetime']) ? (new DateTime($this->options['account_info']['plan']['start_datetime']))->format('d/m/Y') : null;
 	$plan_end = isset($this->options['account_info']['plan']['end_datetime']) ? (new DateTime($this->options['account_info']['plan']['end_datetime']))->format('d/m/Y') : null;
 	$available_coins = isset($this->options['account_info']['available_coins']) ? $this->options['account_info']['available_coins'] : 0;
@@ -20,7 +21,7 @@ if ($has_wc) :
 				?>
                 <a href="<?php print($upgrade_url) ?>" target="_blank">
                     <button type="button" class="button button-primary bg-spoki" style="border: none;">
-                        ⇡ <?php _e('Upgrade Plan', "spoki") ?>
+                        ⇡ <?php _e('Upgrade', "spoki") ?>
                     </button>
                 </a>
             </p>
@@ -38,8 +39,114 @@ if ($has_wc) :
 		$has_product_item_listing_button = Spoki()->shop['has_product_item_listing_button'];
 		$has_single_product_button = Spoki()->shop['has_single_product_button'];
 		$has_cart_button = Spoki()->shop['has_cart_button'];
+		$has_buttons = $has_fixed_support_button || $has_product_item_listing_button || $has_single_product_button || $has_cart_button;
 		?>
         <div class="spoki-dashboard">
+            <div class="spoki-card" style="order: <?php echo $is_free ? 0 : 10 ?>">
+                <div class="spoki-card-header">
+                    <div class="d-flex align-items-center">
+                        <h2 class="title">
+							<?php _e("Earn with Spoki!", "spoki") ?>
+                        </h2>
+                    </div>
+                    <div>
+                        <button type="button" id="why-spoki-expand" class="button button-secondary" style="display: none; border: none">＋</button>
+                        <button type="button" id="why-spoki-collapse" class="button button-secondary" style="border: none">－</button>
+                    </div>
+                </div>
+                <div id="why-spoki-body" class="spoki-card-body">
+                    <p style="font-size: 0.9rem; margin-top: 0">
+						<?php _e('<b>Everyone reads WhatsApp messages!</b><br/><br/>Spoki is a project that solves a big need: <b>to increase sales</b>!
+<br/><br/>One problem we continually encounter is that <b>no one reads emails</b>! This is why Spoki was born: <b>it increases the reading rate from 10% to 99%</b> simply by moving the conversation from traditional emails to WhatsApp.
+<br/><br/>Spoki allows you to <b>earn in 3 different ways</b>:', 'spoki') ?>
+                        <br/><br/>
+                        <span id="why-spoki-read-more" class="button-link" >
+							<?php _e('Keep reading', "spoki") ?>
+                        </span>
+                    </p>
+                    <div id="why-spoki-extra-content" style="display: none">
+                        <h3><?php _e('1. Earn Orders', 'spoki') ?></h3>
+                        <p style="font-size: 0.9rem">
+							<?php _e('How cool would it be to <b>acquire lost customers</b> in the checkout phase? It is <b>the dream of every ecommerce</b>!
+<br/><br/>This feature is so in demand and <b>powerful</b> that it can cost up to &dollar; 600 / year and uses email alone as a communication (open rate of only 10&percnt;).
+<br/><br/>How nice would it be to hook up all the <b>very high quality carts</b> (with a mobile number already entered) and remind them <b>on WhatsApp</b> that they have left something in the cart?
+<br/><br/>The brand new Spoki feature is already available for FREE with an <b>open rate 5 times higher</b>!', 'spoki') ?>
+                            <br/>
+							<?php if (!$has_abandoned_carts): ?>
+                                <br/>
+                                <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts">
+                                    <button type="button" class="button button-primary">
+										<?php _e('Enable Abandoned Carts', "spoki") ?>
+                                    </button>
+                                </a>
+							<?php else: ?>
+                                <br/>
+                                <span class="color-spoki">✓ <?php _e('Abandoned Carts Enabled', "spoki") ?></span>
+							<?php endif; ?>
+                        </p>
+                        <br/>
+                        <h3><?php _e('2. Save Time', 'spoki') ?></h3>
+						<?php _e(' <p style="font-size: 0.9rem">How many times has it happened to you that the customer has <b>asked you for the status of his order</b> despite the automatic WooCommerce email?
+<br/><br/>How challenging is it to have to <b>search</b> and send parcel <b>tracking information</b> every time that unfortunately WooCommerce does not manage?
+<br/><br/>How many <b>hours</b> do you or one of your collaborators <b>waste</b> each month forced to <b>stop what you were doing</b> to dedicate it to this type of support?
+<br/><br/>Here is Spoki\'s second earning opportunity: <b>Automatic Notifications on WhatsApp</b>!</p><ul>
+<li>• Everyone reads WhatsApp messages =></li>
+<li>• Everyone will read your order notifications =></li>
+<li>• Only customers who encounter problems will contact you =></li>
+<li>• You will reduce the time dedicated to this activity by 90% =></li>
+<li>• Devote this saved time to your most profitable activities =></li>
+<li>• Get a positive review wherever you like with the <b>review notification</b>!</li>
+</ul><p style="font-size: 0.9rem"><br/>You have gained time and effort that until now you waste in this boring and repetitive activity.
+<br/><br/>You have increased the possibility of receiving a positive review and increasing the image of your e-commerce.
+<br/><br/>Enable all Free WooCommerce notifications and <b>stop wasting your time</b>!</p>', 'spoki') ?>
+						<?php if (!$has_notifications): ?>
+                            <br/>
+                            <a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) ?>&tab=customer-notifications">
+                                <button type="button" class="button button-primary">
+									<?php _e('Enable Order Status Notifications', "spoki") ?>
+                                </button>
+                            </a>
+						<?php else: ?>
+                            <p style="font-size: 0.9rem" class="color-spoki">✓ <?php _e('Order Status Notifications Enabled', "spoki") ?></p>
+						<?php endif; ?>
+                        <br/>
+                        <h3><?php _e('3. Earn Customers', 'spoki') ?></h3>
+						<?php _e(' <p style="font-size: 0.9rem">The last great earning opportunity, totally free and always available, are the <b>WhatsApp buttons</b>.
+<br/><br/>Spoki allows you to show all kinds of WhatsApp buttons you want on your site, from the Fixed button to the product button, to the checkout button, which allow the customer to <b>write you directly on your WhatsApp number</b>!
+<br/><br/>Respond quickly and comfortably to your potential customers and take advantage of the WhatsApp communication channel to offer them promotions and <b>push them to purchase</b>!</p>', 'spoki') ?>
+						<?php if (!$has_buttons): ?>
+                            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=buttons">
+                                <button type="button" class="button button-primary">
+									<?php _e('Customize Buttons', "spoki") ?>
+                                </button>
+                            </a>
+						<?php else: ?>
+                            <p style="font-size: 0.9rem" class="color-spoki">✓ <?php _e('Buttons Enabled', "spoki") ?></p>
+						<?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <script>
+                document.getElementById('why-spoki-read-more').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.getElementById('why-spoki-extra-content').style.display = '';
+                    document.getElementById('why-spoki-read-more').style.display = 'none';
+                });
+
+                document.getElementById('why-spoki-expand').addEventListener('click', function (e) {
+                    document.getElementById('why-spoki-body').style.display = '';
+                    document.getElementById('why-spoki-collapse').style.display = '';
+                    document.getElementById('why-spoki-expand').style.display = 'none';
+                });
+
+                document.getElementById('why-spoki-collapse').addEventListener('click', function (e) {
+                    document.getElementById('why-spoki-body').style.display = 'none';
+                    document.getElementById('why-spoki-collapse').style.display = 'none';
+                    document.getElementById('why-spoki-expand').style.display = '';
+                });
+            </script>
+
+
             <!-- Contacts Overview -->
             <div class="spoki-account-overview spoki-card">
                 <div class="spoki-card-header header">
@@ -51,7 +158,7 @@ if ($has_wc) :
                     </div>
                     <a href="<?php print($upgrade_url) ?>" target="_blank">
                         <button type="button" class="button button-primary bg-spoki" style="border: none">
-                            ⇡ <?php _e('Upgrade Plan', "spoki") ?>
+                            ⇡ <?php _e('Upgrade', "spoki") ?>
                         </button>
                     </a>
                 </div>
@@ -76,7 +183,7 @@ if ($has_wc) :
 									?>
                                     <a href="<?php print($upgrade_url) ?>" target="_blank">
                                         <button type="button" class="button button-primary bg-spoki" style="border: none;">
-                                            ⇡ <?php _e('Upgrade Plan', "spoki") ?>
+                                            ⇡ <?php _e('Upgrade', "spoki") ?>
                                         </button>
                                     </a>
                                 </p>
@@ -123,19 +230,19 @@ if ($has_wc) :
 			<?php
 			$conversion_rate = 0;
 			$abandoned_report = ["no_of_orders" => 0, "revenue" => 0];
-            $recovered_report = ["no_of_orders" => 0, "revenue" => 0];
-            if ($has_abandoned_carts) {
+			$recovered_report = ["no_of_orders" => 0, "revenue" => 0];
+			if ($has_abandoned_carts) {
 				$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
 				$abandoned_report = $spoki_abandoned_carts->get_report_by_type(SPOKI_CART_ABANDONED_ORDER);
 				$recovered_report = $spoki_abandoned_carts->get_report_by_type(SPOKI_CART_COMPLETED_ORDER);
 				$conversion_rate = 0;
-				$total_orders    = ( $recovered_report['no_of_orders'] + $abandoned_report['no_of_orders'] );
-				if ( $total_orders ) {
-					$conversion_rate = ( $recovered_report['no_of_orders'] / $total_orders ) * 100;
+				$total_orders = ($recovered_report['no_of_orders'] + $abandoned_report['no_of_orders']);
+				if ($total_orders) {
+					$conversion_rate = ($recovered_report['no_of_orders'] / $total_orders) * 100;
 				}
-				global  $woocommerce;
-            }
-			$conversion_rate = number_format_i18n( $conversion_rate, 2 );
+				global $woocommerce;
+			}
+			$conversion_rate = number_format_i18n($conversion_rate, 2);
 			?>
             <div class="spoki-card">
                 <div class="spoki-card-header">
@@ -243,7 +350,7 @@ if ($has_wc) :
                     </div>
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
                         <span class="coins small">
-                            <?php echo esc_attr( $conversion_rate ) . '%'; ?>
+                            <?php echo esc_attr($conversion_rate) . '%'; ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Recovery Rate", "spoki") ?></h3>

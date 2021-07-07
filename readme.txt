@@ -4,7 +4,7 @@ Tags: whatsapp,whatsapp plugin,abandoned cart,whatsapp notification,button chat 
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -180,6 +180,11 @@ If your customers click on the fixed chat button on your site, they will send a 
 15. Settings | Spoki Admin (v2.3.0)
 
 == Changelog ==
+
+= 2.3.3 - 2021-07-01 =
+* Earn with Spoki
+* New "Send from your phone number" section
+* Minor fixes on setting update
 
 = 2.3.2 - 2021-07-01 =
 * Put Cart recovery notification in Seller Notifications section

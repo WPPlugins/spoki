@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$tabs = ['welcome', 'buttons', 'customer-notifications', 'seller-notifications', 'abandoned-carts', 'settings', 'news'];
+$tabs = ['welcome', 'buttons', 'customer-notifications', 'seller-notifications', 'abandoned-carts', 'settings', 'news', 'use-your-phone'];
 $GLOBALS['current_tab'] = isset($_GET['tab']) && in_array($_GET['tab'], $tabs) ? $_GET['tab'] : $tabs[0];
 $has_telephone = isset($this->options['telephone']) && $this->options['telephone'] != '';
 $has_wc = spoki_has_woocommerce();
@@ -69,6 +69,9 @@ if ($has_wc && !$has_abandoned_carts): ?>
         <a style="margin-right: 1rem;"href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=settings" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'settings') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('Settings', "spoki"); ?>
         </a>
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=use-your-phone" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'use-your-phone') ? 'nav-tab-active' : ''; ?>">
+			<?php _e('Send from your phone number', "spoki"); ?>
+        </a>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=news" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'news') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('What\'s New?', "spoki"); ?>
         </a>
@@ -77,12 +80,13 @@ if ($has_wc && !$has_abandoned_carts): ?>
     <form name="spoki-options-form" method="post" action="options.php">
 		<?php settings_fields('wp-spoki-option');
 		require_once SPOKI_DIR . 'views/html-welcome.php';
+		require_once SPOKI_DIR . 'views/html-settings.php';
 		require_once SPOKI_DIR . 'views/html-buttons.php';
 		require_once SPOKI_DIR . 'views/html-customer-notifications.php';
 		require_once SPOKI_DIR . 'views/html-seller-notifications.php';
 		require_once SPOKI_DIR . 'views/html-abandoned-carts.php';
-		require_once SPOKI_DIR . 'views/html-settings.php';
 		require_once SPOKI_DIR . 'views/html-news.php';
+		require_once SPOKI_DIR . 'views/html-use-your-phone.php';
 		?>
     </form>
 

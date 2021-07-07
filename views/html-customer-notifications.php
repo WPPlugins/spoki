@@ -1,6 +1,5 @@
 <?php
 $has_wc = spoki_has_woocommerce();
-$is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 $is_current_tab = $GLOBALS['current_tab'] == 'customer-notifications';
 $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
 if (!$has_wc) : ?>
@@ -27,7 +26,7 @@ if (!$has_wc) : ?>
     </p>
     <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/order-status.png' ?>"/>
 
-    <fieldset <?php if (false == $has_wc) : ?>disabled<?php endif ?>>
+    <fieldset <?php if (!$has_wc) : ?>disabled<?php endif ?>>
         <?php if ($is_current_tab): ?>
             <table class="form-table">
                 <tr>

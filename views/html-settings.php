@@ -6,7 +6,7 @@ $has_key = (isset($this->options['secret']) && trim($this->options['secret']) !=
 $has_spoki_keys = (isset($this->options['secret']) && trim($this->options['secret']) != '') && (isset($this->options['delivery_url']) && trim($this->options['delivery_url']) != '');
 
 if ($is_current_tab) {
-	Spoki()->fetch_secret_status();
+	Spoki()->check_secret_status();
 
 	if ($has_wc && $has_spoki_keys && !isset($this->options['account_info']['plan']['name'])) {
 		Spoki()->fetch_account_info();
