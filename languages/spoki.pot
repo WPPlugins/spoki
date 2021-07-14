@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and WooCommerce Notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.3.3\n"
+"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-07-07T14:56:23+00:00\n"
+"POT-Creation-Date: 2021-07-14T15:13:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -30,6 +30,54 @@ msgstr ""
 msgid "https://reddoak.com"
 msgstr ""
 
+#: components/abandoned-carts-info-dialog.php:9
+#: views/html-account-overview.php:68
+msgid "Earn Orders"
+msgstr ""
+
+#: components/abandoned-carts-info-dialog.php:11
+#: views/html-account-overview.php:70
+msgid ""
+"How cool would it be to <b>acquire lost customers</b> in the checkout phase? It is <b>the dream of every ecommerce</b>!\n"
+"<br/><br/>This feature is so in demand and <b>powerful</b> that it can cost up to &dollar; 600 / year and uses email alone as a communication (open rate of only 10&percnt;).\n"
+"<br/><br/>How nice would it be to hook up all the <b>very high quality carts</b> (with a mobile number already entered) and remind them <b>on WhatsApp</b> that they have left something in the cart?\n"
+"<br/><br/>The brand new Spoki feature is already available for FREE with an <b>open rate 5 times higher</b>!"
+msgstr ""
+
+#: components/buttons-info-dialog.php:9
+#: views/html-account-overview.php:113
+msgid "Earn Customers"
+msgstr ""
+
+#: components/buttons-info-dialog.php:10
+msgid ""
+" <p style=\"font-size: 0.9rem\">Spoki allows you to show all kinds of WhatsApp buttons you want on your site, from the Fixed button to the product button, to the checkout button, which allow the customer to <b>write you directly on your WhatsApp number</b>!\n"
+"<br/><br/>Respond quickly and comfortably to your potential customers and take advantage of the WhatsApp communication channel to offer them promotions and <b>push them to purchase</b>!</p>"
+msgstr ""
+
+#: components/customer-notifications-info-dialog.php:9
+#: views/html-account-overview.php:88
+msgid "Save Time"
+msgstr ""
+
+#: components/customer-notifications-info-dialog.php:10
+#: views/html-account-overview.php:89
+msgid ""
+" <p style=\"font-size: 0.9rem\">How many times has it happened to you that the customer has <b>asked you for the status of his order</b> despite the automatic WooCommerce email?\n"
+"<br/><br/>How challenging is it to have to <b>search</b> and send parcel <b>tracking information</b> every time that unfortunately WooCommerce does not manage?\n"
+"<br/><br/>How many <b>hours</b> do you or one of your collaborators <b>waste</b> each month forced to <b>stop what you were doing</b> to dedicate it to this type of support?\n"
+"<br/><br/>Here is Spoki's second earning opportunity: <b>Automatic Notifications on WhatsApp</b>!</p><ul>\n"
+"<li>• Everyone reads WhatsApp messages =></li>\n"
+"<li>• Everyone will read your order notifications =></li>\n"
+"<li>• Only customers who encounter problems will contact you =></li>\n"
+"<li>• You will reduce the time dedicated to this activity by 90% =></li>\n"
+"<li>• Devote this saved time to your most profitable activities =></li>\n"
+"<li>• Get a positive review wherever you like with the <b>review notification</b>!</li>\n"
+"</ul><p style=\"font-size: 0.9rem\"><br/>You have gained time and effort that until now you waste in this boring and repetitive activity.\n"
+"<br/><br/>You have increased the possibility of receiving a positive review and increasing the image of your e-commerce.\n"
+"<br/><br/>Enable all Free WooCommerce notifications and <b>stop wasting your time</b>!</p>"
+msgstr ""
+
 #. translators: %1$s: Abandoned Carts link.
 #: includes/page-setup.php:21
 msgid "<strong>Warning!</strong> Visitors may have abandoned their cart! Discover the new <a href=\"%1$s\">Abandoned Carts</a> feature and reduce dropout rates."
@@ -46,66 +94,66 @@ msgid "Please insert a valid telephone number!"
 msgstr ""
 
 #: includes/page-setup.php:37
-#: includes/page-setup.php:70
-#: spoki.php:191
-#: views/html-account-overview.php:263
-#: views/html-account-overview.php:391
-#: views/html-account-overview.php:476
-#: views/html-account-overview.php:526
-#: views/html-account-overview.php:570
-#: views/html-account-overview.php:616
-#: views/html-account-overview.php:660
+#: includes/page-setup.php:65
+#: spoki.php:190
+#: views/html-account-overview.php:264
+#: views/html-account-overview.php:392
+#: views/html-account-overview.php:477
+#: views/html-account-overview.php:528
+#: views/html-account-overview.php:573
+#: views/html-account-overview.php:620
+#: views/html-account-overview.php:665
 #: views/html-settings.php:21
 msgid "Settings"
 msgstr ""
 
 #: includes/page-setup.php:48
-#: spoki.php:187
+#: spoki.php:186
 msgid "Buttons"
 msgstr ""
 
 #: includes/page-setup.php:51
-#: spoki.php:188
-#: views/html-account-overview.php:380
-#: views/html-customer-notifications.php:22
+#: spoki.php:187
+#: views/html-account-overview.php:381
+#: views/html-customer-notifications.php:23
 msgid "Customer Notifications"
 msgstr ""
 
 #: includes/page-setup.php:55
-#: spoki.php:189
-#: views/html-account-overview.php:464
+#: spoki.php:188
+#: views/html-account-overview.php:465
 msgid "Seller Notifications"
 msgstr ""
 
 #: includes/page-setup.php:57
-#: includes/page-setup.php:65
 #: spoki.php:183
-#: spoki.php:184
-#: views/html-customer-notifications.php:71
-#: views/html-customer-notifications.php:108
+#: views/html-customer-notifications.php:74
+#: views/html-customer-notifications.php:116
 msgid "New"
 msgstr ""
 
-#: includes/page-setup.php:63
-#: spoki.php:190
+#: includes/page-setup.php:62
+#: spoki.php:189
 #: views/html-abandoned-carts.php:10
 #: views/html-account-overview.php:251
+#: views/html-customer-notifications.php:124
+#: views/html-seller-notifications.php:57
 msgid "Abandoned Carts"
 msgstr ""
 
-#: includes/page-setup.php:73
+#: includes/page-setup.php:68
 msgid "Send from your phone number"
 msgstr ""
 
-#: includes/page-setup.php:76
+#: includes/page-setup.php:71
 msgid "What's New?"
 msgstr ""
 
-#: includes/page-setup.php:96
-msgid "Feedback"
+#: includes/page-setup.php:91
+msgid "Review"
 msgstr ""
 
-#: includes/page-setup.php:103
+#: includes/page-setup.php:98
 msgid "Need Support?"
 msgstr ""
 
@@ -117,7 +165,7 @@ msgstr ""
 msgid "You won't receive further emails from us, thank you!"
 msgstr ""
 
-#: spoki.php:186
+#: spoki.php:185
 msgid "Statistics"
 msgstr ""
 
@@ -128,135 +176,134 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: spoki.php:885
-#: views/html-buttons.php:247
+#: spoki.php:913
+#: views/html-buttons.php:250
 msgid "Chat with us 👋"
 msgstr ""
 
-#: spoki.php:918
-#: spoki.php:993
-#: views/html-buttons.php:526
-#: views/html-buttons.php:700
+#: spoki.php:946
+#: spoki.php:1021
+#: views/html-buttons.php:560
+#: views/html-buttons.php:737
 msgid "Request support on WhatsApp"
 msgstr ""
 
-#: spoki.php:922
-#: spoki.php:947
-#: spoki.php:997
-#: views/html-buttons.php:544
-#: views/html-buttons.php:718
-#: views/html-buttons.php:892
+#: spoki.php:950
+#: spoki.php:975
+#: spoki.php:1025
+#: views/html-buttons.php:578
+#: views/html-buttons.php:755
+#: views/html-buttons.php:932
 msgid "Hi, I want to buy:"
 msgstr ""
 
-#: spoki.php:943
-#: views/html-buttons.php:874
+#: spoki.php:971
+#: views/html-buttons.php:914
 msgid "Order via WhatsApp"
 msgstr ""
 
-#: views/html-abandoned-carts.php:13
+#: views/html-abandoned-carts.php:14
 msgid "<b>Send abandoned cart WhatsApp messages</b> to customers and reduce dropout rates."
 msgstr ""
 
-#: views/html-abandoned-carts.php:22
+#: views/html-abandoned-carts.php:23
 msgid "Enable Tracking"
 msgstr ""
 
-#: views/html-abandoned-carts.php:30
+#: views/html-abandoned-carts.php:31
 msgid "Start capturing abandoned carts"
 msgstr ""
 
-#: views/html-abandoned-carts.php:32
+#: views/html-abandoned-carts.php:33
 #: views/html-account-overview.php:223
-#: views/html-buttons.php:47
-#: views/html-buttons.php:63
-#: views/html-buttons.php:85
-#: views/html-buttons.php:102
-#: views/html-buttons.php:120
-#: views/html-buttons.php:139
-#: views/html-buttons.php:158
-#: views/html-buttons.php:177
-#: views/html-buttons.php:220
-#: views/html-buttons.php:265
-#: views/html-buttons.php:282
-#: views/html-buttons.php:299
-#: views/html-buttons.php:341
-#: views/html-buttons.php:366
-#: views/html-buttons.php:383
-#: views/html-buttons.php:400
-#: views/html-buttons.php:510
-#: views/html-buttons.php:529
-#: views/html-buttons.php:546
+#: views/html-buttons.php:50
+#: views/html-buttons.php:66
+#: views/html-buttons.php:88
+#: views/html-buttons.php:105
+#: views/html-buttons.php:123
+#: views/html-buttons.php:142
+#: views/html-buttons.php:161
+#: views/html-buttons.php:180
+#: views/html-buttons.php:223
+#: views/html-buttons.php:268
+#: views/html-buttons.php:285
+#: views/html-buttons.php:302
+#: views/html-buttons.php:344
+#: views/html-buttons.php:369
+#: views/html-buttons.php:386
+#: views/html-buttons.php:403
+#: views/html-buttons.php:544
 #: views/html-buttons.php:563
 #: views/html-buttons.php:580
-#: views/html-buttons.php:599
-#: views/html-buttons.php:618
-#: views/html-buttons.php:637
-#: views/html-buttons.php:667
-#: views/html-buttons.php:684
-#: views/html-buttons.php:703
+#: views/html-buttons.php:597
+#: views/html-buttons.php:614
+#: views/html-buttons.php:633
+#: views/html-buttons.php:652
+#: views/html-buttons.php:671
+#: views/html-buttons.php:704
 #: views/html-buttons.php:721
-#: views/html-buttons.php:738
-#: views/html-buttons.php:755
-#: views/html-buttons.php:774
-#: views/html-buttons.php:793
-#: views/html-buttons.php:812
-#: views/html-buttons.php:842
-#: views/html-buttons.php:877
-#: views/html-buttons.php:894
-#: views/html-buttons.php:911
-#: views/html-buttons.php:928
-#: views/html-buttons.php:947
-#: views/html-buttons.php:966
-#: views/html-buttons.php:985
-#: views/html-customer-notifications.php:88
-#: views/html-customer-notifications.php:98
-#: views/html-customer-notifications.php:120
-#: views/html-customer-notifications.php:196
+#: views/html-buttons.php:740
+#: views/html-buttons.php:758
+#: views/html-buttons.php:775
+#: views/html-buttons.php:792
+#: views/html-buttons.php:811
+#: views/html-buttons.php:830
+#: views/html-buttons.php:849
+#: views/html-buttons.php:882
+#: views/html-buttons.php:917
+#: views/html-buttons.php:934
+#: views/html-buttons.php:951
+#: views/html-buttons.php:968
+#: views/html-buttons.php:987
+#: views/html-buttons.php:1006
+#: views/html-buttons.php:1025
+#: views/html-customer-notifications.php:100
+#: views/html-customer-notifications.php:131
+#: views/html-customer-notifications.php:207
 #: views/html-onboarding.php:33
 #: views/html-onboarding.php:72
 #: views/html-onboarding.php:93
 #: views/html-onboarding.php:114
-#: views/html-seller-notifications.php:47
-#: views/html-seller-notifications.php:65
+#: views/html-seller-notifications.php:43
+#: views/html-seller-notifications.php:64
 #: views/html-settings.php:53
 #: views/html-settings.php:112
 #: views/html-settings.php:130
 msgid "Note"
 msgstr ""
 
-#: views/html-abandoned-carts.php:32
+#: views/html-abandoned-carts.php:33
 msgid "Cart will be considered abandoned if order is not completed in <b>15 minutes</b>"
 msgstr ""
 
-#: views/html-abandoned-carts.php:39
+#: views/html-abandoned-carts.php:40
 msgid "Notify recovery to admin"
 msgstr ""
 
 #. translators: %1$s: Telephone
-#: views/html-abandoned-carts.php:50
+#: views/html-abandoned-carts.php:51
 msgid "Send a <b>cart recovered notification</b> to your WhatsApp Telephone <small>(%1$s)</small>"
 msgstr ""
 
-#: views/html-abandoned-carts.php:59
+#: views/html-abandoned-carts.php:60
 msgid "Enable Webhook"
 msgstr ""
 
-#: views/html-abandoned-carts.php:63
+#: views/html-abandoned-carts.php:64
 msgid "Spoki PRO"
 msgstr ""
 
-#: views/html-abandoned-carts.php:74
+#: views/html-abandoned-carts.php:75
 msgid " Allows you to trigger webhook automatically upon cart abandonment and recovery"
 msgstr ""
 
-#: views/html-abandoned-carts.php:81
+#: views/html-abandoned-carts.php:82
 #: views/html-buttons.php:9
-#: views/html-buttons.php:1032
+#: views/html-buttons.php:1080
 #: views/html-customer-notifications.php:8
-#: views/html-customer-notifications.php:206
-#: views/html-seller-notifications.php:13
-#: views/html-seller-notifications.php:90
+#: views/html-customer-notifications.php:217
+#: views/html-seller-notifications.php:9
+#: views/html-seller-notifications.php:74
 msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
 msgstr ""
 
@@ -285,18 +332,6 @@ msgstr ""
 msgid "Keep reading"
 msgstr ""
 
-#: views/html-account-overview.php:68
-msgid "1. Earn Orders"
-msgstr ""
-
-#: views/html-account-overview.php:70
-msgid ""
-"How cool would it be to <b>acquire lost customers</b> in the checkout phase? It is <b>the dream of every ecommerce</b>!\n"
-"<br/><br/>This feature is so in demand and <b>powerful</b> that it can cost up to &dollar; 600 / year and uses email alone as a communication (open rate of only 10&percnt;).\n"
-"<br/><br/>How nice would it be to hook up all the <b>very high quality carts</b> (with a mobile number already entered) and remind them <b>on WhatsApp</b> that they have left something in the cart?\n"
-"<br/><br/>The brand new Spoki feature is already available for FREE with an <b>open rate 5 times higher</b>!"
-msgstr ""
-
 #: views/html-account-overview.php:79
 msgid "Enable Abandoned Carts"
 msgstr ""
@@ -305,37 +340,12 @@ msgstr ""
 msgid "Abandoned Carts Enabled"
 msgstr ""
 
-#: views/html-account-overview.php:88
-msgid "2. Save Time"
-msgstr ""
-
-#: views/html-account-overview.php:89
-msgid ""
-" <p style=\"font-size: 0.9rem\">How many times has it happened to you that the customer has <b>asked you for the status of his order</b> despite the automatic WooCommerce email?\n"
-"<br/><br/>How challenging is it to have to <b>search</b> and send parcel <b>tracking information</b> every time that unfortunately WooCommerce does not manage?\n"
-"<br/><br/>How many <b>hours</b> do you or one of your collaborators <b>waste</b> each month forced to <b>stop what you were doing</b> to dedicate it to this type of support?\n"
-"<br/><br/>Here is Spoki's second earning opportunity: <b>Automatic Notifications on WhatsApp</b>!</p><ul>\n"
-"<li>• Everyone reads WhatsApp messages =></li>\n"
-"<li>• Everyone will read your order notifications =></li>\n"
-"<li>• Only customers who encounter problems will contact you =></li>\n"
-"<li>• You will reduce the time dedicated to this activity by 90% =></li>\n"
-"<li>• Devote this saved time to your most profitable activities =></li>\n"
-"<li>• Get a positive review wherever you like with the <b>review notification</b>!</li>\n"
-"</ul><p style=\"font-size: 0.9rem\"><br/>You have gained time and effort that until now you waste in this boring and repetitive activity.\n"
-"<br/><br/>You have increased the possibility of receiving a positive review and increasing the image of your e-commerce.\n"
-"<br/><br/>Enable all Free WooCommerce notifications and <b>stop wasting your time</b>!</p>"
-msgstr ""
-
 #: views/html-account-overview.php:106
 msgid "Enable Order Status Notifications"
 msgstr ""
 
 #: views/html-account-overview.php:110
 msgid "Order Status Notifications Enabled"
-msgstr ""
-
-#: views/html-account-overview.php:113
-msgid "3. Earn Customers"
 msgstr ""
 
 #: views/html-account-overview.php:114
@@ -390,599 +400,621 @@ msgstr ""
 msgid "The contact is a person with whom you can send unlimited notifications during the monthly subscription period."
 msgstr ""
 
-#: views/html-account-overview.php:257
-#: views/html-account-overview.php:283
-#: views/html-account-overview.php:303
-#: views/html-account-overview.php:325
-#: views/html-account-overview.php:345
-#: views/html-account-overview.php:365
+#: views/html-account-overview.php:258
+#: views/html-account-overview.php:284
+#: views/html-account-overview.php:304
+#: views/html-account-overview.php:326
+#: views/html-account-overview.php:346
+#: views/html-account-overview.php:366
 msgid "Enable tracking"
 msgstr ""
 
-#: views/html-account-overview.php:274
+#: views/html-account-overview.php:275
 msgid "Recoverable Orders"
 msgstr ""
 
-#: views/html-account-overview.php:277
+#: views/html-account-overview.php:278
 msgid "Total recoverable orders"
 msgstr ""
 
-#: views/html-account-overview.php:294
+#: views/html-account-overview.php:295
 msgid "Recovered Orders"
 msgstr ""
 
-#: views/html-account-overview.php:297
+#: views/html-account-overview.php:298
 msgid "Total recovered orders"
 msgstr ""
 
-#: views/html-account-overview.php:316
+#: views/html-account-overview.php:317
 msgid "Recoverable Revenue"
 msgstr ""
 
-#: views/html-account-overview.php:319
+#: views/html-account-overview.php:320
 msgid "Total recoverable revenue"
 msgstr ""
 
-#: views/html-account-overview.php:336
+#: views/html-account-overview.php:337
 msgid "Recovered Revenue"
 msgstr ""
 
-#: views/html-account-overview.php:339
+#: views/html-account-overview.php:340
 msgid "Total recovered revenue"
 msgstr ""
 
-#: views/html-account-overview.php:356
+#: views/html-account-overview.php:357
 msgid "Recovery Rate"
 msgstr ""
 
-#: views/html-account-overview.php:359
+#: views/html-account-overview.php:360
 msgid "Total recovery rate"
 msgstr ""
 
-#: views/html-account-overview.php:386
-#: views/html-account-overview.php:470
+#: views/html-account-overview.php:387
+#: views/html-account-overview.php:471
 msgid "Enable notifications"
 msgstr ""
 
-#: views/html-account-overview.php:403
-#: views/html-customer-notifications.php:69
-msgid "Leave a review"
+#: views/html-account-overview.php:404
+#: views/html-customer-notifications.php:72
+msgid "Require a review"
 msgstr ""
 
-#: views/html-account-overview.php:407
+#: views/html-account-overview.php:408
 msgid "Total review request notifications sent"
 msgstr ""
 
-#: views/html-account-overview.php:413
-#: views/html-account-overview.php:432
-#: views/html-account-overview.php:451
-#: views/html-account-overview.php:498
-#: views/html-buttons.php:37
-#: views/html-buttons.php:498
-#: views/html-buttons.php:655
-#: views/html-buttons.php:830
+#: views/html-account-overview.php:414
+#: views/html-account-overview.php:433
+#: views/html-account-overview.php:452
+#: views/html-account-overview.php:499
+#: views/html-buttons.php:40
+#: views/html-buttons.php:532
+#: views/html-buttons.php:692
+#: views/html-buttons.php:870
 msgid "Enable"
 msgstr ""
 
-#: views/html-account-overview.php:423
+#: views/html-account-overview.php:424
 msgid "Order status"
 msgstr ""
 
-#: views/html-account-overview.php:426
+#: views/html-account-overview.php:427
 msgid "Total order status notifications sent (created, updated, deleted)"
 msgstr ""
 
-#: views/html-account-overview.php:442
-#: views/html-customer-notifications.php:182
+#: views/html-account-overview.php:443
+#: views/html-customer-notifications.php:193
 msgid "Tracking number added"
 msgstr ""
 
-#: views/html-account-overview.php:445
+#: views/html-account-overview.php:446
 msgid "Total tracking info notifications sent"
 msgstr ""
 
-#: views/html-account-overview.php:488
-#: views/html-customer-notifications.php:128
-#: views/html-seller-notifications.php:33
+#: views/html-account-overview.php:489
+#: views/html-customer-notifications.php:139
+#: views/html-seller-notifications.php:29
 msgid "Order created"
 msgstr ""
 
-#: views/html-account-overview.php:492
+#: views/html-account-overview.php:493
 msgid "Total order created notifications sent"
 msgstr ""
 
-#: views/html-account-overview.php:514
+#: views/html-account-overview.php:515
 #: views/html-buttons.php:17
-#: views/html-buttons.php:28
+#: views/html-buttons.php:29
 msgid "Floating Button"
 msgstr ""
 
-#: views/html-account-overview.php:520
-#: views/html-account-overview.php:546
-#: views/html-account-overview.php:564
-#: views/html-account-overview.php:590
-#: views/html-account-overview.php:610
-#: views/html-account-overview.php:636
-#: views/html-account-overview.php:654
-#: views/html-account-overview.php:680
+#: views/html-account-overview.php:522
+#: views/html-account-overview.php:548
+#: views/html-account-overview.php:567
+#: views/html-account-overview.php:593
+#: views/html-account-overview.php:614
+#: views/html-account-overview.php:640
+#: views/html-account-overview.php:659
+#: views/html-account-overview.php:685
 msgid "Customize"
 msgstr ""
 
-#: views/html-account-overview.php:537
-#: views/html-account-overview.php:581
-#: views/html-account-overview.php:627
-#: views/html-account-overview.php:671
+#: views/html-account-overview.php:539
+#: views/html-account-overview.php:584
+#: views/html-account-overview.php:631
+#: views/html-account-overview.php:676
 msgid "Clicks"
 msgstr ""
 
-#: views/html-account-overview.php:540
-#: views/html-account-overview.php:584
-#: views/html-account-overview.php:630
-#: views/html-account-overview.php:674
+#: views/html-account-overview.php:542
+#: views/html-account-overview.php:587
+#: views/html-account-overview.php:634
+#: views/html-account-overview.php:679
 msgid "Total clicks since the activation date"
 msgstr ""
 
-#: views/html-account-overview.php:558
+#: views/html-account-overview.php:560
 msgid "Shop Page Button"
 msgstr ""
 
-#: views/html-account-overview.php:604
+#: views/html-account-overview.php:607
 msgid "Product Page Button"
 msgstr ""
 
-#: views/html-account-overview.php:648
+#: views/html-account-overview.php:652
 msgid "Cart Page Button"
 msgstr ""
 
 #: views/html-buttons.php:18
-#: views/html-buttons.php:489
+#: views/html-buttons.php:521
 msgid "Shop page"
 msgstr ""
 
 #: views/html-buttons.php:19
-#: views/html-buttons.php:646
+#: views/html-buttons.php:681
 msgid "Product page"
 msgstr ""
 
 #: views/html-buttons.php:20
-#: views/html-buttons.php:821
+#: views/html-buttons.php:859
 msgid "Cart page"
 msgstr ""
 
 #: views/html-buttons.php:21
-#: views/html-buttons.php:994
+#: views/html-buttons.php:1035
 msgid "Website Buttons"
 msgstr ""
 
 #: views/html-buttons.php:22
-#: views/html-buttons.php:1011
+#: views/html-buttons.php:1056
 msgid "QR Code"
 msgstr ""
 
-#: views/html-buttons.php:30
+#: views/html-buttons.php:33
 msgid "Insert the fixed WhatsApp chat button on your website and receive information requests from your customers, to your number."
 msgstr ""
 
-#: views/html-buttons.php:45
-#: views/html-buttons.php:507
-#: views/html-buttons.php:664
-#: views/html-buttons.php:839
+#: views/html-buttons.php:48
+#: views/html-buttons.php:541
+#: views/html-buttons.php:701
+#: views/html-buttons.php:879
 msgid "Enable the button"
 msgstr ""
 
-#: views/html-buttons.php:47
+#: views/html-buttons.php:50
 msgid "If you enable the chat button you make it visible on all pages of the site"
 msgstr ""
 
-#: views/html-buttons.php:54
-#: views/html-buttons.php:241
-#: views/html-buttons.php:536
-#: views/html-buttons.php:710
-#: views/html-buttons.php:884
+#: views/html-buttons.php:57
+#: views/html-buttons.php:244
+#: views/html-buttons.php:570
+#: views/html-buttons.php:747
+#: views/html-buttons.php:924
 msgid "Customer Message"
 msgstr ""
 
-#: views/html-buttons.php:61
+#: views/html-buttons.php:64
 msgid "Hi, I would like to receive more information about your business"
 msgstr ""
 
-#: views/html-buttons.php:63
+#: views/html-buttons.php:66
 msgid "Preset message in chat that the customer can send via button to start a conversation"
 msgstr ""
 
-#: views/html-buttons.php:70
+#: views/html-buttons.php:73
 msgid "Position"
 msgstr ""
 
-#: views/html-buttons.php:77
+#: views/html-buttons.php:80
 msgid "Left"
 msgstr ""
 
-#: views/html-buttons.php:82
+#: views/html-buttons.php:85
 msgid "Right"
 msgstr ""
 
-#: views/html-buttons.php:85
+#: views/html-buttons.php:88
 msgid "Select where to display the button on the screen"
 msgstr ""
 
-#: views/html-buttons.php:92
-#: views/html-buttons.php:272
-#: views/html-buttons.php:553
-#: views/html-buttons.php:728
-#: views/html-buttons.php:901
+#: views/html-buttons.php:95
+#: views/html-buttons.php:275
+#: views/html-buttons.php:587
+#: views/html-buttons.php:765
+#: views/html-buttons.php:941
 msgid "Color"
 msgstr ""
 
-#: views/html-buttons.php:102
-#: views/html-buttons.php:563
-#: views/html-buttons.php:738
-#: views/html-buttons.php:911
+#: views/html-buttons.php:105
+#: views/html-buttons.php:597
+#: views/html-buttons.php:775
+#: views/html-buttons.php:951
 msgid "Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)"
 msgstr ""
 
-#: views/html-buttons.php:109
-#: views/html-buttons.php:570
-#: views/html-buttons.php:745
-#: views/html-buttons.php:918
+#: views/html-buttons.php:112
+#: views/html-buttons.php:604
+#: views/html-buttons.php:782
+#: views/html-buttons.php:958
 msgid "Border type"
 msgstr ""
 
-#: views/html-buttons.php:115
+#: views/html-buttons.php:118
 msgid "Circle"
 msgstr ""
 
-#: views/html-buttons.php:116
-#: views/html-buttons.php:577
-#: views/html-buttons.php:752
-#: views/html-buttons.php:925
+#: views/html-buttons.php:119
+#: views/html-buttons.php:611
+#: views/html-buttons.php:789
+#: views/html-buttons.php:965
 msgid "Squared"
 msgstr ""
 
-#: views/html-buttons.php:117
-#: views/html-buttons.php:576
-#: views/html-buttons.php:751
-#: views/html-buttons.php:924
+#: views/html-buttons.php:120
+#: views/html-buttons.php:610
+#: views/html-buttons.php:788
+#: views/html-buttons.php:964
 msgid "Rounded"
 msgstr ""
 
-#: views/html-buttons.php:120
-#: views/html-buttons.php:580
-#: views/html-buttons.php:755
-#: views/html-buttons.php:928
+#: views/html-buttons.php:123
+#: views/html-buttons.php:614
+#: views/html-buttons.php:792
+#: views/html-buttons.php:968
 msgid "Choose the button border type"
 msgstr ""
 
-#: views/html-buttons.php:127
+#: views/html-buttons.php:130
 msgid "Space from side"
 msgstr ""
 
-#: views/html-buttons.php:139
+#: views/html-buttons.php:142
 msgid "Set the space from the left/right side of the screen"
 msgstr ""
 
-#: views/html-buttons.php:146
+#: views/html-buttons.php:149
 msgid "Space from bottom"
 msgstr ""
 
-#: views/html-buttons.php:158
+#: views/html-buttons.php:161
 msgid "Set the space from the bottom of the screen"
 msgstr ""
 
-#: views/html-buttons.php:165
+#: views/html-buttons.php:168
 msgid "Size"
 msgstr ""
 
-#: views/html-buttons.php:177
+#: views/html-buttons.php:180
 msgid "Set the size of the button"
 msgstr ""
 
-#: views/html-buttons.php:184
+#: views/html-buttons.php:187
 msgid "Label"
 msgstr ""
 
-#: views/html-buttons.php:186
+#: views/html-buttons.php:189
 msgid "Display a label for your floating button to entice the user to click on the button."
 msgstr ""
 
-#: views/html-buttons.php:194
+#: views/html-buttons.php:197
 msgid "Enable label"
 msgstr ""
 
-#: views/html-buttons.php:202
+#: views/html-buttons.php:205
 msgid "Show label"
 msgstr ""
 
-#: views/html-buttons.php:208
-#: views/html-buttons.php:329
+#: views/html-buttons.php:211
+#: views/html-buttons.php:332
 msgid "Delay"
 msgstr ""
 
-#: views/html-buttons.php:217
-#: views/html-buttons.php:338
+#: views/html-buttons.php:220
+#: views/html-buttons.php:341
 msgid "seconds"
 msgstr ""
 
-#: views/html-buttons.php:220
+#: views/html-buttons.php:223
 msgid "Show the label after this delay (0 = immediately)"
 msgstr ""
 
-#: views/html-buttons.php:227
+#: views/html-buttons.php:230
 msgid "Show on hover"
 msgstr ""
 
-#: views/html-buttons.php:235
+#: views/html-buttons.php:238
 msgid "Show label only on button hover"
 msgstr ""
 
-#: views/html-buttons.php:253
-#: views/html-buttons.php:625
-#: views/html-buttons.php:800
-#: views/html-buttons.php:973
+#: views/html-buttons.php:256
+#: views/html-buttons.php:659
+#: views/html-buttons.php:837
+#: views/html-buttons.php:1013
 msgid "Font size"
 msgstr ""
 
-#: views/html-buttons.php:265
+#: views/html-buttons.php:268
 msgid "Set the font size of the label"
 msgstr ""
 
-#: views/html-buttons.php:282
+#: views/html-buttons.php:285
 msgid "Set the color of the text of the label (Suggested: <i>#333333</i> - <i>rgb(51, 51, 51)</i>)"
 msgstr ""
 
-#: views/html-buttons.php:289
+#: views/html-buttons.php:292
 msgid "Background Color"
 msgstr ""
 
-#: views/html-buttons.php:299
+#: views/html-buttons.php:302
 msgid "Set the background color of the label (Suggested: <i>#FFFFFF</i> - <i>rgb(255, 255, 255)</i>)"
 msgstr ""
 
-#: views/html-buttons.php:306
+#: views/html-buttons.php:309
 msgid "Badge"
 msgstr ""
 
-#: views/html-buttons.php:308
+#: views/html-buttons.php:311
 msgid "Show the unread message badge to entice the user to click on the button."
 msgstr ""
 
-#: views/html-buttons.php:315
+#: views/html-buttons.php:318
 msgid "Enable badge"
 msgstr ""
 
-#: views/html-buttons.php:323
+#: views/html-buttons.php:326
 msgid "Show badge"
 msgstr ""
 
-#: views/html-buttons.php:341
+#: views/html-buttons.php:344
 msgid "Show the badge after this delay (0 = immediately)"
 msgstr ""
 
-#: views/html-buttons.php:348
+#: views/html-buttons.php:351
 msgid "Visibility rules"
 msgstr ""
 
-#: views/html-buttons.php:350
+#: views/html-buttons.php:353
 msgid "Set custom visibility rules for the floating button."
 msgstr ""
 
-#: views/html-buttons.php:356
+#: views/html-buttons.php:359
 msgid "Hide on Mobile"
 msgstr ""
 
-#: views/html-buttons.php:364
+#: views/html-buttons.php:367
 msgid "Hide Floating Button on Mobile"
 msgstr ""
 
-#: views/html-buttons.php:366
+#: views/html-buttons.php:369
 msgid "The floating button will be hidden on mobile resolutions"
 msgstr ""
 
-#: views/html-buttons.php:373
+#: views/html-buttons.php:376
 msgid "Hide on Tablet"
 msgstr ""
 
-#: views/html-buttons.php:381
+#: views/html-buttons.php:384
 msgid "Hide Floating Button on Tablet"
 msgstr ""
 
-#: views/html-buttons.php:383
+#: views/html-buttons.php:386
 msgid "The floating button will be hidden on tablet resolutions"
 msgstr ""
 
-#: views/html-buttons.php:390
+#: views/html-buttons.php:393
 msgid "Hide on Desktop"
 msgstr ""
 
-#: views/html-buttons.php:398
+#: views/html-buttons.php:401
 msgid "Hide Floating Button on Desktop"
 msgstr ""
 
-#: views/html-buttons.php:400
+#: views/html-buttons.php:403
 msgid "The floating button will be hidden on desktop resolutions"
 msgstr ""
 
-#: views/html-buttons.php:407
+#: views/html-buttons.php:410
 msgid "Hide on Post Page"
 msgstr ""
 
-#: views/html-buttons.php:414
+#: views/html-buttons.php:417
 msgid "Hide Floating Button on all Single Post pages"
 msgstr ""
 
-#: views/html-buttons.php:420
+#: views/html-buttons.php:423
 msgid "Hide on Single Page"
 msgstr ""
 
-#: views/html-buttons.php:427
+#: views/html-buttons.php:430
 msgid "Hide Floating Button on all Single pages"
 msgstr ""
 
-#: views/html-buttons.php:434
+#: views/html-buttons.php:437
 msgid "Hide on Shop Page"
 msgstr ""
 
-#: views/html-buttons.php:441
+#: views/html-buttons.php:444
 msgid "Hide Floating Button on Shop page"
 msgstr ""
 
-#: views/html-buttons.php:447
+#: views/html-buttons.php:450
 msgid "Hide on Product Page"
 msgstr ""
 
-#: views/html-buttons.php:454
+#: views/html-buttons.php:457
 msgid "Hide Floating Button on all Product Detail pages"
 msgstr ""
 
-#: views/html-buttons.php:460
+#: views/html-buttons.php:463
 msgid "Hide on Cart Page"
 msgstr ""
 
-#: views/html-buttons.php:467
+#: views/html-buttons.php:470
 msgid "Hide Floating Button on Cart page"
 msgstr ""
 
-#: views/html-buttons.php:473
+#: views/html-buttons.php:476
 msgid "Hide on Checkout"
 msgstr ""
 
-#: views/html-buttons.php:480
+#: views/html-buttons.php:483
 msgid "Hide Floating Button on Checkout pages"
 msgstr ""
 
-#: views/html-buttons.php:490
-msgid "Add a WhatsApp button for every product in the WooCommerce Shop Page."
+#: views/html-buttons.php:489
+msgid "Hide on Page"
 msgstr ""
 
-#: views/html-buttons.php:510
-msgid "If you enable the chat button, you make it visible in the product list"
+#: views/html-buttons.php:493
+#: views/html-news.php:11
+msgid "Hide Floating Button in a specific page"
 msgstr ""
 
-#: views/html-buttons.php:517
-#: views/html-buttons.php:691
-#: views/html-buttons.php:865
-msgid "Button text (CTA)"
+#: views/html-buttons.php:495
+msgid "Copy the following snippet"
 msgstr ""
 
-#: views/html-buttons.php:529
-#: views/html-buttons.php:703
-#: views/html-buttons.php:877
-msgid "Enter the text visible on the button"
+#: views/html-buttons.php:495
+msgid "copy"
 msgstr ""
 
-#: views/html-buttons.php:546
-msgid "Preset message in chat that the customer can send via a button to request product information"
+#: views/html-buttons.php:496
+msgid "Paste the snippet in an HTML block in the page where you want to hide the button"
 msgstr ""
 
-#: views/html-buttons.php:587
-#: views/html-buttons.php:762
-#: views/html-buttons.php:935
-msgid "Spece before button"
-msgstr ""
-
-#: views/html-buttons.php:599
-#: views/html-buttons.php:774
-#: views/html-buttons.php:947
-msgid "Set the margin top value of the button"
-msgstr ""
-
-#: views/html-buttons.php:606
-#: views/html-buttons.php:781
-#: views/html-buttons.php:954
-msgid "Space after button"
-msgstr ""
-
-#: views/html-buttons.php:618
-#: views/html-buttons.php:793
-#: views/html-buttons.php:966
-msgid "Set the margin bottom value of the button"
-msgstr ""
-
-#: views/html-buttons.php:637
-#: views/html-buttons.php:812
-#: views/html-buttons.php:985
-msgid "Set the font size of the button"
-msgstr ""
-
-#: views/html-buttons.php:647
-msgid "Add the WhatsApp button on the WooCommerce Product Detail Page."
-msgstr ""
-
-#: views/html-buttons.php:667
-msgid "If you enable the chat button you make it visible in the product detail"
-msgstr ""
-
-#: views/html-buttons.php:674
-msgid "Button position"
-msgstr ""
-
-#: views/html-buttons.php:680
-msgid "After Add to Cart Button"
-msgstr ""
-
-#: views/html-buttons.php:681
-msgid "After Short Description"
-msgstr ""
-
-#: views/html-buttons.php:684
-msgid "Choose where to insert the chat button"
-msgstr ""
-
-#: views/html-buttons.php:721
-#: views/html-buttons.php:894
-msgid "The customer will send you the following message via WhatsApp whenever press on this button"
-msgstr ""
-
-#: views/html-buttons.php:822
-msgid "Add a WhatsApp button in the WooCommerce Cart Page."
-msgstr ""
-
-#: views/html-buttons.php:842
-msgid "If you enable the chat button you make it visible in the cart page"
-msgstr ""
-
-#: views/html-buttons.php:849
-msgid "Hide \"Proceed to Checkout\" button"
-msgstr ""
-
-#: views/html-buttons.php:858
-msgid "Hide \"Proceed to Checkout\" button and show the WhatsApp button only in the cart page"
-msgstr ""
-
-#: views/html-buttons.php:995
-msgid "Generate WhatsApp Buttons to put anywhere in your website."
-msgstr ""
-
-#: views/html-buttons.php:998
-msgid "Create the WhatsApp button"
-msgstr ""
-
-#: views/html-buttons.php:999
-msgid "Insert the snippet where you want"
-msgstr ""
-
-#: views/html-buttons.php:1000
-#: views/html-buttons.php:1017
+#: views/html-buttons.php:497
+#: views/html-buttons.php:1044
+#: views/html-buttons.php:1065
 msgid "Enjoy"
 msgstr ""
 
-#: views/html-buttons.php:1005
+#: views/html-buttons.php:524
+msgid "Add a WhatsApp button for every product in the WooCommerce Shop Page."
+msgstr ""
+
+#: views/html-buttons.php:544
+msgid "If you enable the chat button, you make it visible in the product list"
+msgstr ""
+
+#: views/html-buttons.php:551
+#: views/html-buttons.php:728
+#: views/html-buttons.php:905
+msgid "Button text (CTA)"
+msgstr ""
+
+#: views/html-buttons.php:563
+#: views/html-buttons.php:740
+#: views/html-buttons.php:917
+msgid "Enter the text visible on the button"
+msgstr ""
+
+#: views/html-buttons.php:580
+msgid "Preset message in chat that the customer can send via a button to request product information"
+msgstr ""
+
+#: views/html-buttons.php:621
+#: views/html-buttons.php:799
+#: views/html-buttons.php:975
+msgid "Spece before button"
+msgstr ""
+
+#: views/html-buttons.php:633
+#: views/html-buttons.php:811
+#: views/html-buttons.php:987
+msgid "Set the margin top value of the button"
+msgstr ""
+
+#: views/html-buttons.php:640
+#: views/html-buttons.php:818
+#: views/html-buttons.php:994
+msgid "Space after button"
+msgstr ""
+
+#: views/html-buttons.php:652
+#: views/html-buttons.php:830
+#: views/html-buttons.php:1006
+msgid "Set the margin bottom value of the button"
+msgstr ""
+
+#: views/html-buttons.php:671
+#: views/html-buttons.php:849
+#: views/html-buttons.php:1025
+msgid "Set the font size of the button"
+msgstr ""
+
+#: views/html-buttons.php:684
+msgid "Add the WhatsApp button on the WooCommerce Product Detail Page."
+msgstr ""
+
+#: views/html-buttons.php:704
+msgid "If you enable the chat button you make it visible in the product detail"
+msgstr ""
+
+#: views/html-buttons.php:711
+msgid "Button position"
+msgstr ""
+
+#: views/html-buttons.php:717
+msgid "After Add to Cart Button"
+msgstr ""
+
+#: views/html-buttons.php:718
+msgid "After Short Description"
+msgstr ""
+
+#: views/html-buttons.php:721
+msgid "Choose where to insert the chat button"
+msgstr ""
+
+#: views/html-buttons.php:758
+#: views/html-buttons.php:934
+msgid "The customer will send you the following message via WhatsApp whenever press on this button"
+msgstr ""
+
+#: views/html-buttons.php:862
+msgid "Add a WhatsApp button in the WooCommerce Cart Page."
+msgstr ""
+
+#: views/html-buttons.php:882
+msgid "If you enable the chat button you make it visible in the cart page"
+msgstr ""
+
+#: views/html-buttons.php:889
+msgid "Hide \"Proceed to Checkout\" button"
+msgstr ""
+
+#: views/html-buttons.php:898
+msgid "Hide \"Proceed to Checkout\" button and show the WhatsApp button only in the cart page"
+msgstr ""
+
+#: views/html-buttons.php:1038
+msgid "Generate WhatsApp Buttons to put anywhere in your website."
+msgstr ""
+
+#: views/html-buttons.php:1042
+msgid "Create the WhatsApp button"
+msgstr ""
+
+#: views/html-buttons.php:1043
+msgid "Insert the snippet where you want"
+msgstr ""
+
+#: views/html-buttons.php:1049
 msgid "Create Button"
 msgstr ""
 
-#: views/html-buttons.php:1012
+#: views/html-buttons.php:1059
 msgid "Generate WhatsApp QR Code."
 msgstr ""
 
-#: views/html-buttons.php:1015
+#: views/html-buttons.php:1063
 msgid "Create the WhatsApp Qr Code"
 msgstr ""
 
-#: views/html-buttons.php:1016
+#: views/html-buttons.php:1064
 msgid "Print or insert the snippet where you want"
 msgstr ""
 
-#: views/html-buttons.php:1022
+#: views/html-buttons.php:1070
 msgid "Create QR Code"
 msgstr ""
 
@@ -998,123 +1030,139 @@ msgstr ""
 msgid "Enable all"
 msgstr ""
 
-#: views/html-customer-notifications.php:24
+#: views/html-customer-notifications.php:27
 msgid "Send <b>order notifications via WhatsApp</b> to your customer."
 msgstr ""
 
-#: views/html-customer-notifications.php:25
+#: views/html-customer-notifications.php:28
 msgid "The custom fields (eg: <code>[FIRST_NAME]</code>) present within the templates, are fields that Spoki will automatically fill with information relating to the store."
 msgstr ""
 
-#: views/html-customer-notifications.php:35
+#: views/html-customer-notifications.php:38
 msgid "Notifications language"
 msgstr ""
 
-#: views/html-customer-notifications.php:48
+#: views/html-customer-notifications.php:51
 #: views/html-settings.php:102
 msgid "English"
 msgstr ""
 
-#: views/html-customer-notifications.php:49
+#: views/html-customer-notifications.php:52
 #: views/html-settings.php:103
 msgid "Italian"
 msgstr ""
 
-#: views/html-customer-notifications.php:50
+#: views/html-customer-notifications.php:53
 #: views/html-settings.php:104
 msgid "Spanish"
 msgstr ""
 
-#: views/html-customer-notifications.php:51
+#: views/html-customer-notifications.php:54
 #: views/html-settings.php:105
 msgid "Portuguese"
 msgstr ""
 
-#: views/html-customer-notifications.php:52
+#: views/html-customer-notifications.php:55
 #: views/html-settings.php:106
 msgid "French"
 msgstr ""
 
-#: views/html-customer-notifications.php:55
+#: views/html-customer-notifications.php:58
 msgid "Test notifications"
 msgstr ""
 
-#: views/html-customer-notifications.php:58
+#: views/html-customer-notifications.php:61
 #: views/html-settings.php:109
 msgid "Your language is not in list?"
 msgstr ""
 
-#: views/html-customer-notifications.php:58
+#: views/html-customer-notifications.php:61
 #: views/html-settings.php:109
 msgid "Suggest messages"
 msgstr ""
 
-#: views/html-customer-notifications.php:80
-msgid "Send review notification <b>after 5 days</b> from the completion of the order"
+#: views/html-customer-notifications.php:83
+msgid "Ask a public review to customer"
 msgstr ""
 
-#: views/html-customer-notifications.php:84
-msgid "Hi [FIRST_NAME]! Thank you for purchasing from [SHOP_NAME]! How satisfied are you with your purchase? Leave us a review here [REVIEW_LINK]"
+#: views/html-customer-notifications.php:86
+msgid "<b>After 5 days</b> from the completion of the order the customer will receive a notification to leave a <b>review on the website you prefer</b>."
 msgstr ""
 
-#: views/html-customer-notifications.php:88
-msgid "<b>After 5 days</b> from order status <i>\"Completed\"</i> the customer will receive this message that allows you to receive public reviews wherever you want."
+#: views/html-customer-notifications.php:89
+msgid "Insert the <b>Review Link</b>"
 msgstr ""
 
 #: views/html-customer-notifications.php:91
-msgid "[REVIEW_LINK]"
+msgid "The review link is the website where the customer can leave you a public review."
 msgstr ""
 
-#: views/html-customer-notifications.php:95
+#: views/html-customer-notifications.php:97
 msgid "https://google.com/my-website/review"
 msgstr ""
 
-#: views/html-customer-notifications.php:98
-msgid "Put the website link to get a public review <i>or</i> <b>leave empty to get review to your WhatsApp telephone</b>"
+#: views/html-customer-notifications.php:100
+msgid "If you leave it empty the customer will send the review to your WhatsApp telephone"
+msgstr ""
+
+#: views/html-customer-notifications.php:103
+msgid "Notification preview"
 msgstr ""
 
 #: views/html-customer-notifications.php:106
+msgid "Hi [FIRST_NAME]! Thank you for purchasing from [SHOP_NAME]! How satisfied are you with your purchase? Leave us a review here [REVIEW_LINK]"
+msgstr ""
+
+#: views/html-customer-notifications.php:114
 msgid "Abandoned carts"
 msgstr ""
 
-#: views/html-customer-notifications.php:116
-#: views/html-customer-notifications.php:135
-#: views/html-customer-notifications.php:153
-#: views/html-customer-notifications.php:171
-#: views/html-customer-notifications.php:189
-#: views/html-seller-notifications.php:61
-msgid "Enable notification"
+#: views/html-customer-notifications.php:123
+#: views/html-seller-notifications.php:56
+msgid "Enable from"
 msgstr ""
 
-#: views/html-customer-notifications.php:120
+#: views/html-customer-notifications.php:127
+#: views/html-seller-notifications.php:60
+msgid "Enabled"
+msgstr ""
+
+#: views/html-customer-notifications.php:131
 msgid "Send abandoned cart WhatsApp messages to customers and reduce dropout rates."
 msgstr ""
 
-#: views/html-customer-notifications.php:138
+#: views/html-customer-notifications.php:146
+#: views/html-customer-notifications.php:164
+#: views/html-customer-notifications.php:182
+#: views/html-customer-notifications.php:200
+msgid "Enable notification"
+msgstr ""
+
+#: views/html-customer-notifications.php:149
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been created! 👍 Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr ""
 
-#: views/html-customer-notifications.php:146
+#: views/html-customer-notifications.php:157
 msgid "Order updated"
 msgstr ""
 
-#: views/html-customer-notifications.php:156
+#: views/html-customer-notifications.php:167
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is \"[ORDER_STATUS]\". Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr ""
 
-#: views/html-customer-notifications.php:164
+#: views/html-customer-notifications.php:175
 msgid "Order deleted"
 msgstr ""
 
-#: views/html-customer-notifications.php:174
+#: views/html-customer-notifications.php:185
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is CANCELED. Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr ""
 
-#: views/html-customer-notifications.php:192
+#: views/html-customer-notifications.php:203
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been shipped! 🚀 Here the shipping info: [SHIPPING_INFO] Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr ""
 
-#: views/html-customer-notifications.php:196
+#: views/html-customer-notifications.php:207
 msgid "All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!"
 msgstr ""
 
@@ -1123,26 +1171,34 @@ msgid "What's New in Spoki"
 msgstr ""
 
 #: views/html-news.php:10
-msgid "Allow Abandoned Carts feature for FREE"
+msgid "Enable \"Seller Notifications\" for FREE"
 msgstr ""
 
-#: views/html-news.php:13
+#: views/html-news.php:14
 msgid "Other changes"
 msgstr ""
 
-#: views/html-news.php:15
-msgid "Auto enable abandoned carts after wc onboarding"
-msgstr ""
-
 #: views/html-news.php:16
-msgid "Put Cart recovery notification in Seller Notifications section"
+msgid "Added info tooltips"
 msgstr ""
 
 #: views/html-news.php:17
-msgid "Minor fixes"
+msgid "Admin phone number live validation to prevent bad telephones"
 msgstr ""
 
-#: views/html-news.php:22
+#: views/html-news.php:18
+msgid "Improved \"Require a review\" communication"
+msgstr ""
+
+#: views/html-news.php:19
+msgid "Removed \"new\" badge for abandoned cart"
+msgstr ""
+
+#: views/html-news.php:20
+msgid "UI fixes"
+msgstr ""
+
+#: views/html-news.php:25
 msgid "Complete feature list"
 msgstr ""
 
@@ -1180,6 +1236,7 @@ msgid "Insert the name of your shop."
 msgstr ""
 
 #: views/html-onboarding.php:100
+#: views/html-settings.php:74
 msgid "Your best email"
 msgstr ""
 
@@ -1188,22 +1245,22 @@ msgid "We will send you your configuration keys to this email."
 msgstr ""
 
 #: views/html-onboarding.php:125
-#: views/html-settings.php:327
+#: views/html-settings.php:328
 msgid "I accept"
 msgstr ""
 
 #: views/html-onboarding.php:126
-#: views/html-settings.php:328
+#: views/html-settings.php:329
 msgid "general terms and conditions"
 msgstr ""
 
 #: views/html-onboarding.php:127
-#: views/html-settings.php:329
+#: views/html-settings.php:330
 msgid "for using the Spoki service and the"
 msgstr ""
 
 #: views/html-onboarding.php:128
-#: views/html-settings.php:330
+#: views/html-settings.php:331
 msgid "privacy policy"
 msgstr ""
 
@@ -1211,45 +1268,33 @@ msgstr ""
 msgid "Enable Spoki Free"
 msgstr ""
 
-#: views/html-seller-notifications.php:20
+#: views/html-seller-notifications.php:16
 msgid "Seller notifications"
 msgstr ""
 
 #. translators: %1$s: WhatsApp Telephone.
-#: views/html-seller-notifications.php:24
+#: views/html-seller-notifications.php:20
 msgid "Send order notifications via WhatsApp <b>to your WhatsApp Telephone</b> (%1$s)."
 msgstr ""
 
-#: views/html-seller-notifications.php:40
+#: views/html-seller-notifications.php:36
 msgid "Get notified via WhatsApp on order creation"
 msgstr ""
 
-#: views/html-seller-notifications.php:43
+#: views/html-seller-notifications.php:39
 msgid "Good news! You have just received an order amounting to [PRICE] on the [SHOP_NAME] store 🥳 Look at the detail [ORDER_LINK]"
 msgstr ""
 
-#: views/html-seller-notifications.php:47
+#: views/html-seller-notifications.php:43
 msgid "The message will be sent to your WhatsApp telephone."
 msgstr ""
 
-#: views/html-seller-notifications.php:54
+#: views/html-seller-notifications.php:50
 msgid "Cart recovery"
 msgstr ""
 
-#: views/html-seller-notifications.php:65
+#: views/html-seller-notifications.php:64
 msgid "Send cart recovered notification to your WhatsApp Telephone"
-msgstr ""
-
-#: views/html-seller-notifications.php:75
-msgid "Upgrade Plan and get notified!"
-msgstr ""
-
-#: views/html-seller-notifications.php:77
-msgid "Pick a Spoki paid plan to start getting notified via WhatsApp on order creation."
-msgstr ""
-
-#: views/html-seller-notifications.php:81
-msgid "Upgrade Plan"
 msgstr ""
 
 #: views/html-settings.php:19
@@ -1266,10 +1311,6 @@ msgstr ""
 
 #: views/html-settings.php:53
 msgid "Your customers will send messages to this WhatsApp number"
-msgstr ""
-
-#: views/html-settings.php:74
-msgid "Email"
 msgstr ""
 
 #: views/html-settings.php:89
@@ -1289,94 +1330,94 @@ msgid "Reply to the WhatsApp telephone"
 msgstr ""
 
 #: views/html-settings.php:130
-msgid "Enter a link where your customers can contact you after receiving the notification message. This link will come at the end of each WooCommerce notification message"
-msgstr ""
-
-#: views/html-settings.php:147
-msgid "Spoki keys"
+msgid "Enter the link where your customers can contact you after receiving the notification message.<br/>This link will come at the end of each WooCommerce notification message.<br/>If you leave empty the customers will reply to your WhatsApp telephone."
 msgstr ""
 
 #: views/html-settings.php:148
+msgid "Spoki keys"
+msgstr ""
+
+#: views/html-settings.php:149
 msgid "Enter here the keys we emailed you to send automatic notifications with WooCommerce."
 msgstr ""
 
-#: views/html-settings.php:151
+#: views/html-settings.php:152
 msgid "Current Spoki Plan"
 msgstr ""
 
-#: views/html-settings.php:157
+#: views/html-settings.php:158
 msgid "Change plan"
 msgstr ""
 
-#: views/html-settings.php:159
+#: views/html-settings.php:160
 msgid "There is no associated Spoki plan.<br/>If you already have a Spoki account insert your Spoki keys below, if not"
 msgstr ""
 
-#: views/html-settings.php:160
+#: views/html-settings.php:161
 msgid "enable Spoki Free"
 msgstr ""
 
-#: views/html-settings.php:167
+#: views/html-settings.php:168
 msgid "Spoki Delivery URL"
 msgstr ""
 
-#: views/html-settings.php:173
+#: views/html-settings.php:174
 msgid "Spoki Secret"
 msgstr ""
 
-#: views/html-settings.php:177
+#: views/html-settings.php:178
 msgid "Valid keys!"
 msgstr ""
 
-#: views/html-settings.php:179
+#: views/html-settings.php:180
 msgid "Invalid keys"
 msgstr ""
 
-#: views/html-settings.php:186
+#: views/html-settings.php:187
 msgid "Billing data"
 msgstr ""
 
-#: views/html-settings.php:187
+#: views/html-settings.php:188
 msgid "If you have a Spoki subscription plan we will send you an invoice with these billing data."
 msgstr ""
 
-#: views/html-settings.php:192
+#: views/html-settings.php:193
 msgid "VAT Name"
 msgstr ""
 
-#: views/html-settings.php:205
+#: views/html-settings.php:206
 msgid "Address"
 msgstr ""
 
-#: views/html-settings.php:218
+#: views/html-settings.php:219
 msgid "Zip Code"
 msgstr ""
 
-#: views/html-settings.php:231
+#: views/html-settings.php:232
 msgid "City"
 msgstr ""
 
-#: views/html-settings.php:244
+#: views/html-settings.php:245
 msgid "Province"
 msgstr ""
 
-#: views/html-settings.php:257
+#: views/html-settings.php:258
 msgid "Country"
 msgstr ""
 
-#: views/html-settings.php:270
+#: views/html-settings.php:271
 msgid "VAT Number"
 msgstr ""
 
-#: views/html-settings.php:283
+#: views/html-settings.php:284
 msgid "Fiscal Code"
 msgstr ""
 
-#: views/html-settings.php:296
+#: views/html-settings.php:297
 msgid "PEC"
 msgstr ""
 
-#: views/html-settings.php:309
+#: views/html-settings.php:310
 msgid "SID"
 msgstr ""
 
@@ -1426,34 +1467,42 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: views/html-use-your-phone.php:6
-msgid "Do you want to send notifications from your phone number?"
-msgstr ""
-
-#: views/html-use-your-phone.php:8
+#: views/html-use-your-phone.php:7
 msgid "Upgrade to <b>Spoki PRO</b>"
 msgstr ""
 
-#: views/html-use-your-phone.php:11
-msgid "Send notifications from <b>your phone number</b>"
-msgstr ""
-
-#: views/html-use-your-phone.php:12
-msgid "Show <b>your company logo</b> and info associated to the number"
-msgstr ""
-
-#: views/html-use-your-phone.php:13
-msgid "Send automatic messages with <b>automations</b>"
+#: views/html-use-your-phone.php:10
+msgid "Start sending <b>custom notifications from your phone</b> number and much more!"
 msgstr ""
 
 #: views/html-use-your-phone.php:14
-msgid "Send <b>marketing</b> messages in automations"
+msgid "Send notifications from <b>your phone number</b>"
 msgstr ""
 
 #: views/html-use-your-phone.php:15
-msgid "<b>Chat</b> with your new customer"
+msgid "<b>Customize messages</b>"
+msgstr ""
+
+#: views/html-use-your-phone.php:16
+msgid "Show <b>your company logo</b> and info associated to the number"
+msgstr ""
+
+#: views/html-use-your-phone.php:17
+msgid "Send automatic messages with <b>automations</b>"
+msgstr ""
+
+#: views/html-use-your-phone.php:18
+msgid "Send <b>marketing and promotional</b> messages in automations"
+msgstr ""
+
+#: views/html-use-your-phone.php:19
+msgid "<b>Chat</b> with your customers"
 msgstr ""
 
 #: views/html-use-your-phone.php:20
+msgid "Use the <b>Spoki WebApp Platform</b> where you want"
+msgstr ""
+
+#: views/html-use-your-phone.php:25
 msgid "Contact Us"
 msgstr ""

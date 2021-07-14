@@ -1,14 +1,14 @@
 === Spoki - Chat Buttons and WooCommerce Notifications ===
 Contributors: reddoak
-Tags: whatsapp,whatsapp plugin,abandoned cart,whatsapp notification,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
+Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
 Requires at least: 5.1
-Tested up to: 5.7
+Tested up to: 5.8
 Requires PHP: 7.2
-Stable tag: 2.3.3
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
+WhatsApp full integration for your website! Recover Abandoned Carts, send Order Notifications and add WhatsApp Buttons.
 
 == Description ==
 
@@ -163,25 +163,36 @@ If your customers click on the fixed chat button on your site, they will send a 
 
 == Screenshots ==
 
-1. WhatsApp floating button | Website (v2.3.0)
-2. WhatsApp buttons | Website Shop Page (v2.3.0)
-3. WhatsApp button | Website Product Page (v2.3.0)
-4. WhatsApp button | Website Cart Page (v2.3.0)
-5. Statistics | Spoki Admin (v2.3.0)
-6. Customer Notifications | Spoki Admin (v2.3.0)
-7. Seller Notifications | Spoki Admin (v2.3.0)
-8. Abandoned Carts | Spoki Admin (v2.3.2)
-9. Floating Button | Spoki Admin (v2.3.0)
-10. Shop Page | Spoki Admin (v2.3.0)
-11. Product Page | Spoki Admin (v2.3.0)
-12. Cart Page | Spoki Admin (v2.3.0)
-13. Website Buttons | Spoki Admin (v2.3.0)
-14. QR Code | Spoki Admin (v2.3.0)
-15. Settings | Spoki Admin (v2.3.0)
+1. WhatsApp floating button | Website
+2. WhatsApp buttons | Website Shop Page
+3. WhatsApp button | Website Product Page
+4. WhatsApp button | Website Cart Page
+5. Statistics (v2.4.0)
+6. Customer Notifications (v2.4.0)
+7. Seller Notifications (v2.4.0)
+8. Abandoned Carts (v2.4.0)
+9. Floating Button (v2.4.0)
+10. Shop Page (v2.4.0)
+11. Product Page (v2.4.0)
+12. Cart Page (v2.4.0)
+13. Website Buttons (v2.4.0)
+14. QR Code (v2.4.0)
+15. Send From Your Number (v2.4.0)
+16. Settings (v2.4.0)
 
 == Changelog ==
 
-= 2.3.3 - 2021-07-01 =
+= 2.4.0 - 2021-07-14 =
+* Enable "Seller Notifications" for FREE
+* Hide Floating Button in a specific page
+* Admin phone number live validation to prevent bad telephones
+* Added info tooltips
+* Improved "Require a review" communication
+* Removed "new" badge for abandoned cart
+* UI fixes
+
+
+= 2.3.3 - 2021-07-07 =
 * Earn with Spoki
 * New "Send from your phone number" section
 * Minor fixes on setting update

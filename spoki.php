@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.3.3
+ * Version:           2.4.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -120,9 +120,9 @@ final class WpSpoki
 		add_filter("plugin_action_links_" . plugin_basename(__FILE__), array($this, 'plugin_settings_link'));
 		add_action('wp_enqueue_scripts', array($this, 'add_styles'));
 		add_action('admin_enqueue_scripts', array($this, 'add_admin_styles'));
+		add_action('admin_enqueue_scripts', array($this, 'add_admin_scripts'));
 		add_action('updated_option', array($this, 'on_option_added'), 10, 3);
 		add_filter('auto_update_plugin', array($this, 'auto_update_plugin'), 10, 2);
-
 		add_action('spoki_cron_hook', array($this, 'check_secret_status'));
 		if (!wp_next_scheduled('spoki_cron_hook')) {
 			$this->check_secret_status();
@@ -180,15 +180,15 @@ final class WpSpoki
 	{
 		$is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 		$has_woocommerce = ('woocommerce/woocommerce.php');
-		$badge_abandoned_carts = !$this->shop['has_abandoned_carts'] ? '<span class="update-plugins bg-spoki" style="min-width: max-content"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
 		$badge_seller_notifications = !$this->shop['has_order_created_to_seller_notification'] ? '<span class="update-plugins bg-spoki" style="min-width: max-content"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
 
 		add_submenu_page('spoki', __('Statistics', "spoki"), __('Statistics', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=welcome");
 		add_submenu_page('spoki', __('Buttons', "spoki"), __('Buttons', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=buttons");
 		add_submenu_page('spoki', __('Customer Notifications', "spoki"), __('Customer Notifications', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=customer-notifications");
 		add_submenu_page('spoki', __('Seller Notifications', "spoki"), "<div style='display:flex;align-items:center;'>" . __('Seller Notifications', "spoki") . $badge_seller_notifications . "</div>", 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=seller-notifications");
-		add_submenu_page('spoki', __('Abandoned Carts', "spoki"), "<div style='display:flex;align-items:center;'>" . __('Abandoned Carts', "spoki") . $badge_abandoned_carts . "</div>", 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=abandoned-carts");
+		add_submenu_page('spoki', __('Abandoned Carts', "spoki"), __('Abandoned Carts', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=abandoned-carts");
 		add_submenu_page('spoki', __('Settings', "spoki"), __('Settings', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=settings");
+
 		if ($is_free) {
 			add_submenu_page('spoki', __('Upgrade', "spoki"), "<span class='color-spoki text-bold'>⇡ " . __('Upgrade', "spoki") . "</span>", 'manage_options', $this->get_plan_link(true));
 		}
@@ -239,6 +239,20 @@ final class WpSpoki
 			echo "<style>";
 			include_once SPOKI_DIR . 'assets/css/' . $style;
 			echo "</style>";
+		}
+	}
+
+	/**
+	 * Add admin spoki scripts
+	 */
+	public function add_admin_scripts()
+	{
+		$scripts = ['spoki-admin.js'];
+
+		foreach ($scripts as $script) {
+			echo "<script>";
+			include_once SPOKI_DIR . 'assets/js/' . $script;
+			echo "</script>";
 		}
 	}
 
@@ -294,6 +308,7 @@ final class WpSpoki
 							"order_deleted" => 1,
 							"order_note_added" => 1,
 							"leave_review" => 1,
+							"order_created_to_seller" => 1,
 						],
 						"abandoned_carts" => [
 							"enable_tracking" => 1,
@@ -753,6 +768,19 @@ final class WpSpoki
 	public function render_setup_page()
 	{
 		require_once SPOKI_DIR . 'includes/page-setup.php';
+		$this->render_components();
+	}
+
+
+	/**
+	 * Render the Spoki Components
+	 */
+	public function render_components()
+	{
+		$components = ['abandoned-carts-info-dialog', 'customer-notifications-info-dialog', 'buttons-info-dialog'];
+		foreach ($components as $component) {
+			include_once SPOKI_DIR . "components/$component.php";
+		}
 	}
 
 	/**

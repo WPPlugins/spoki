@@ -11,202 +11,213 @@ if (!$has_wc) : ?>
 <?php endif ?>
 
 
-<div <?php if (!$is_current_tab) echo 'style="display:none"' ?>>
-    <div id="notifications-success" class="notifications-status-message" style="display: none">
-        <p><?php _e("🎉 Congratulations! WhatsApp Notifications to customers enabled.", "spoki") ?></p>
-    </div>
-    <div id="notifications-warning" class="notifications-status-message bg-danger" style="display: none">
-        <p>⚠️ <?php _e("There are not active notifications.", "spoki") ?></p>
-        <a><?php _e("Enable all", "spoki") ?></a>
-    </div>
-    <h2><?php _e('Customer Notifications', "spoki") ?></h2>
-    <p>
-        <?php _e('Send <b>order notifications via WhatsApp</b> to your customer.', "spoki") ?><br/>
-        <?php _e('The custom fields (eg: <code>[FIRST_NAME]</code>) present within the templates, are fields that Spoki will automatically fill with information relating to the store.', "spoki") ?>
-    </p>
-    <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/order-status.png' ?>"/>
+    <div <?php if (!$is_current_tab) echo 'style="display:none"' ?>>
+        <div id="notifications-success" class="notifications-status-message" style="display: none">
+            <p><?php _e("🎉 Congratulations! WhatsApp Notifications to customers enabled.", "spoki") ?></p>
+        </div>
+        <div id="notifications-warning" class="notifications-status-message bg-danger" style="display: none">
+            <p>⚠️ <?php _e("There are not active notifications.", "spoki") ?></p>
+            <a><?php _e("Enable all", "spoki") ?></a>
+        </div>
+        <h2>
+			<?php _e('Customer Notifications', "spoki") ?>
+            <a href="#TB_inline?&width=300&inlineId=customer-notifications-info-dialog" class="thickbox button-info">ℹ</a>
+        </h2>
+        <p>
+			<?php _e('Send <b>order notifications via WhatsApp</b> to your customer.', "spoki") ?><br/>
+			<?php _e('The custom fields (eg: <code>[FIRST_NAME]</code>) present within the templates, are fields that Spoki will automatically fill with information relating to the store.', "spoki") ?>
+        </p>
+        <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/order-status.png' ?>"/>
 
-    <fieldset <?php if (!$has_wc) : ?>disabled<?php endif ?>>
-        <?php if ($is_current_tab): ?>
+        <fieldset <?php if (!$has_wc) : ?>disabled<?php endif ?>>
+			<?php if ($is_current_tab): ?>
+                <table class="form-table">
+                    <tr>
+                        <th>
+                            <label for="single_product_button_position">
+                                <b><?php _e('Notifications language', "spoki") ?></b>
+                            </label>
+                        </th>
+                        <td>
+							<?php
+							$language = Spoki()->shop['language'];
+							$is_spanish = spoki_starts_with($language, 'es');
+							$is_italian = spoki_starts_with($language, 'it');
+							$is_portoguese = spoki_starts_with($language, 'pt');
+							$is_french = spoki_starts_with($language, 'fr');
+							$is_english = !$is_italian && !$is_spanish && !$is_portoguese && !$is_french;
+							?>
+                            <select name="<?php echo SPOKI_OPTIONS ?>[language]" id="language" class="regular-text">
+                                <option value="en-EN" <?php echo $is_english ? 'selected' : '' ?>><?php echo __('English', "spoki") ?></option>
+                                <option value="it-IT" <?php echo $is_italian ? 'selected' : '' ?>><?php echo __('Italian', "spoki") ?></option>
+                                <option value="es-ES" <?php echo $is_spanish ? 'selected' : '' ?>><?php echo __('Spanish', "spoki") ?></option>
+                                <option value="pt-PT" <?php echo $is_portoguese ? 'selected' : '' ?>><?php echo __('Portuguese', "spoki") ?></option>
+                                <option value="fr-FR" <?php echo $is_french ? 'selected' : '' ?>><?php echo __('French', "spoki") ?></option>
+                            </select>
+                            <a id="test-notifications-btn" href="https://app.spoki.it/wd/0f03408d-c637-44ce-975a-c919b6d844c8/" target="_blank">
+                                <button class="button button-secondary" type="button"><?php _e("Test notifications", "spoki") ?></button>
+                            </a>
+                            <p class="description">
+								<?php _e('Your language is not in list?', "spoki") ?> <a target="_blank" href="<?php echo SPOKI_SUGGEST_TEMPLATES_URL ?>"><?php _e('Suggest messages', "spoki") ?></a>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+			<?php endif; ?>
+            <br/>
             <table class="form-table">
                 <tr>
                     <th>
-                        <label for="single_product_button_position">
-                            <b><?php _e('Notifications language', "spoki") ?></b>
+                        <label for="leave_review" style="align-items: center;display: inline-flex;">
+                            <span><b><?php _e('Require a review', "spoki") ?></b></span>
+							<?php if (!isset($this->options['woocommerce']['leave_review']) || $this->options['woocommerce']['leave_review'] != 1): ?>
+                                <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
+							<?php endif ?>
                         </label>
                     </th>
                     <td>
-                        <?php
-                        $language = Spoki()->shop['language'];
-                        $is_spanish = spoki_starts_with($language, 'es');
-                        $is_italian = spoki_starts_with($language, 'it');
-                        $is_portoguese = spoki_starts_with($language, 'pt');
-                        $is_french = spoki_starts_with($language, 'fr');
-                        $is_english = !$is_italian && !$is_spanish && !$is_portoguese && !$is_french;
-                        ?>
-                        <select name="<?php echo SPOKI_OPTIONS ?>[language]" id="language" class="regular-text">
-                            <option value="en-EN" <?php echo $is_english ? 'selected' : '' ?>><?php echo __('English', "spoki") ?></option>
-                            <option value="it-IT" <?php echo $is_italian ? 'selected' : '' ?>><?php echo __('Italian', "spoki") ?></option>
-                            <option value="es-ES" <?php echo $is_spanish ? 'selected' : '' ?>><?php echo __('Spanish', "spoki") ?></option>
-                            <option value="pt-PT" <?php echo $is_portoguese ? 'selected' : '' ?>><?php echo __('Portuguese', "spoki") ?></option>
-                            <option value="fr-FR" <?php echo $is_french ? 'selected' : '' ?>><?php echo __('French', "spoki") ?></option>
-                        </select>
-                        <a id="test-notifications-btn" href="https://app.spoki.it/wd/0f03408d-c637-44ce-975a-c919b6d844c8/" target="_blank">
-                            <button class="button button-secondary" type="button"><?php _e("Test notifications", "spoki") ?></button>
-                        </a>
+                        <input class="notification-check" type="checkbox" id="leave_review"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review]"
+                               value="1" <?php if (isset($this->options['woocommerce']['leave_review'])) echo checked(1, $this->options['woocommerce']['leave_review'], false) ?>>
+                        <label for="leave_review">
+							<?php _e('Ask a public review to customer', "spoki") ?>
+                        </label>
                         <p class="description">
-                            <?php _e('Your language is not in list?', "spoki") ?> <a target="_blank" href="<?php echo SPOKI_SUGGEST_TEMPLATES_URL ?>"><?php _e('Suggest messages', "spoki") ?></a>
+							<?php _e("<b>After 5 days</b> from the completion of the order the customer will receive a notification to leave a <b>review on the website you prefer</b>.", "spoki") ?>
                         </p>
+                        <br/>
+                        <label><?php _e('Insert the <b>Review Link</b>', "spoki") ?>:</label>
+                        <p class="description">
+							<?php _e("The review link is the website where the customer can leave you a public review.", "spoki") ?>
+                        </p>
+                        <input type="text" class="regular-text" id="review_link_input"
+                               style="margin-top:8px;"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review_link]"
+                               value="<?php if (isset($this->options['woocommerce']['leave_review_link']) && trim($this->options['woocommerce']['leave_review_link']) != '') echo $this->options['woocommerce']['leave_review_link'] ?>"
+                               placeholder="<?php _e('https://google.com/my-website/review', "spoki") ?>"
+                        />
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e("If you leave it empty the customer will send the review to your WhatsApp telephone", "spoki") ?>
+                        </p>
+                        <br/>
+                        <label><?php _e('Notification preview', "spoki") ?>:</label>
+                        <blockquote>
+                            <code id="leave_review_template">
+								<?php _e("Hi [FIRST_NAME]! Thank you for purchasing from [SHOP_NAME]! How satisfied are you with your purchase? Leave us a review here [REVIEW_LINK]", "spoki") ?>
+                            </code>
+                        </blockquote>
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label style="align-items: center;display: inline-flex;">
+                            <span><b><?php _e('Abandoned carts', "spoki") ?></b></span>
+							<?php if (!$has_abandoned_carts): ?>
+                                <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
+							<?php endif ?>
+                        </label>
+                    </th>
+                    <td>
+                        <label>
+							<?php if (!$has_abandoned_carts): ?>
+								<?php _e('Enable from', "spoki") ?> <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts">
+									<?php _e('Abandoned Carts', "spoki") ?>
+                                </a>
+							<?php else: ?>
+                                <span class="color-spoki">✓ <?php _e('Enabled', "spoki") ?></span>
+							<?php endif ?>
+                        </label>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e("Send abandoned cart WhatsApp messages to customers and reduce dropout rates.", "spoki") ?>
+                        </p>
+                        <br/>
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label for="check_order_created">
+                            <b><?php _e('Order created', "spoki") ?></b>
+                        </label>
+                    </th>
+                    <td>
+                        <input class="notification-check" type="checkbox" id="check_order_created"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_created]"
+                               value="1" <?php if (isset($this->options['woocommerce']['order_created'])) echo checked(1, $this->options['woocommerce']['order_created'], false) ?>>
+                        <label for="check_order_created"><?php _e('Enable notification', "spoki") ?></label>
+                        <blockquote>
+                            <code id="order_created_template">
+								<?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been created! 👍 Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
+                            </code>
+                        </blockquote>
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label for="check_order_updated">
+                            <b><?php _e('Order updated', "spoki") ?></b>
+                        </label>
+                    </th>
+                    <td>
+                        <input class="notification-check" type="checkbox" id="check_order_updated"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_updated]"
+                               value="1" <?php if (isset($this->options['woocommerce']['order_updated'])) echo checked(1, $this->options['woocommerce']['order_updated'], false) ?>>
+                        <label for="check_order_updated"><?php _e('Enable notification', "spoki") ?></label>
+                        <blockquote>
+                            <code id="order_updated_template">
+								<?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is \"[ORDER_STATUS]\". Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
+                            </code>
+                        </blockquote>
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label for="check_order_deleted">
+                            <b><?php _e('Order deleted', "spoki") ?></b>
+                        </label>
+                    </th>
+                    <td>
+                        <input class="notification-check" type="checkbox" id="check_order_deleted"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_deleted]"
+                               value="1" <?php if (isset($this->options['woocommerce']['order_deleted'])) echo checked(1, $this->options['woocommerce']['order_deleted'], false) ?>>
+                        <label for="check_order_deleted"><?php _e('Enable notification', "spoki") ?></label>
+                        <blockquote>
+                            <code id="order_deleted_template">
+								<?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is CANCELED. Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
+                            </code>
+                        </blockquote>
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label for="check_order_note_added">
+                            <b><?php _e('Tracking number added', "spoki") ?></b>
+                        </label>
+                    </th>
+                    <td>
+                        <input class="notification-check" type="checkbox" id="check_order_note_added"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_note_added]"
+                               value="1" <?php if (isset($this->options['woocommerce']['order_note_added'])) echo checked(1, $this->options['woocommerce']['order_note_added'], false) ?>>
+                        <label for="check_order_note_added"><?php _e('Enable notification', "spoki") ?></label>
+                        <blockquote>
+                            <code id="tracking_template">
+								<?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been shipped! 🚀 Here the shipping info: [SHIPPING_INFO] Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
+                            </code>
+                        </blockquote>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e("All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!", "spoki") ?>
+                        </p>
+                        <img class="example" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/tracking_example.png' ?>"/>
                     </td>
                 </tr>
             </table>
-        <?php endif; ?>
-        <br/>
-        <table class="form-table">
-            <tr>
-                <th>
-                    <label for="leave_review" style="align-items: center;display: inline-flex;">
-                        <span><b><?php _e('Leave a review', "spoki") ?></b></span>
-                        <?php if (!isset($this->options['woocommerce']['leave_review']) || $this->options['woocommerce']['leave_review'] != 1): ?>
-                            <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
-                        <?php endif ?>
-                    </label>
-                </th>
-                <td>
-                    <input class="notification-check" type="checkbox" id="leave_review"
-                           name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review]"
-                           value="1" <?php if (isset($this->options['woocommerce']['leave_review'])) echo checked(1, $this->options['woocommerce']['leave_review'], false) ?>>
-                    <label for="leave_review">
-                        <?php _e('Send review notification <b>after 5 days</b> from the completion of the order', "spoki") ?>
-                    </label>
-                    <blockquote>
-                        <code id="leave_review_template">
-                            <?php _e("Hi [FIRST_NAME]! Thank you for purchasing from [SHOP_NAME]! How satisfied are you with your purchase? Leave us a review here [REVIEW_LINK]", "spoki") ?>
-                        </code>
-                    </blockquote>
-                    <p class="description">
-                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("<b>After 5 days</b> from order status <i>\"Completed\"</i> the customer will receive this message that allows you to receive public reviews wherever you want.", "spoki") ?>
-                    </p>
-                    <br/>
-                    <label><code><?php _e('[REVIEW_LINK]', "spoki") ?></code>:</label>
-                    <input type="text" class="regular-text" id="review_link_input"
-                           name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review_link]"
-                           value="<?php if (isset($this->options['woocommerce']['leave_review_link']) && trim($this->options['woocommerce']['leave_review_link']) != '') echo $this->options['woocommerce']['leave_review_link'] ?>"
-                           placeholder="<?php _e('https://google.com/my-website/review', "spoki") ?>"
-                    />
-                    <p class="description">
-                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("Put the website link to get a public review <i>or</i> <b>leave empty to get review to your WhatsApp telephone</b>", "spoki") ?>
-                    </p>
-                    <br/>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label style="align-items: center;display: inline-flex;">
-                        <span><b><?php _e('Abandoned carts', "spoki") ?></b></span>
-                        <?php if (!$has_abandoned_carts): ?>
-                            <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
-                        <?php endif ?>
-                    </label>
-                </th>
-                <td>
-                    <input type="checkbox" disabled <?php if ($has_abandoned_carts) echo checked(1, $this->options['abandoned_carts']['enable_tracking'], false) ?>>
-                    <label>
-                        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts">
-                            <?php _e('Enable notification', "spoki") ?>
-                        </a>
-                    </label>
-                    <p class="description">
-                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("Send abandoned cart WhatsApp messages to customers and reduce dropout rates.", "spoki") ?>
-                    </p>
-                    <br/>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label for="check_order_created">
-                        <b><?php _e('Order created', "spoki") ?></b>
-                    </label>
-                </th>
-                <td>
-                    <input class="notification-check" type="checkbox" id="check_order_created"
-                           name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_created]"
-                           value="1" <?php if (isset($this->options['woocommerce']['order_created'])) echo checked(1, $this->options['woocommerce']['order_created'], false) ?>>
-                    <label for="check_order_created"><?php _e('Enable notification', "spoki") ?></label>
-                    <blockquote>
-                        <code id="order_created_template">
-                            <?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been created! 👍 Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
-                        </code>
-                    </blockquote>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label for="check_order_updated">
-                        <b><?php _e('Order updated', "spoki") ?></b>
-                    </label>
-                </th>
-                <td>
-                    <input class="notification-check" type="checkbox" id="check_order_updated"
-                           name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_updated]"
-                           value="1" <?php if (isset($this->options['woocommerce']['order_updated'])) echo checked(1, $this->options['woocommerce']['order_updated'], false) ?>>
-                    <label for="check_order_updated"><?php _e('Enable notification', "spoki") ?></label>
-                    <blockquote>
-                        <code id="order_updated_template">
-                            <?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is \"[ORDER_STATUS]\". Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
-                        </code>
-                    </blockquote>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label for="check_order_deleted">
-                        <b><?php _e('Order deleted', "spoki") ?></b>
-                    </label>
-                </th>
-                <td>
-                    <input class="notification-check" type="checkbox" id="check_order_deleted"
-                           name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_deleted]"
-                           value="1" <?php if (isset($this->options['woocommerce']['order_deleted'])) echo checked(1, $this->options['woocommerce']['order_deleted'], false) ?>>
-                    <label for="check_order_deleted"><?php _e('Enable notification', "spoki") ?></label>
-                    <blockquote>
-                        <code id="order_deleted_template">
-                            <?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is CANCELED. Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
-                        </code>
-                    </blockquote>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label for="check_order_note_added">
-                        <b><?php _e('Tracking number added', "spoki") ?></b>
-                    </label>
-                </th>
-                <td>
-                    <input class="notification-check" type="checkbox" id="check_order_note_added"
-                           name="<?php echo SPOKI_OPTIONS ?>[woocommerce][order_note_added]"
-                           value="1" <?php if (isset($this->options['woocommerce']['order_note_added'])) echo checked(1, $this->options['woocommerce']['order_note_added'], false) ?>>
-                    <label for="check_order_note_added"><?php _e('Enable notification', "spoki") ?></label>
-                    <blockquote>
-                        <code id="tracking_template">
-                            <?php _e("👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been shipped! 🚀 Here the shipping info: [SHIPPING_INFO] Need support? ➡️➡️➡️ [CONTACT_LINK]", "spoki") ?>
-                        </code>
-                    </blockquote>
-                    <p class="description">
-                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!", "spoki") ?>
-                    </p>
-                    <img class="example" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/tracking_example.png' ?>"/>
-                </td>
-            </tr>
-        </table>
-    </fieldset>
+        </fieldset>
 
-    <?php if ($has_wc) : submit_button(null, 'primary', 'submit-templates'); else : ?>
-        <p>
-            <?php _e("Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce.", "spoki") ?>
-        </p>
-    <?php endif ?>
-</div>
+		<?php if ($has_wc) : submit_button(null, 'primary', 'submit-templates'); else : ?>
+            <p>
+				<?php _e("Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce.", "spoki") ?>
+            </p>
+		<?php endif ?>
+    </div>
 
 <?php if ($is_current_tab): ?>
     <script>

@@ -71,7 +71,7 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
         <tr>
             <th scope="row">
                 <label for="<?php echo SPOKI_OPTIONS ?>[email]">
-					<?php _e('Email', "spoki") ?> *
+					<?php _e('Your best email', "spoki") ?> *
                 </label>
             </th>
             <td>
@@ -127,7 +127,8 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
                        value="<?php if (isset($this->options['contact_link']) && trim($this->options['contact_link']) != '') echo $this->options['contact_link'] ?>"
                 />
                 <p class="description">
-                    <b><?php _e("Note", "spoki") ?></b>: <?php _e("Enter a link where your customers can contact you after receiving the notification message. This link will come at the end of each WooCommerce notification message", "spoki") ?>
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e("Enter the link where your customers can contact you after receiving the notification message.<br/>This link will come at the end of each WooCommerce notification message.<br/>If you leave empty the customers will reply to your WhatsApp telephone.", "spoki") ?>
+                    <small>(<?php echo Spoki()->shop['telephone'] ?>)</small>
                 </p>
             </td>
         </tr>

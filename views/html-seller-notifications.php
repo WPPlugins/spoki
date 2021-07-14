@@ -1,10 +1,6 @@
 <?php
 $has_wc = spoki_has_woocommerce();
 $is_current_tab = $GLOBALS['current_tab'] == 'seller-notifications';
-if ($is_current_tab) {
-	Spoki()->fetch_account_info();
-}
-$is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 $has_abandoned_carts_notify_to_admin = isset($this->options['abandoned_carts']['notify_to_admin']) && $this->options['abandoned_carts']['notify_to_admin'] == 1;
 
 if (!$has_wc) : ?>
@@ -23,9 +19,9 @@ if (!$has_wc) : ?>
 			/* translators: %1$s: WhatsApp Telephone. */
 			printf(__('Send order notifications via WhatsApp <b>to your WhatsApp Telephone</b> (%1$s).', "spoki"), Spoki()->shop['telephone']) ?><br/>
         </p>
+        <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/spoki-seller-notification.png' ?>"/>
 
-
-        <fieldset <?php if ($is_current_tab && (!$has_wc || $is_free)) : ?>disabled<?php endif ?>>
+        <fieldset <?php if ($is_current_tab && !$has_wc) : ?>disabled<?php endif ?>>
             <table class="form-table">
                 <tr>
                     <th>
@@ -55,11 +51,14 @@ if (!$has_wc) : ?>
                         </label>
                     </th>
                     <td>
-                        <input type="checkbox" disabled <?php if ($has_abandoned_carts_notify_to_admin) echo checked(1, $this->options['abandoned_carts']['enable_tracking'], false) ?>>
                         <label>
-                            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts">
-								<?php _e('Enable notification', "spoki") ?>
-                            </a>
+							<?php if (!$has_abandoned_carts_notify_to_admin): ?>
+								<?php _e('Enable from', "spoki") ?> <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts">
+									<?php _e('Abandoned Carts', "spoki") ?>
+                                </a>
+							<?php else: ?>
+                                <span class="color-spoki">✓ <?php _e('Enabled', "spoki") ?></span>
+							<?php endif ?>
                         </label>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('Send cart recovered notification to your WhatsApp Telephone', "spoki") ?>
@@ -69,27 +68,11 @@ if (!$has_wc) : ?>
                 </tr>
             </table>
         </fieldset>
-		<?php if ($is_free) : ?>
-            <div class="spoki-upgrade-card">
-                <img src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/logo.svg' ?>" alt="spoki logo">
-                <h3><?php _e('Upgrade Plan and get notified!', "spoki") ?></h3>
-                <p>
-					<?php _e('Pick a Spoki paid plan to start getting notified via WhatsApp on order creation.', "spoki") ?>
-                </p>
-                <a href="<?php print(Spoki()->get_plan_link(true)) ?>" target="_blank">
-                    <button type="button" class="button button-primary bg-spoki" style="border: none">
-                        ⇡ <?php _e('Upgrade Plan', "spoki") ?>
-                    </button>
-                </a>
-            </div>
-		<?php endif ?>
 
-		<?php if (!$is_free) : ?>
-			<?php if ($has_wc) : submit_button(null, 'primary', 'submit-templates'); else : ?>
-                <p>
-					<?php _e("Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce.", "spoki") ?>
-                </p>
-			<?php endif ?>
+		<?php if ($has_wc) : submit_button(null, 'primary', 'submit-templates'); else : ?>
+            <p>
+				<?php _e("Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce.", "spoki") ?>
+            </p>
 		<?php endif ?>
     </div>
 

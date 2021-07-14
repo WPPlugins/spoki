@@ -25,7 +25,10 @@ if (false == $has_wc) : ?>
     <br/>
 
     <div <?php if ($current_section != 'fab') echo "style='display:none'" ?>>
-        <h2 class="title"><?php _e('Floating Button', "spoki") ?></h2>
+        <h2 class="title">
+            <?php _e('Floating Button', "spoki") ?>
+            <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+        </h2>
         <p class="description">
 			<?php _e("Insert the fixed WhatsApp chat button on your website and receive information requests from your customers, to your number.", "spoki") ?>
         </p>
@@ -320,7 +323,7 @@ if (false == $has_wc) : ?>
                            name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_popup]"
                            value="1" <?php if (isset($this->options['buttons']['fixed_support_button_show_popup'])) echo checked(1, $this->options['buttons']['fixed_support_button_show_popup'], false) ?>>
 
-                    <label for="fixed_support_button_show_label"><?php _e('Show badge', "spoki") ?></label>
+                    <label for="fixed_support_button_show_popup"><?php _e('Show badge', "spoki") ?></label>
                 </td>
             </tr>
             <tr>
@@ -480,13 +483,44 @@ if (false == $has_wc) : ?>
                         <label for="fixed_support_button_hide_checkout_page"><?php _e('Hide Floating Button on Checkout pages', "spoki") ?></label>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_on_page]">
+							<?php _e('Hide on Page', "spoki") ?>
+                        </label>
+                    </th>
+                    <td>
+                        <label><?php _e('Hide Floating Button in a specific page', "spoki") ?></label>
+                        <ul>
+                            <li>• <?php _e('Copy the following snippet', "spoki") ?>: <code id="hide-fab-snippet"></code> <a id="copy-hide-fab-snippet" href="#"><?php _e('copy', "spoki") ?></a></li>
+                            <li>• <?php _e('Paste the snippet in an HTML block in the page where you want to hide the button', "spoki") ?></li>
+                            <li>• <?php _e('Enjoy', "spoki") ?></li>
+                        </ul>
+                        <script>
+                            const snippet = '<style>#spoki-shadowed-fixed-button{display:none!important;}</style>';
+                            document.getElementById('hide-fab-snippet').innerText = snippet;
+                            document.getElementById('copy-hide-fab-snippet').addEventListener('click', function (e) {
+                                e.preventDefault();
+                                const textField = document.createElement('textarea');
+                                textField.innerText = snippet;
+                                document.body.appendChild(textField);
+                                textField.select();
+                                document.execCommand('copy');
+                                textField.remove();
+                            });
+                        </script>
+                    </td>
+                </tr>
 			<?php endif; ?>
         </table>
 		<?php submit_button(); ?>
     </div>
 
     <div <?php if ($current_section != 'product_item') echo "style='display:none'" ?> >
-        <h2><?php _e('Shop page', "spoki") ?></h2>
+        <h2>
+            <?php _e('Shop page', "spoki") ?>
+            <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+        </h2>
         <p><?php _e('Add a WhatsApp button for every product in the WooCommerce Shop Page.', "spoki") ?></p>
         <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/shop-page-button.png' ?>"/>
 
@@ -643,7 +677,10 @@ if (false == $has_wc) : ?>
     </div>
 
     <div <?php if ($current_section != 'single_product') echo "style='display:none'" ?>>
-        <h2><?php _e('Product page', "spoki") ?></h2>
+        <h2>
+            <?php _e('Product page', "spoki") ?>
+            <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+        </h2>
         <p><?php _e('Add the WhatsApp button on the WooCommerce Product Detail Page.', "spoki") ?></p>
         <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/product-page-button.png' ?>"/>
 
@@ -818,7 +855,10 @@ if (false == $has_wc) : ?>
     </div>
 
     <div <?php if ($current_section != 'cart') echo "style='display:none'" ?> >
-        <h2><?php _e('Cart page', "spoki") ?></h2>
+        <h2>
+            <?php _e('Cart page', "spoki") ?>
+            <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+        </h2>
         <p><?php _e('Add a WhatsApp button in the WooCommerce Cart Page.', "spoki") ?></p>
         <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/cart-page-button.png' ?>"/>
 
@@ -991,14 +1031,18 @@ if (false == $has_wc) : ?>
     </div>
 
     <div <?php if ($current_section != 'other_buttons') echo "style='display:none'" ?> >
-        <h2><?php _e('Website Buttons', "spoki") ?></h2>
+        <h2>
+            <?php _e('Website Buttons', "spoki") ?>
+            <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+        </h2>
         <p><?php _e('Generate WhatsApp Buttons to put anywhere in your website.', "spoki") ?></p>
+        <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/spoki-buttons.png' ?>"/>
         <p>
-            <ol>
-                <li> <?php _e('Create the WhatsApp button', "spoki") ?></li>
-                <li> <?php _e('Insert the snippet where you want', "spoki") ?></li>
-                <li> <?php _e('Enjoy', "spoki") ?> 🎉</li>
-            </ol>
+        <ol>
+            <li> <?php _e('Create the WhatsApp button', "spoki") ?></li>
+            <li> <?php _e('Insert the snippet where you want', "spoki") ?></li>
+            <li> <?php _e('Enjoy', "spoki") ?> 🎉</li>
+        </ol>
         </p>
         <a href="https://spoki.app/widget-builder?ref=plugin" target="_blank">
             <button type="button" class="button button-primary">
@@ -1008,8 +1052,12 @@ if (false == $has_wc) : ?>
     </div>
 
     <div <?php if ($current_section != 'qr_code') echo "style='display:none'" ?> >
-        <h2><?php _e('QR Code', "spoki") ?></h2>
+        <h2>
+            <?php _e('QR Code', "spoki") ?>
+            <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+        </h2>
         <p><?php _e('Generate WhatsApp QR Code.', "spoki") ?></p>
+        <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/spoki-qr-code.png' ?>"/>
         <p>
         <ol>
             <li> <?php _e('Create the WhatsApp Qr Code', "spoki") ?></li>

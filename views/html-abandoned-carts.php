@@ -3,11 +3,12 @@ $has_wc = spoki_has_woocommerce();
 $is_current_tab = $GLOBALS['current_tab'] == 'abandoned-carts';
 $is_pro = isset($this->options['account_info']['plan']['slug']) && strpos($this->options['account_info']['plan']['slug'], 'pro') !== false;
 $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
-
 ?>
+
 <div <?php if (!$is_current_tab) echo 'style="display:none"' ?>>
     <h2 style="display: flex; align-items: center">
 		<?php _e('Abandoned Carts', "spoki") ?>
+        <a href="#TB_inline?&width=300&inlineId=abandoned-carts-info-dialog" class="thickbox button-info">ℹ</a>
     </h2>
     <p>
 		<?php _e('<b>Send abandoned cart WhatsApp messages</b> to customers and reduce dropout rates.', "spoki") ?>

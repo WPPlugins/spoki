@@ -16,9 +16,9 @@ if ($has_wc && !$has_abandoned_carts): ?>
     <div class="notice notice-warning">
         <p>
 			<?php
-            $link = "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=abandoned-carts";
+			$link = "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=abandoned-carts";
 			/* translators: %1$s: Abandoned Carts link. */
-            printf(__('<strong>Warning!</strong> Visitors may have abandoned their cart! Discover the new <a href="%1$s">Abandoned Carts</a> feature and reduce dropout rates.', "spoki"), $link) ?>
+			printf(__('<strong>Warning!</strong> Visitors may have abandoned their cart! Discover the new <a href="%1$s">Abandoned Carts</a> feature and reduce dropout rates.', "spoki"), $link) ?>
         </p>
     </div>
 <?php endif ?>
@@ -59,14 +59,9 @@ if ($has_wc && !$has_abandoned_carts): ?>
             </div>
         </a>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'abandoned-carts') ? 'nav-tab-active' : ''; ?>">
-            <div class="nav-tab-content">
-				<?php _e('Abandoned Carts', "spoki"); ?>
-				<?php if (!$has_abandoned_carts): ?>
-                    <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
-				<?php endif; ?>
-            </div>
+			<?php _e('Abandoned Carts', "spoki"); ?>
         </a>
-        <a style="margin-right: 1rem;"href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=settings" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'settings') ? 'nav-tab-active' : ''; ?>">
+        <a style="margin-right: 1rem;" href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=settings" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'settings') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('Settings', "spoki"); ?>
         </a>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=use-your-phone" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'use-your-phone') ? 'nav-tab-active' : ''; ?>">
@@ -93,7 +88,7 @@ if ($has_wc && !$has_abandoned_carts): ?>
     <div id="spoki-feedback">
         <a href="https://wordpress.org/support/plugin/spoki/reviews/#new-post" target="_blank">
             <img src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/logo.svg' ?>" alt="spoki logo">
-			<?php _e('Feedback', "spoki") ?>
+			<?php _e('Review', "spoki") ?>
         </a>
     </div>
 
