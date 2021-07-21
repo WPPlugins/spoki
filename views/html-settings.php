@@ -135,7 +135,6 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
     </table>
     <!--    <script src="--><?php //echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/js/prefixes.js' ?><!--"></script>-->
     <!--    <script>-->
-    <!--        console.log(prefixes);-->
     <!--        Array.from(document.getElementsByClassName('spoki-phone-prefixes')).forEach(el => el.append(...prefixes.map(p => {-->
     <!--            var option = document.createElement('option');-->
     <!--            option.value = p.code;-->

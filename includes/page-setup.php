@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$tabs = ['welcome', 'buttons', 'customer-notifications', 'seller-notifications', 'abandoned-carts', 'settings', 'news', 'use-your-phone'];
+$tabs = ['welcome', 'buttons', 'customer-notifications', 'seller-notifications', 'abandoned-carts', 'settings', 'news', 'use-your-phone', 'invite-a-friend'];
 $GLOBALS['current_tab'] = isset($_GET['tab']) && in_array($_GET['tab'], $tabs) ? $_GET['tab'] : $tabs[0];
 $has_telephone = isset($this->options['telephone']) && $this->options['telephone'] != '';
 $has_wc = spoki_has_woocommerce();
@@ -67,8 +67,8 @@ if ($has_wc && !$has_abandoned_carts): ?>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=use-your-phone" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'use-your-phone') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('Send from your phone number', "spoki"); ?>
         </a>
-        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=news" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'news') ? 'nav-tab-active' : ''; ?>">
-			<?php _e('What\'s New?', "spoki"); ?>
+        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=invite-a-friend" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'invite-a-friend') ? 'nav-tab-active' : ''; ?>">
+			<?php _e('Invite a friend', "spoki"); ?>
         </a>
     </h2>
 
@@ -82,20 +82,22 @@ if ($has_wc && !$has_abandoned_carts): ?>
 		require_once SPOKI_DIR . 'views/html-abandoned-carts.php';
 		require_once SPOKI_DIR . 'views/html-news.php';
 		require_once SPOKI_DIR . 'views/html-use-your-phone.php';
+		require_once SPOKI_DIR . 'views/html-invite-friend.php';
 		?>
     </form>
 
-    <div id="spoki-feedback">
-        <a href="https://wordpress.org/support/plugin/spoki/reviews/#new-post" target="_blank">
-            <img src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/logo.svg' ?>" alt="spoki logo">
-			<?php _e('Review', "spoki") ?>
-        </a>
-    </div>
+    <div id="spoki-bottom-badges">
+        <div id="spoki-feedback">
+            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=news">
+				✩ <?php _e('What\'s New?', "spoki") ?>
+            </a>
+        </div>
 
-    <div id="spoki-support">
-        <a href="https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin" target="_blank">
-			<?php echo spoki_get_wa_logo() ?>
-			<?php _e('Need Support?', "spoki") ?>
-        </a>
+        <div id="spoki-support">
+            <a href="https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin" target="_blank">
+				<?php echo spoki_get_wa_logo() ?>
+				<?php _e('Need Support?', "spoki") ?>
+            </a>
+        </div>
     </div>
 </div>

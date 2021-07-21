@@ -210,8 +210,8 @@ if ($has_wc && $is_current_tab) :
                         <?php
 						if (isset($this->options['account_info']['plan'])) {
 							$price = ($this->options['account_info']['plan']['standard_amount'] != $this->options['account_info']['plan']['amount']) ?
-								wc_format_sale_price($this->options['account_info']['plan']['standard_amount'] / 100, $this->options['account_info']['plan']['amount'] / 100) :
-								wc_price($this->options['account_info']['plan']['amount'] / 100);
+								'<del aria-hidden="true">' . wc_price( $this->options['account_info']['plan']['standard_amount'] / 100, ['currency' => 'EUR'] ) . '</del> <ins>' . wc_price( $this->options['account_info']['plan']['amount'] / 100, ['currency' => 'EUR'] ) . '</ins>' :
+								wc_price($this->options['account_info']['plan']['amount'] / 100, ['currency' => 'EUR']);
 							/* translators: %1$s: Plan name. */
 							/* translators: %2$s: Renew date. */
 							/* translators: %3$s: Plane price. */

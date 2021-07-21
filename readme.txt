@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,button chat w
 Requires at least: 5.1
 Tested up to: 5.8
 Requires PHP: 7.2
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -171,7 +171,7 @@ If your customers click on the fixed chat button on your site, they will send a 
 6. Customer Notifications (v2.4.0)
 7. Seller Notifications (v2.4.0)
 8. Abandoned Carts (v2.4.0)
-9. Floating Button (v2.4.0)
+9. Floating Button (v2.5.0)
 10. Shop Page (v2.4.0)
 11. Product Page (v2.4.0)
 12. Cart Page (v2.4.0)
@@ -182,6 +182,12 @@ If your customers click on the fixed chat button on your site, they will send a 
 
 == Changelog ==
 
+= 2.5.0 - 2021-07-21 =
+* Chat widget for Floating Button
+* Invite friends. Earn contacts.
+* Fixed fab delays
+* Fixed currency in overview
+
 = 2.4.0 - 2021-07-14 =
 * Enable "Seller Notifications" for FREE
 * Hide Floating Button in a specific page
@@ -190,7 +196,6 @@ If your customers click on the fixed chat button on your site, they will send a 
 * Improved "Require a review" communication
 * Removed "new" badge for abandoned cart
 * UI fixes
-
 
 = 2.3.3 - 2021-07-07 =
 * Earn with Spoki

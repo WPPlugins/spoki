@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.4.0
+ * Version:           2.5.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -178,7 +178,6 @@ final class WpSpoki
 	 */
 	function add_submenu()
 	{
-		$is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
 		$has_woocommerce = ('woocommerce/woocommerce.php');
 		$badge_seller_notifications = !$this->shop['has_order_created_to_seller_notification'] ? '<span class="update-plugins bg-spoki" style="min-width: max-content"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
 
@@ -188,10 +187,8 @@ final class WpSpoki
 		add_submenu_page('spoki', __('Seller Notifications', "spoki"), "<div style='display:flex;align-items:center;'>" . __('Seller Notifications', "spoki") . $badge_seller_notifications . "</div>", 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=seller-notifications");
 		add_submenu_page('spoki', __('Abandoned Carts', "spoki"), __('Abandoned Carts', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=abandoned-carts");
 		add_submenu_page('spoki', __('Settings', "spoki"), __('Settings', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=settings");
-
-		if ($is_free) {
-			add_submenu_page('spoki', __('Upgrade', "spoki"), "<span class='color-spoki text-bold'>⇡ " . __('Upgrade', "spoki") . "</span>", 'manage_options', $this->get_plan_link(true));
-		}
+		add_submenu_page('spoki', __('Invite a friend', "spoki"), __('Invite a friend', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=invite-a-friend");
+		add_submenu_page('spoki', __('Upgrade', "spoki"), "<span class='color-spoki text-bold'>⇡ " . __('Upgrade', "spoki") . "</span>", 'manage_options', $this->get_plan_link(true));
 
 		if ($has_woocommerce) {
 			add_submenu_page(
@@ -915,15 +912,15 @@ final class WpSpoki
 				$label_text_color = isset($this->options['buttons']['fixed_support_button_label_text_color']) ? $this->options['buttons']['fixed_support_button_label_text_color'] : '#333333';
 				$label_background_color = isset($this->options['buttons']['fixed_support_button_label_background_color']) ? $this->options['buttons']['fixed_support_button_label_background_color'] : '#FFFFFF';
 				$label_border_radius = $border_type == 'squared' ? '0' : '10';
-				$label_delay = intval((isset($this->options['buttons']['fixed_support_button_label_delay']) && $this->options['buttons']['fixed_support_button_label_delay'] != "") ? $this->options['buttons']['fixed_support_button_label_delay'] : '0') * 1000;
+				$label_delay = (intval((isset($this->options['buttons']['fixed_support_button_label_delay']) && $this->options['buttons']['fixed_support_button_label_delay'] != "") ? $this->options['buttons']['fixed_support_button_label_delay'] : '0') * 1000) + 500;
 				$spoki_fixed_btn_label = "<div class='spoki-fixed-btn-label $show_on_hover' style='display:none;$position:{$label_space}px;font-size:{$label_font_size}px;color:$label_text_color;background-color:$label_background_color;border-radius:{$label_border_radius}px;'>$label_content</div><script>(function (d) {setTimeout(function (){try {d.querySelector('#spoki-shadowed-fixed-button').shadowRoot.querySelector('.spoki-fixed-btn-label').style.display ='';} catch (e) {console.log(e)}}, $label_delay)})(document)</script>";
 			}
 
 			$spoki_fixed_btn_popup = "";
 			$has_popup = isset($this->options['buttons']['fixed_support_button_show_popup']) && $this->options['buttons']['fixed_support_button_show_popup'] == 1;
 			if ($has_popup) {
-				$spoki_fixed_btn_popup_delay = intval((isset($this->options['buttons']['fixed_support_button_popup_delay']) && $this->options['buttons']['fixed_support_button_popup_delay'] != "") ? $this->options['buttons']['fixed_support_button_popup_delay'] : '0') * 1000;
-				$spoki_fixed_btn_popup = "<span class='spoki-fixed-btn-popup' style='display: none'>1</span><script>(function (d) {setTimeout(function (){try {d.querySelector('#spoki-shadowed-fixed-button').shadowRoot.querySelector('.spoki-fixed-btn-popup').style.display ='';} catch (e) {console.log(e)}}, $spoki_fixed_btn_popup_delay)})(document)</script>";
+				$spoki_fixed_btn_popup_delay = (intval((isset($this->options['buttons']['fixed_support_button_popup_delay']) && $this->options['buttons']['fixed_support_button_popup_delay'] != "") ? $this->options['buttons']['fixed_support_button_popup_delay'] : '0') * 1000) + 500;
+				$spoki_fixed_btn_popup = "<span class='spoki-fixed-btn-popup' style='display: none;'>1</span><script>(function (d) {setTimeout(function (){try {d.querySelector('#spoki-shadowed-fixed-button').shadowRoot.querySelector('.spoki-fixed-btn-popup').style.display ='';} catch (e) {console.log(e)}}, $spoki_fixed_btn_popup_delay)})(document)</script>";
 			}
 
 			$hidden_mobile = isset($this->options['buttons']['fixed_support_button_hide_mobile']) && $this->options['buttons']['fixed_support_button_hide_mobile'] == 1 ? "hidden-mobile" : "";
@@ -931,7 +928,24 @@ final class WpSpoki
 			$hidden_desktop = isset($this->options['buttons']['fixed_support_button_hide_desktop']) && $this->options['buttons']['fixed_support_button_hide_desktop'] == 1 ? "hidden-desktop" : "";
 			$class = "$hidden_mobile $hidden_tablet $hidden_desktop";
 
-			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' class='$class' style='$position:{$side_space}px;bottom:{$bottom_space}px;'>{$spoki_fixed_btn_label}{$spoki_fixed_btn_popup}<a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;height:{$size}px;width:{$size}px;' href='$wa_link' target='_blank'>" . spoki_get_wa_logo($size) . "</a></div></div>";
+			$chat_widget = "";
+			$has_chat_widget = isset($this->options['buttons']['fixed_support_button_show_chat_widget']) && $this->options['buttons']['fixed_support_button_show_chat_widget'] == 1;
+			if ($has_chat_widget) {
+				$background_image_url = plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/wa-background.jpeg';
+				$from_message = $this->options['buttons']['fixed_support_button_chat_widget_message'];
+				$send_icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M1.101 21.757L23.8 12.028 1.101 2.3l.011 7.912 13.623 1.816-13.623 1.817-.011 7.912z"></path></svg>';
+				$chat_widget_delay = intval((isset($this->options['buttons']['fixed_support_button_chat_widget_delay']) && $this->options['buttons']['fixed_support_button_chat_widget_delay'] != "") ? $this->options['buttons']['fixed_support_button_chat_widget_delay'] : '0') * 1000;
+				$chat_widget_delay_script = "";
+				if ($chat_widget_delay != 0) {
+					$chat_widget_delay = $chat_widget_delay + 500;
+					$chat_widget_delay_script = "<script>(function (d) {setTimeout(function (){try {d.querySelector('#spoki-shadowed-fixed-button').shadowRoot.querySelector('#spoki-chat-preview').classList.remove('hidden')} catch (e) {console.log(e)}}, $chat_widget_delay)})(document)</script>";
+				}
+				$chat_widget_script = "<script>(function () {setTimeout(function(){document.querySelector('#spoki-shadowed-fixed-button').shadowRoot.querySelector('#spoki-chat-link').addEventListener('click', function(e){e.preventDefault();document.querySelector('#spoki-shadowed-fixed-button').shadowRoot.querySelector('#spoki-chat-preview').classList.toggle('hidden')})}, 100)})()</script>$chat_widget_delay_script";
+				$link = SPOKI_BASE_API_BUTTONS;
+				$chat_widget = "<div id='spoki-chat-preview' class='hidden' style='bottom:{$size}px;background-image: url(\"{$background_image_url}\")'><div class='spoki-chat-preview-chat-message'>{$from_message}</div><div id='spoki-chat-preview-footer'><form method='get' target='_blank' action='$link'><input type='hidden' name='phone' value='{$phone}'/><input type='hidden' name='type' value='1'/><input id='spoki-chat-preview-message' type='text' name='text' value='$text' /><button id='spoki-chat-preview-send' type='submit'>{$send_icon}</button></form></div></div>$chat_widget_script";
+			}
+
+			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' class='$class' style='$position:{$side_space}px;bottom:{$bottom_space}px;'>{$chat_widget}{$spoki_fixed_btn_label}{$spoki_fixed_btn_popup}<a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;height:{$size}px;width:{$size}px;' href='$wa_link' target='_blank'>" . spoki_get_wa_logo($size) . "</a></div></div>";
 		}
 	}
 
@@ -991,7 +1005,7 @@ final class WpSpoki
 			$product = wc_get_product($product_id);
 			$product_url = $product->get_permalink();
 			$product_title = $product->get_name();
-			$price = wp_strip_all_tags(wc_price(wc_get_price_including_tax($product)));
+			$price = wp_strip_all_tags(wc_price(wc_get_price_including_tax($product), ['currency' => 'EUR']));
 			$encoded_title = urlencode($product_title);
 			$encoded_product_url = urlencode($product_url);
 			$final_message .= "%0D%0A%0D%0A(ID:%20$product_id)%20*$encoded_title*%20$price%20x$qty%0D%0A$encoded_product_url";
@@ -1057,7 +1071,7 @@ final class WpSpoki
 		} else {
 			$class .= " size-4";
 		}
-		$price = wp_strip_all_tags(wc_price(wc_get_price_including_tax($product)));
+		$price = wp_strip_all_tags(wc_price(wc_get_price_including_tax($product), ['currency' => 'EUR']));
 
 		$border_radius = '16px';
 		if ($border_type == 'squared') {

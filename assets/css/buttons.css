@@ -109,6 +109,7 @@
     align-items: center;
     justify-content: center;
     box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.2);
+    text-decoration: none !important;
 }
 
 #spoki-fixed-btn #spoki-chat-link:hover {
@@ -169,6 +170,118 @@
     border-radius: 50%;
     font-weight: bold;
     z-index: 1;
+}
+
+#spoki-chat-preview {
+    position: absolute;
+    right: 0;
+    bottom: 52px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    background-color: white;
+    width: 300px;
+    max-width: 80vw;
+    height: auto;
+    box-shadow: 0 2px 6px 0 rgba(0, 0, 0, .2);
+    overflow: hidden;
+    background-position: center;
+    background-size: cover;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    z-index: 999999999;
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0.25s ease, opacity 0.25s;
+
+}
+
+#spoki-chat-preview.hidden {
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.25s ease, opacity 0.25s;
+}
+
+#spoki-chat-preview .spoki-chat-preview-chat-message {
+    background-color: white;
+    border-radius: 0 12px 12px 12px;
+    padding: 8px 12px;
+    position: relative;
+    margin-top: 8px;
+    margin-left: 16px;
+    margin-bottom: 50px;
+    max-width: 80%;
+    width: max-content;
+    border: 1px solid #EFEFEF;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgba(0, 0, 0, .8);
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+
+#spoki-chat-preview #spoki-chat-preview-footer {
+    display: flex;
+    flex-direction: row;
+    padding: 8px 8px 8px 16px;
+    flex: 1;
+    width: 100%;
+    background-color: #EFEFEF;
+    box-sizing: border-box;
+}
+
+#spoki-chat-preview #spoki-chat-preview-footer form {
+    display: inherit;
+    width: 100%;
+}
+
+#spoki-chat-preview #spoki-chat-preview-footer #spoki-chat-preview-message {
+    width: 100%;
+    border: none;
+    font-size: 14px;
+    line-height: 18px;
+    padding: 4px 16px;
+    color: rgba(0, 0, 0, .8);
+    border-radius: 16px;
+    outline: none !important;
+    margin-right: 8px;
+}
+
+#spoki-chat-preview #spoki-chat-preview-footer #spoki-chat-preview-send {
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    color: #7C8083;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    outline: unset !important;
+}
+
+#spoki-chat-preview #spoki-chat-preview-footer #spoki-chat-preview-send:hover,
+#spoki-chat-preview #spoki-chat-preview-footer #spoki-chat-preview-send:active,
+#spoki-chat-preview #spoki-chat-preview-footer #spoki-chat-preview-send:focus {
+    opacity: 0.8;
+}
+
+#spoki-chat-preview:not(.hidden) ~ #spoki-chat-link svg {
+    display: none;
+}
+
+#spoki-chat-preview:not(.hidden) ~ .spoki-fixed-btn-label,
+#spoki-chat-preview:not(.hidden) ~ .spoki-fixed-btn-popup {
+    display: none;
+}
+
+#spoki-chat-preview:not(.hidden) ~ #spoki-chat-link:before {
+    content: 'X';
+    color: white !important;
+    font-size: 18px;
 }
 
 @media (max-width: 575px) {

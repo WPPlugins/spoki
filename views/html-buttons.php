@@ -26,7 +26,7 @@ if (false == $has_wc) : ?>
 
     <div <?php if ($current_section != 'fab') echo "style='display:none'" ?>>
         <h2 class="title">
-            <?php _e('Floating Button', "spoki") ?>
+			<?php _e('Floating Button', "spoki") ?>
             <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
         </h2>
         <p class="description">
@@ -178,6 +178,64 @@ if (false == $has_wc) : ?>
                     </label>
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the size of the button', "spoki") ?>
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <br/>
+        <hr/>
+        <h3><?php _e('Chat widget', "spoki") ?></h3>
+        <p class="description">
+			<?php _e("The chat widget will be <b>shown on button click</b>.", "spoki") ?>
+        </p>
+        <img class="cover-image" style="max-height: 210px;margin-top: 10px;border-radius:4px;" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/fab-chat-widget.png' ?>"/>
+
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_chat_widget]">
+						<?php _e('Enable chat widget', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <input type="checkbox" id="fixed_support_button_show_chat_widget"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_show_chat_widget]"
+                           value="1" <?php if (isset($this->options['buttons']['fixed_support_button_show_chat_widget'])) echo checked(1, $this->options['buttons']['fixed_support_button_show_chat_widget'], false) ?>>
+
+                    <label for="fixed_support_button_show_chat_widget"><?php _e('Show chat widget on button click', "spoki") ?></label>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_chat_widget_message]">
+						<?php _e('Your Message', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                <textarea class="regular-text" rows="1"
+                          name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_chat_widget_message]"
+                          placeholder="<?php _e('Chat with us 👋', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_chat_widget_message']) && $this->options['buttons']['fixed_support_button_chat_widget_message'] !== '') echo $this->options['buttons']['fixed_support_button_chat_widget_message'] ?></textarea>
+                    <p class="description">
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e('Thi is the text of the message sent from you.', "spoki") ?>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
+                    <label for="fixed_support_button_chat_widget_delay">
+						<?php _e('Delay', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <label>
+                        <input type="number" id="fixed_support_button_chat_widget_delay"
+                               name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_chat_widget_delay]"
+                               min="0"
+                               value="<?php echo (isset($this->options['buttons']['fixed_support_button_chat_widget_delay']) && $this->options['buttons']['fixed_support_button_chat_widget_delay'] !== '') ? $this->options['buttons']['fixed_support_button_chat_widget_delay'] : '0' ?>">
+						<?php _e('seconds', "spoki") ?>
+                    </label>
+                    <p class="description">
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e('Show the chat widget after this delay (0 = delay disabled)', "spoki") ?>
                     </p>
                 </td>
             </tr>
@@ -518,7 +576,7 @@ if (false == $has_wc) : ?>
 
     <div <?php if ($current_section != 'product_item') echo "style='display:none'" ?> >
         <h2>
-            <?php _e('Shop page', "spoki") ?>
+			<?php _e('Shop page', "spoki") ?>
             <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
         </h2>
         <p><?php _e('Add a WhatsApp button for every product in the WooCommerce Shop Page.', "spoki") ?></p>
@@ -678,7 +736,7 @@ if (false == $has_wc) : ?>
 
     <div <?php if ($current_section != 'single_product') echo "style='display:none'" ?>>
         <h2>
-            <?php _e('Product page', "spoki") ?>
+			<?php _e('Product page', "spoki") ?>
             <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
         </h2>
         <p><?php _e('Add the WhatsApp button on the WooCommerce Product Detail Page.', "spoki") ?></p>
@@ -856,7 +914,7 @@ if (false == $has_wc) : ?>
 
     <div <?php if ($current_section != 'cart') echo "style='display:none'" ?> >
         <h2>
-            <?php _e('Cart page', "spoki") ?>
+			<?php _e('Cart page', "spoki") ?>
             <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
         </h2>
         <p><?php _e('Add a WhatsApp button in the WooCommerce Cart Page.', "spoki") ?></p>
@@ -1032,7 +1090,7 @@ if (false == $has_wc) : ?>
 
     <div <?php if ($current_section != 'other_buttons') echo "style='display:none'" ?> >
         <h2>
-            <?php _e('Website Buttons', "spoki") ?>
+			<?php _e('Website Buttons', "spoki") ?>
             <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
         </h2>
         <p><?php _e('Generate WhatsApp Buttons to put anywhere in your website.', "spoki") ?></p>
@@ -1053,7 +1111,7 @@ if (false == $has_wc) : ?>
 
     <div <?php if ($current_section != 'qr_code') echo "style='display:none'" ?> >
         <h2>
-            <?php _e('QR Code', "spoki") ?>
+			<?php _e('QR Code', "spoki") ?>
             <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
         </h2>
         <p><?php _e('Generate WhatsApp QR Code.', "spoki") ?></p>
