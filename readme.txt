@@ -2,9 +2,9 @@
 Contributors: reddoak
 Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
 Requires at least: 5.1
-Tested up to: 5.8
+Tested up to: 5.8.1
 Requires PHP: 7.2
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ WhatsApp full integration for your website! Recover Abandoned Carts, send Order 
 Spoki gives you the ability to:
 
 - Increase your sales recovering the Abandoned Cart
-- Spoki nofities you of the presence of abandoned carts in your Wordpress store
+- Spoki notify you about the presence of abandoned carts in your Wordpress store
 - Communicate quickly and directly with your customers via WhatsApp
 - Be on the most used communication channel in the world
 - Achieve a competitive advantage over your competitors who use less user friendly communication channels
@@ -41,7 +41,7 @@ Spoki gives you the ability to:
 - No account activation costs
 
 ## 🛒  Recovery Cart
-Spoki nofities you of the presence of abandoned carts in your Wordpress store and send automatic reminder on cus-tomers’ WhatsApp to complete order.
+Spoki notify you about the presence of abandoned carts in your Wordpress store and send automatic reminder on cus-tomers’ WhatsApp to complete order.
 
 Spoki plugin allow you to:
 - Track: orders, customer names and WhatsApp Number, as soon as they’re entered at checkout
@@ -144,7 +144,7 @@ Add WhatsApp button on cart page and increase your sales!
 - Customize messages and CTA
 - Send order status notifications automatically via WhatsApp
 - Send unlimited messages to your customers
-- Multilanguage notifications
+- Multilingual notifications
 - Test order status notifications button
 - 100% compatible with WooCommerce
 
@@ -167,20 +167,28 @@ If your customers click on the fixed chat button on your site, they will send a 
 2. WhatsApp buttons | Website Shop Page
 3. WhatsApp button | Website Product Page
 4. WhatsApp button | Website Cart Page
-5. Statistics (v2.4.0)
-6. Customer Notifications (v2.4.0)
-7. Seller Notifications (v2.4.0)
-8. Abandoned Carts (v2.4.0)
-9. Floating Button (v2.5.0)
-10. Shop Page (v2.4.0)
-11. Product Page (v2.4.0)
-12. Cart Page (v2.4.0)
-13. Website Buttons (v2.4.0)
-14. QR Code (v2.4.0)
-15. Send From Your Number (v2.4.0)
-16. Settings (v2.4.0)
+5. Statistics (v2.6.0)
+6. Floating Button (v2.6.0)
+7. Shortcode Button (v2.6.0)
+8. Customer Notifications (v2.6.0)
+9. Abandoned Carts (v2.6.0)
+10. Seller Notifications (v2.6.0)
+11. Shop Page (v2.6.0)
+12. Product Page (v2.6.0)
+13. Cart Page (v2.6.0)
+14. QR Code (v2.6.0)
+15. Settings (v2.6.0)
+16. Send From Your Number (v2.6.0)
+17. Invite a friend (v2.6.0)
 
 == Changelog ==
+
+= 2.6.0 - 2021-07-28 =
+* Shortcode WhatsApp Buttons
+* Set days to wait before sending the "require a review" notification to customer
+* Set Margin Left & Margin Right of buttons
+* Send Abandoned Cart notification to seller only if sent to user too
+* Show statistics of carts recovered with spoki only
 
 = 2.5.0 - 2021-07-21 =
 * Chat widget for Floating Button

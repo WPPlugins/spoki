@@ -70,9 +70,6 @@ if (!$has_wc) : ?>
                     <th>
                         <label for="leave_review" style="align-items: center;display: inline-flex;">
                             <span><b><?php _e('Require a review', "spoki") ?></b></span>
-							<?php if (!isset($this->options['woocommerce']['leave_review']) || $this->options['woocommerce']['leave_review'] != 1): ?>
-                                <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
-							<?php endif ?>
                         </label>
                     </th>
                     <td>
@@ -83,8 +80,23 @@ if (!$has_wc) : ?>
 							<?php _e('Ask a public review to customer', "spoki") ?>
                         </label>
                         <p class="description">
-							<?php _e("<b>After 5 days</b> from the completion of the order the customer will receive a notification to leave a <b>review on the website you prefer</b>.", "spoki") ?>
+							<?php _e("The customer will receive a notification to leave a <b>review on the website you prefer</b>.", "spoki") ?>
                         </p>
+                        <br/>
+                        <label><?php _e('Send notification', "spoki") ?></label>
+                        <?php $currentDays = (isset($this->options['woocommerce']['leave_review_days']) && $this->options['woocommerce']['leave_review_days'] !== "") ? $this->options['woocommerce']['leave_review_days'] : 5; ?>
+                        <select name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review_days]" id="leave_review_days" class="regular-text" style="width: 90px">
+                            <option value="1" <?php echo ($currentDays == 1) ? 'selected' : '' ?>>
+								1 <?php _e('day', "spoki") ?>
+                            </option>
+                            <?php foreach ([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] as $day): ?>
+                                <option value="<?php echo $day ?>" <?php echo ($currentDays == $day) ? 'selected' : '' ?>>
+                                    <?php echo $day . ' ' . __('days', "spoki") ?>
+                                </option>
+							<?php endforeach; ?>
+                        </select>
+                        <label><?php _e('after the completion of the order.', "spoki") ?></label>
+                        <br/>
                         <br/>
                         <label><?php _e('Insert the <b>Review Link</b>', "spoki") ?>:</label>
                         <p class="description">
@@ -112,9 +124,6 @@ if (!$has_wc) : ?>
                     <th>
                         <label style="align-items: center;display: inline-flex;">
                             <span><b><?php _e('Abandoned carts', "spoki") ?></b></span>
-							<?php if (!$has_abandoned_carts): ?>
-                                <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
-							<?php endif ?>
                         </label>
                     </th>
                     <td>

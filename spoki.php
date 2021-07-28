@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.5.0
+ * Version:           2.6.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -237,6 +237,8 @@ final class WpSpoki
 			include_once SPOKI_DIR . 'assets/css/' . $style;
 			echo "</style>";
 		}
+
+		$this->add_styles();
 	}
 
 	/**
@@ -244,7 +246,7 @@ final class WpSpoki
 	 */
 	public function add_admin_scripts()
 	{
-		$scripts = ['spoki-admin.js'];
+		$scripts = ['spoki-admin.js', 'spoki-shadowed-buttons.js'];
 
 		foreach ($scripts as $script) {
 			echo "<script>";
@@ -305,6 +307,7 @@ final class WpSpoki
 							"order_deleted" => 1,
 							"order_note_added" => 1,
 							"leave_review" => 1,
+							"leave_review_days" => 5,
 							"order_created_to_seller" => 1,
 						],
 						"abandoned_carts" => [
@@ -350,6 +353,7 @@ final class WpSpoki
 						"order_deleted" => 1,
 						"order_note_added" => 1,
 						"leave_review" => 1,
+						"leave_review_days" => 5,
 					]
 				]);
 				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
@@ -391,6 +395,7 @@ final class WpSpoki
 					"enable_leave_review_notification" => 0,
 					"woocommerce" => [
 						"leave_review" => 1,
+						"leave_review_days" => 5,
 					]
 				]);
 				$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
@@ -499,7 +504,8 @@ final class WpSpoki
 	public function send_woocommerce_review_alert($order_get_id)
 	{
 		$review_link = (isset($this->options['woocommerce']['leave_review_link']) && $this->options['woocommerce']['leave_review_link'] != "") ? $this->options['woocommerce']['leave_review_link'] : "";
-		$this->send_woocommerce_order_alert($order_get_id, 'order.review', ["review_link" => $review_link]);
+		$review_link_days = (isset($this->options['woocommerce']['leave_review_days']) && $this->options['woocommerce']['leave_review_days'] != "") ? $this->options['woocommerce']['leave_review_days'] : 5;
+		$this->send_woocommerce_order_alert($order_get_id, 'order.review', ["review_link" => $review_link, "delay" => intval($review_link_days) * 24 * 60 * 60]);
 	}
 
 	/**
@@ -822,9 +828,32 @@ final class WpSpoki
 			}
 		}
 
-		if ($has_fixed_support_button || $has_product_item_listing_button || $has_cart_button || $has_single_product_button) {
-			add_action('wp_footer', array($this, 'render_shadowed_buttons'));
+		/**
+		 * Render the spoki button wherever you want using the shortcode
+		 * @param $attrs
+		 * @param null $content
+		 */
+		function spoki_button_shortcode($attrs, $content = null)
+		{
+			$phone = $attrs['phone'] ?? Spoki()->shop['telephone'];
+			$cta = $attrs['cta'] ?? '';
+			$title = $attrs['title'] ?? '';
+			$final_message = urlencode($attrs['message'] ?? '');
+			$additional_class = $attrs['additional_class'] ?? '';
+			$type = 5;
+			$color = $attrs['color'] ?? null;
+			$border_type = $attrs['border_type'] ?? null;
+			$margin_top = $attrs['margin_top'] ?? null;
+			$margin_left = $attrs['margin_left'] ?? null;
+			$margin_right = $attrs['margin_right'] ?? null;
+			$margin_bottom = $attrs['margin_bottom'] ?? null;
+			$font_size = $attrs['font_size'] ?? null;
+			Spoki()->render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $color, $border_type, $margin_top, $margin_bottom, $margin_left, $margin_right, $font_size, '');
 		}
+
+		add_shortcode('spoki_button', 'spoki_button_shortcode');
+
+		add_action('wp_footer', array($this, 'render_shadowed_buttons'));
 	}
 
 	public function disable_checkout_button()
@@ -837,16 +866,9 @@ final class WpSpoki
 	 */
 	public function render_shadowed_buttons()
 	{
-		echo "<script>(() => Array.from(document.getElementsByClassName('spoki-shadowed-button')).forEach(el => {
-    		const content = document.importNode(el, true);
-    		const shadowRoot = el.attachShadow({mode: 'open'});
-    		el.innerHTML = '';
-    		el.className = el.className.replace('spoki-shadowed-button', '');
-    		const style = document.createElement('style');
-    		style.innerHTML = document.getElementById('spoki-style-buttons').innerHTML.replace(/(\\r\\n|\\n|\\r)/gm, '');
-    		shadowRoot.appendChild(style);
-    		shadowRoot.appendChild(content.firstChild);
-		}))();</script>";
+		echo "<script>";
+		include_once SPOKI_DIR . 'assets/js/spoki-shadowed-buttons.js';
+		echo "</script>";
 	}
 
 	/**
@@ -968,10 +990,12 @@ final class WpSpoki
 		$color = isset($this->options['woocommerce']['product_item_listing_button_color']) ? $this->options['woocommerce']['product_item_listing_button_color'] : '#23D366';
 		$margin_top = isset($this->options['woocommerce']['product_item_listing_button_margin_top']) ? $this->options['woocommerce']['product_item_listing_button_margin_top'] : '4';
 		$margin_bottom = isset($this->options['woocommerce']['product_item_listing_button_margin_bottom']) ? $this->options['woocommerce']['product_item_listing_button_margin_bottom'] : '4';
+		$margin_left = isset($this->options['woocommerce']['product_item_listing_button_margin_left']) ? $this->options['woocommerce']['product_item_listing_button_margin_left'] : '0';
+		$margin_right = isset($this->options['woocommerce']['product_item_listing_button_margin_right']) ? $this->options['woocommerce']['product_item_listing_button_margin_right'] : '0';
 		$font_size = isset($this->options['woocommerce']['product_item_listing_button_font_size']) ? $this->options['woocommerce']['product_item_listing_button_font_size'] : '12';
 		$border_type = isset($this->options['woocommerce']['product_item_listing_button_border']) ? $this->options['woocommerce']['product_item_listing_button_border'] : 'rounded';
 
-		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $font_size, true);
+		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $margin_left, $margin_right, $font_size, true);
 	}
 
 	/**
@@ -993,6 +1017,8 @@ final class WpSpoki
 		$color = isset($this->options['woocommerce']['cart_button_color']) ? $this->options['woocommerce']['cart_button_color'] : '#23D366';
 		$margin_top = isset($this->options['woocommerce']['cart_button_margin_top']) ? $this->options['woocommerce']['cart_button_margin_top'] : '4';
 		$margin_bottom = isset($this->options['woocommerce']['cart_button_margin_bottom']) ? $this->options['woocommerce']['cart_button_margin_bottom'] : '4';
+		$margin_left = isset($this->options['woocommerce']['cart_button_margin_left']) ? $this->options['woocommerce']['cart_button_margin_left'] : '0';
+		$margin_right = isset($this->options['woocommerce']['cart_button_margin_right']) ? $this->options['woocommerce']['cart_button_margin_right'] : '0';
 		$font_size = isset($this->options['woocommerce']['cart_button_font_size']) ? $this->options['woocommerce']['cart_button_font_size'] : '12';
 		$icon_size = intval($font_size) < 16 ? 16 : $font_size;
 		$final_message = urlencode($message);
@@ -1021,7 +1047,7 @@ final class WpSpoki
 			$border_radius = '0';
 		}
 
-		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius;font-size:{$font_size}px'>" . spoki_get_wa_logo($icon_size) . "<span>$cta</span></a></div></div>";
+		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px;margin-left:{$margin_left}px;margin-right:{$margin_right}px;'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius;font-size:{$font_size}px'>" . spoki_get_wa_logo($icon_size) . "<span>$cta</span></a></div></div>";
 	}
 
 	/**
@@ -1044,10 +1070,12 @@ final class WpSpoki
 		$color = isset($this->options['woocommerce']['single_product_button_color']) ? $this->options['woocommerce']['single_product_button_color'] : '#23D366';
 		$margin_top = isset($this->options['woocommerce']['single_product_button_margin_top']) ? $this->options['woocommerce']['single_product_button_margin_top'] : '4';
 		$margin_bottom = isset($this->options['woocommerce']['single_product_button_margin_bottom']) ? $this->options['woocommerce']['single_product_button_margin_bottom'] : '4';
+		$margin_left = isset($this->options['woocommerce']['single_product_button_margin_left']) ? $this->options['woocommerce']['single_product_button_margin_left'] : '0';
+		$margin_right = isset($this->options['woocommerce']['single_product_button_margin_right']) ? $this->options['woocommerce']['single_product_button_margin_right'] : '0';
 		$font_size = isset($this->options['woocommerce']['single_product_button_font_size']) ? $this->options['woocommerce']['single_product_button_font_size'] : '12';
 		$border_type = isset($this->options['woocommerce']['single_product_button_border']) ? $this->options['woocommerce']['single_product_button_border'] : 'rounded';
 
-		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $font_size, false, $position);
+		$this->render_product_button($product, $phone, $cta, $message, $color, $border_type, $margin_top, $margin_bottom, $margin_left, $margin_right, $font_size, false, $position);
 	}
 
 	/**
@@ -1059,36 +1087,44 @@ final class WpSpoki
 	 * @param $message
 	 * @param null $position
 	 */
-	public function render_product_button($product, $phone, $cta, $message, $color = '#23D366', $border_type = 'rounded', $margin_top = '4', $margin_bottom = '4', $font_size = '12', $is_listing = false, $position = null)
+	public function render_product_button($product, $phone, $cta, $message, $color = '#23D366', $border_type = 'rounded', $margin_top = '4', $margin_bottom = '4', $margin_left = '0', $margin_right = '0', $font_size = '12', $is_listing = false, $position = null)
 	{
 		$product_url = $product->get_permalink();
 		$product_title = $product->get_name();
 		$product_id = $product->get_id();
+		$price = wp_strip_all_tags(wc_price(wc_get_price_including_tax($product), ['currency' => 'EUR']));
+		$encoded_message = urlencode($message);
+		$encoded_title = urlencode($product_title);
+		$encoded_product_url = urlencode($product_url);
+		$final_message = "$encoded_message%0D%0A%0D%0A(ID:%20$product_id)%20*$encoded_title*%20$price%0D%0A$encoded_product_url";
+		$type = $is_listing ? '2' : '3';
+		$title = "$cta $product_title";
+		$additional_class = sprintf('product_type_%s', $product->get_type());
 
-		$class = sprintf('button spoki-button product_type_%s', $product->get_type());
+		$this->render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $color, $border_type, $margin_top, $margin_bottom, $margin_left, $margin_right, $font_size, $position);
+	}
+
+	/**
+	 * Render a relative button
+	 */
+	public function render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $color = '#23D366', $border_type = 'rounded', $margin_top = '4', $margin_bottom = '4', $margin_left = '0', $margin_right = '0', $font_size = '12', $position = null)
+	{
+		$class = sprintf('button spoki-button %s', $additional_class);
 		if (isset($position)) {
 			$class .= " size-2 $position";
 		} else {
 			$class .= " size-4";
 		}
-		$price = wp_strip_all_tags(wc_price(wc_get_price_including_tax($product), ['currency' => 'EUR']));
 
 		$border_radius = '16px';
 		if ($border_type == 'squared') {
 			$border_radius = '0';
 		}
 
-		$encoded_message = urlencode($message);
-		$encoded_title = urlencode($product_title);
-		$encoded_product_url = urlencode($product_url);
-
-		$final_message = "$encoded_message%0D%0A%0D%0A(ID:%20$product_id)%20*$encoded_title*%20$price%0D%0A$encoded_product_url";
-		$type = $is_listing ? '2' : '3';
 		$href = SPOKI_BASE_API_BUTTONS . "?type={$type}&phone=$phone&text=$final_message";
-		$title = "$cta $product_title";
 		$icon_size = intval($font_size) < 16 ? 16 : $font_size;
 
-		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px;'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius;font-size:{$font_size}px'>" . spoki_get_wa_logo($icon_size) . "<span>$cta</span></a></div></div>";
+		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px;margin-left:{$margin_left}px;margin-right:{$margin_right}px;'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius;font-size:{$font_size}px'>" . spoki_get_wa_logo($icon_size) . "<span>$cta</span></a></div></div>";
 	}
 
 	/**

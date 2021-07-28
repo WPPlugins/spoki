@@ -15,7 +15,7 @@ if ($has_wc && $is_current_tab) :
 	if (isset($available_coins) && $coins_status != 'ok') { ?>
         <div class="notice notice-<?php echo $coins_status == 'expiring' ? 'warning' : 'error' ?>">
             <p>
-				<?php echo $available_coins > 0 ?
+				<?php $available_coins > 0 ?
 					_e('<b>Your available contacts are expiring!</b>', "spoki") :
 					_e('<b>Your available contacts are expired!</b>', "spoki")
 				?>
@@ -50,17 +50,17 @@ if ($has_wc && $is_current_tab) :
                         </h2>
                     </div>
                     <div>
-                        <button type="button" id="why-spoki-expand" class="button button-secondary" style="<?php if ($is_free) echo "display:none;"?> border: none">＋</button>
-                        <button type="button" id="why-spoki-collapse" class="button button-secondary" style="<?php if (!$is_free) echo "display:none;"?> border: none">－</button>
+                        <button type="button" id="why-spoki-expand" class="button button-secondary" style="<?php if ($is_free) echo "display:none;" ?> border: none">＋</button>
+                        <button type="button" id="why-spoki-collapse" class="button button-secondary" style="<?php if (!$is_free) echo "display:none;" ?> border: none">－</button>
                     </div>
                 </div>
-                <div id="why-spoki-body" class="spoki-card-body" <?php if (!$is_free) echo "style='display:none;'"?>>
+                <div id="why-spoki-body" class="spoki-card-body" <?php if (!$is_free) echo "style='display:none;'" ?>>
                     <p style="font-size: 0.9rem; margin-top: 0">
 						<?php _e('<b>Everyone reads WhatsApp messages!</b><br/><br/>Spoki is a project that solves a big need: <b>to increase sales</b>!
 <br/><br/>One problem we continually encounter is that <b>no one reads emails</b>! This is why Spoki was born: <b>it increases the reading rate from 10% to 99%</b> simply by moving the conversation from traditional emails to WhatsApp.
 <br/><br/>Spoki allows you to <b>earn in 3 different ways</b>:', 'spoki') ?>
                         <br/><br/>
-                        <span id="why-spoki-read-more" class="button-link" >
+                        <span id="why-spoki-read-more" class="button-link">
 							<?php _e('Keep reading', "spoki") ?>
                         </span>
                     </p>
@@ -210,7 +210,7 @@ if ($has_wc && $is_current_tab) :
                         <?php
 						if (isset($this->options['account_info']['plan'])) {
 							$price = ($this->options['account_info']['plan']['standard_amount'] != $this->options['account_info']['plan']['amount']) ?
-								'<del aria-hidden="true">' . wc_price( $this->options['account_info']['plan']['standard_amount'] / 100, ['currency' => 'EUR'] ) . '</del> <ins>' . wc_price( $this->options['account_info']['plan']['amount'] / 100, ['currency' => 'EUR'] ) . '</ins>' :
+								'<del aria-hidden="true">' . wc_price($this->options['account_info']['plan']['standard_amount'] / 100, ['currency' => 'EUR']) . '</del> <ins>' . wc_price($this->options['account_info']['plan']['amount'] / 100, ['currency' => 'EUR']) . '</ins>' :
 								wc_price($this->options['account_info']['plan']['amount'] / 100, ['currency' => 'EUR']);
 							/* translators: %1$s: Plan name. */
 							/* translators: %2$s: Renew date. */
@@ -295,7 +295,7 @@ if ($has_wc && $is_current_tab) :
                             <h3 class="label"><?php _e("Recovered Orders", "spoki") ?></h3>
                             <p class="subtitle">
                                 <small>
-									<?php _e("Total recovered orders", "spoki") ?>.
+									<?php _e("Total recovered orders with spoki", "spoki") ?>.
                                 </small>
                             </p>
 							<?php if (!$has_abandoned_carts): ?>
@@ -306,6 +306,8 @@ if ($has_wc && $is_current_tab) :
                                 </a>
 							<?php endif; ?>
                         </div>
+                    </div>
+                    <div class="spoki-statistic">
                     </div>
                 </div>
                 <div class="spoki-card-body d-flex flex-direction-xs-column">
@@ -557,6 +559,38 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-header">
                         <div class="d-flex align-items-center">
                             <h2 class="title">
+								<?php _e("Shortcode Buttons", "spoki") ?>
+                                <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+                            </h2>
+                        </div>
+                        <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=buttons&section=other_buttons">
+                            <button type="button" class="button">
+								<?php _e('Settings', "spoki") ?>
+                            </button>
+                        </a>
+                    </div>
+                    <div class="spoki-card-body">
+                        <div class="spoki-statistic">
+                            <span class="coins">
+                                <?php echo $this->options['account_info']['statistics']['widget_shortcode'] ?? '0' ?>
+                            </span>
+                            <div>
+                                <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
+                                <p class="subtitle">
+                                    <small>
+										<?php _e("Total clicks since the activation date", "spoki") ?>.
+                                    </small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex flex-direction-xs-column">
+                <div class="spoki-card w-50 w-xs-100">
+                    <div class="spoki-card-header">
+                        <div class="d-flex align-items-center">
+                            <h2 class="title">
 								<?php _e("Shop Page Button", "spoki") ?>
                                 <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
                             </h2>
@@ -598,8 +632,6 @@ if ($has_wc && $is_current_tab) :
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="d-flex flex-direction-xs-column">
                 <div class="spoki-card w-50 w-xs-100">
                     <div class="spoki-card-header">
                         <div class="d-flex align-items-center">

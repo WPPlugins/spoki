@@ -8,14 +8,15 @@ if ($is_current_tab) : ?>
         <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/news.png' ?>"/>
         <h3 style="font-weight: 400">
             <ul style="line-height: 1.5;">
-                <li>• Chat widget for Floating Button</li>
-                <li>• Invite friends. Earn contacts.</li>
+                <li>• Shortcode WhatsApp Buttons</li>
+                <li>• Set days to wait before sending the "require a review" notification to customer</li>
             </ul>
         </h3>
         <h4><?php _e('Other changes', "spoki") ?></h4>
         <ul>
-            <li>• Fixed fab delays</li>
-            <li>• Fixed currency in the overview</li>
+            <li>• Set Margin Left & Margin Right of buttons</li>
+            <li>• Send Abandoned Cart notification to seller only if sent to user too</li>
+            <li>• Show statistics of carts recovered with spoki only</li>
         </ul>
         <br/>
         <a href="https://wordpress.org/plugins/spoki/#developers" target="_blank">

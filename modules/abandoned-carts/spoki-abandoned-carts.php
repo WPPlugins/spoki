@@ -256,7 +256,9 @@ class Spoki_Abandoned_Carts
 				$captured_data->order_status = SPOKI_CART_COMPLETED_ORDER;
 				$this->webhook_abandonedCheckout_to_spoki($session_id, SPOKI_CART_COMPLETED_ORDER);
 
-				Spoki()->send_woocommerce_abandoned_cart_recovered_alert($order_id);
+				if ($captured_data->contacted == 1) {
+					Spoki()->send_woocommerce_abandoned_cart_recovered_alert($order_id);
+				}
 
 				global $wpdb;
 				$cart_abandonment_table = $wpdb->prefix . SPOKI_ABANDONMENT_TABLE;
@@ -768,7 +770,7 @@ class Spoki_Abandoned_Carts
 		global $wpdb;
 		$cart_abandonment_table = $wpdb->prefix . SPOKI_ABANDONMENT_TABLE;
 		$attributable_revenue = $wpdb->get_row(
-			$wpdb->prepare("SELECT  SUM(`cart_total`) as revenue, count('*') as no_of_orders  FROM {$cart_abandonment_table} WHERE `order_status` = %s  ", $type), // phpcs:ignore
+			$wpdb->prepare("SELECT  SUM(`cart_total`) as revenue, count('*') as no_of_orders  FROM {$cart_abandonment_table} WHERE `order_status` = %s AND `contacted` = 1  ", $type), // phpcs:ignore
 			ARRAY_A
 		);
 		return $attributable_revenue;
