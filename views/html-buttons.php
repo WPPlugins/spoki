@@ -1,12 +1,21 @@
 <?php
 $has_wc = spoki_has_woocommerce();
-$sections = ['fab', 'single_product', 'product_item', 'cart', 'other_buttons', 'qr_code'];
+$has_elementor = spoki_has_elementor();
+$sections = ['fab', 'single_product', 'product_item', 'cart', 'other_buttons', 'elementor', 'qr_code'];
 $current_section = isset($_GET['section']) && in_array($_GET['section'], $sections) ? $_GET['section'] : $sections[0];
 $is_current_tab = $GLOBALS['current_tab'] == 'buttons';
 if (false == $has_wc) : ?>
     <div class="notice notice-error">
         <p>
 			<?php _e("Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce.", "spoki") ?>
+        </p>
+    </div>
+<?php endif ?>
+
+<?php if ($current_section == 'elementor' && !$has_elementor): ?>
+    <div class="notice notice-error">
+        <p>
+			<?php _e("Install and activate the <strong>Elementor</strong> plugin to enable the Spoki features for Elementor.", "spoki") ?>
         </p>
     </div>
 <?php endif ?>
@@ -19,11 +28,11 @@ if (false == $has_wc) : ?>
         <li><a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=product_item" <?php if ($current_section == 'product_item') echo "class='current'" ?>><?php _e('Shop page', "spoki") ?></a> |</li>
         <li><a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=single_product" <?php if ($current_section == 'single_product') echo "class='current'" ?>><?php _e('Product page', "spoki") ?></a> |</li>
         <li><a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=cart" <?php if ($current_section == 'cart') echo "class='current'" ?>><?php _e('Cart page', "spoki") ?></a> |</li>
-        <li><a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=qr_code" <?php if ($current_section == 'qr_code') echo "class='current'" ?>><?php _e('QR Code', "spoki") ?></a></li>
+        <li><a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=qr_code" <?php if ($current_section == 'qr_code') echo "class='current'" ?>><?php _e('QR Code', "spoki") ?></a> |</li>
+        <li><a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=elementor" <?php if ($current_section == 'elementor') echo "class='current'" ?>><?php _e('Elementor', "spoki") ?></a></li>
     </ul>
     <br/>
     <br/>
-
     <div <?php if ($current_section != 'fab') echo "style='display:none'" ?>>
         <h2 class="title">
 			<?php _e('Floating Button', "spoki") ?>
@@ -1227,8 +1236,10 @@ if (false == $has_wc) : ?>
         </p>
         <ul>
             <li>• <code style="color: black">cta</code>: <?php _e('The text inside the button.', "spoki") ?></li>
-            <li>• <code style="color: black">message</code>: <?php _e('The text of the message the customer will send to phone via WhatsApp on button click. <i>Default value: ""</i>.', "spoki") ?></li></li>
-            <li>• <code>phone</code>: <?php /* translators: %1$s: Telephone. */ printf(__('The WhatsApp telephone that will receive the message. <i>Default value: "%1$s" <small>(Your WhatsApp Telephone)</small></i>.', "spoki"), Spoki()->shop['telephone']) ?></li>
+            <li>• <code style="color: black">message</code>: <?php _e('The text of the message the customer will send to phone via WhatsApp on button click. <i>Default value: ""</i>.', "spoki") ?></li>
+            </li>
+            <li>• <code>phone</code>: <?php /* translators: %1$s: Telephone. */
+				printf(__('The WhatsApp telephone that will receive the message. <i>Default value: "%1$s" <small>(Your WhatsApp Telephone)</small></i>.', "spoki"), Spoki()->shop['telephone']) ?></li>
             <li>• <code>color</code>: <?php _e('The background color of the button. <i>Default value: "#23D366"</i>.', "spoki") ?></li>
             <li>• <code>border_type</code>: <?php _e('"rounded" | "squared". <i>Default value: "rounded"</i>.', "spoki") ?></li>
             <li>• <code>margin_top</code>: <?php _e('Space before the button (px). <i>Default value: "4"</i>.', "spoki") ?></li>
@@ -1236,7 +1247,7 @@ if (false == $has_wc) : ?>
             <li>• <code>margin_left</code>: <?php _e('Space on the left of the button (px). <i>Default value: "0"</i>.', "spoki") ?></li>
             <li>• <code>margin_right</code>: <?php _e('Space on the right of the button (px). <i>Default value: "0"</i>.', "spoki") ?></li>
             <li>• <code>font_size</code>: <?php _e('The font size of the button cta (px). <i>Default value: "12"</i>.', "spoki") ?></li>
-            <li>• <code>title</code>:  <?php _e('The html title attr of the link of the button.', "spoki") ?></li>
+            <li>• <code>title</code>: <?php _e('The html title attr of the link of the button.', "spoki") ?></li>
         </ul>
         <h4 style="margin-bottom: 0"><?php _e('Example', "spoki") ?> 1</h4>
         <p class="description"><?php _e('Button with cta only.', "spoki") ?></p>
@@ -1248,13 +1259,36 @@ if (false == $has_wc) : ?>
         <p class="description"><?php _e('Button with cta & message.', "spoki") ?></p>
         <p>
             <code>[spoki_button cta="contact us" message="Hi, I need more info about your company"]</code>
-            <?php do_shortcode('[spoki_button cta="contact us" message="Hi, I need more info about your company"]') ?>
+			<?php do_shortcode('[spoki_button cta="contact us" message="Hi, I need more info about your company"]') ?>
         </p>
         <h4 style="margin-bottom: 0"><?php _e('Example', "spoki") ?> 3</h4>
         <p class="description"><?php _e('Customized button with custom phone.', "spoki") ?></p>
         <p>
             <code>[spoki_button phone="+393331234567" cta="contact us" message="Hi, I need more info about your company" border_type="squared" color="#34B7F1" font_size="18"]</code>
 			<?php do_shortcode('[spoki_button phone="+393331234567" cta="contact us" message="Hi, I need more info about your company" border_type="squared" color="#34B7F1" font_size="18"]') ?>
+        </p>
+    </div>
+
+    <div <?php if ($current_section != 'elementor') echo "style='display:none'" ?> >
+        <h2>
+			<?php _e('Elementor Button', "spoki") ?>
+            <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+        </h2>
+        <p><?php _e('Spoki WhatsApp Button basic element for Elementor.', "spoki") ?></p>
+        <a href="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/elementor-sections.png' ?>" target="_blank">
+            <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/elementor-sections.png' ?>"/>
+        </a>
+        <a href="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/elementor-button.png' ?>" target="_blank">
+            <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/elementor-button.png' ?>"/>
+        </a>
+        <p>
+        <ol>
+            <li> <?php _e('Customize the page with Elementor', "spoki") ?></li>
+            <li> <?php _e('Select the "<b>Spoki WhatsApp Button</b>" from the "BASIC" section', "spoki") ?></li>
+            <li> <?php _e('Drag & Drop the element where you want', "spoki") ?></li>
+            <li> <?php _e('Customize the button', "spoki") ?></li>
+            <li> <?php _e('Enjoy', "spoki") ?> 🎉</li>
+        </ol>
         </p>
     </div>
 
@@ -1280,7 +1314,7 @@ if (false == $has_wc) : ?>
     </div>
 
 	<?php
-	if ($current_section != 'fab' && $current_section != 'other_buttons' && $current_section != 'qr_code'):
+	if ($current_section != 'fab' && $current_section != 'other_buttons' && $current_section != 'elementor' && $current_section != 'qr_code'):
 		if ($has_wc) : submit_button(null, 'primary', 'submit-templates');
 		else : ?>
             <p>

@@ -64,3 +64,14 @@ function spoki_has_woocommerce(): bool {
 	}
 	return is_plugin_active( 'woocommerce/woocommerce.php');
 }
+
+/**
+ * Check if Elementor is installed
+ * @return bool
+ */
+function spoki_has_elementor(): bool {
+	if ( !function_exists( 'is_plugin_active' ) ) {
+		return in_array( 'elementor/elementor.php', (array) get_option( 'active_plugins', array() ) );
+	}
+	return is_plugin_active( 'elementor/elementor.php');
+}

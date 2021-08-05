@@ -1,10 +1,10 @@
 === Spoki - Chat Buttons and WooCommerce Notifications ===
 Contributors: reddoak
-Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
+Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor whatsapp button,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
 Requires at least: 5.1
 Tested up to: 5.8.1
 Requires PHP: 7.2
-Stable tag: 2.6.0
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,21 +167,27 @@ If your customers click on the fixed chat button on your site, they will send a 
 2. WhatsApp buttons | Website Shop Page
 3. WhatsApp button | Website Product Page
 4. WhatsApp button | Website Cart Page
-5. Statistics (v2.6.0)
-6. Floating Button (v2.6.0)
-7. Shortcode Button (v2.6.0)
-8. Customer Notifications (v2.6.0)
-9. Abandoned Carts (v2.6.0)
-10. Seller Notifications (v2.6.0)
-11. Shop Page (v2.6.0)
-12. Product Page (v2.6.0)
-13. Cart Page (v2.6.0)
-14. QR Code (v2.6.0)
-15. Settings (v2.6.0)
-16. Send From Your Number (v2.6.0)
-17. Invite a friend (v2.6.0)
+5. Statistics (v2.7.0)
+6. Floating Button (v2.7.0)
+7. Shortcode Button (v2.7.0)
+8. Customer Notifications (v2.7.0)
+9. Abandoned Carts (v2.7.0)
+10. Seller Notifications (v2.7.0)
+11. Shop Page (v2.7.0)
+12. Product Page (v2.7.0)
+13. Cart Page (v2.7.0)
+14. QR Code (v2.7.0)
+15. Elementor (v2.7.0)
+16. Settings (v2.7.0)
+17. Send From Your Number (v2.7.0)
+18. Invite a friend (v2.7.0)
 
 == Changelog ==
+
+= 2.7.0 - 2021-08-05 =
+* Spoki WhatsApp Button element for Elementor
+* Show statistics of Elementor buttons
+* Fixed statistics for buttons with custom phone
 
 = 2.6.0 - 2021-07-28 =
 * Shortcode WhatsApp Buttons

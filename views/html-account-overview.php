@@ -1,6 +1,7 @@
 <?php
 $is_current_tab = $GLOBALS['current_tab'] == 'welcome';
 $has_wc = spoki_has_woocommerce();
+$has_elementor = spoki_has_elementor();
 
 /** Spoki Account Overview */
 if ($has_wc && $is_current_tab) :
@@ -555,6 +556,38 @@ if ($has_wc && $is_current_tab) :
                         </div>
                     </div>
                 </div>
+				<?php if ($has_elementor): ?>
+                    <div class="spoki-card w-50 w-xs-100">
+                        <div class="spoki-card-header">
+                            <div class="d-flex align-items-center">
+                                <h2 class="title">
+									<?php _e("Elementor Buttons", "spoki") ?>
+                                    <a href="#TB_inline?&width=300&inlineId=buttons-info-dialog" class="thickbox button-info">ℹ</a>
+                                </h2>
+                            </div>
+                            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=buttons&section=elementor">
+                                <button type="button" class="button">
+									<?php _e('Settings', "spoki") ?>
+                                </button>
+                            </a>
+                        </div>
+                        <div class="spoki-card-body">
+                            <div class="spoki-statistic">
+                            <span class="coins">
+                                <?php echo $this->options['account_info']['statistics']['widget_elementor'] ?? '0' ?>
+                            </span>
+                                <div>
+                                    <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
+                                    <p class="subtitle">
+                                        <small>
+											<?php _e("Total clicks since the activation date", "spoki") ?>.
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+				<?php endif; ?>
                 <div class="spoki-card w-50 w-xs-100">
                     <div class="spoki-card-header">
                         <div class="d-flex align-items-center">
