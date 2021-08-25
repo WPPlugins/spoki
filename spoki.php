@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.7.0
+ * Version:           2.7.1
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -984,7 +984,7 @@ final class WpSpoki
 				$chat_widget = "<div id='spoki-chat-preview' class='hidden' style='bottom:{$size}px;background-image: url(\"{$background_image_url}\")'><div class='spoki-chat-preview-chat-message'>{$from_message}</div><div id='spoki-chat-preview-footer'><form method='get' target='_blank' action='$link'><input type='hidden' name='phone' value='{$phone}'/><input type='hidden' name='furl' value='{$furl}'/><input type='hidden' name='type' value='1'/><input id='spoki-chat-preview-message' type='text' name='text' value='$text' /><button id='spoki-chat-preview-send' type='submit'>{$send_icon}</button></form></div></div>$chat_widget_script";
 			}
 
-			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' class='$class' style='$position:{$side_space}px;bottom:{$bottom_space}px;'>{$chat_widget}{$spoki_fixed_btn_label}{$spoki_fixed_btn_popup}<a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;height:{$size}px;width:{$size}px;' href='$wa_link' target='_blank'>" . spoki_get_wa_logo($size) . "</a></div></div>";
+			echo "<div id='spoki-shadowed-fixed-button' class='spoki-shadowed-button'><div id='spoki-fixed-btn' class='$class' style='$position:{$side_space}px;bottom:{$bottom_space}px;'>{$chat_widget}{$spoki_fixed_btn_label}{$spoki_fixed_btn_popup}<a id='spoki-chat-link' style='background-color:{$color};border-radius:$border_radius;height:{$size}px;width:{$size}px;' href='$wa_link' target='_blank' rel='nofollow'>" . spoki_get_wa_logo($size) . "</a></div></div>";
 		}
 	}
 
@@ -1064,7 +1064,7 @@ final class WpSpoki
 			$border_radius = '0';
 		}
 
-		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px;margin-left:{$margin_left}px;margin-right:{$margin_right}px;'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius;font-size:{$font_size}px'>" . spoki_get_wa_logo($icon_size) . "<span>$cta</span></a></div></div>";
+		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px;margin-left:{$margin_left}px;margin-right:{$margin_right}px;'><a href='$href' target='_blank' rel='nofollow' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius;font-size:{$font_size}px'>" . spoki_get_wa_logo($icon_size) . "<span>$cta</span></a></div></div>";
 	}
 
 	/**
@@ -1142,7 +1142,7 @@ final class WpSpoki
 		$href = SPOKI_BASE_API_BUTTONS . "?type={$type}&phone=$phone&text=$final_message&furl=$furl";
 		$icon_size = intval($font_size) < 16 ? 16 : $font_size;
 
-		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px;margin-left:{$margin_left}px;margin-right:{$margin_right}px;'><a href='$href' target='_blank' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius;font-size:{$font_size}px'>" . spoki_get_wa_logo($icon_size) . "<span>$cta</span></a></div></div>";
+		echo "<div class='spoki-shadowed-button'><div class='spoki-button-relative' style='margin-top:{$margin_top}px;margin-bottom:{$margin_bottom}px;margin-left:{$margin_left}px;margin-right:{$margin_right}px;'><a href='$href' target='_blank' rel='nofollow' title='$title' class='$class' style='background-color:$color;border-radius:$border_radius;font-size:{$font_size}px'>" . spoki_get_wa_logo($icon_size) . "<span>$cta</span></a></div></div>";
 	}
 
 	/**

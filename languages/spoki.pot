@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and WooCommerce Notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.7.0\n"
+"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.7.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-08-05T12:48:42+00:00\n"
+"POT-Creation-Date: 2021-08-17T10:02:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -310,7 +310,7 @@ msgstr ""
 
 #: views/html-abandoned-carts.php:82
 #: views/html-buttons.php:10
-#: views/html-buttons.php:1321
+#: views/html-buttons.php:1324
 #: views/html-customer-notifications.php:8
 #: views/html-customer-notifications.php:226
 #: views/html-seller-notifications.php:9
@@ -526,7 +526,6 @@ msgstr ""
 #: views/html-account-overview.php:705
 #: views/html-account-overview.php:724
 #: views/html-account-overview.php:750
-#: widgets/class-elementor-spoki-button.php:80
 msgid "Customize"
 msgstr ""
 
@@ -593,7 +592,7 @@ msgid "Cart page"
 msgstr ""
 
 #: views/html-buttons.php:31
-#: views/html-buttons.php:1297
+#: views/html-buttons.php:1300
 msgid "QR Code"
 msgstr ""
 
@@ -653,7 +652,7 @@ msgstr ""
 #: views/html-buttons.php:654
 #: views/html-buttons.php:870
 #: views/html-buttons.php:1084
-#: widgets/class-elementor-spoki-button.php:121
+#: widgets/class-elementor-spoki-button.php:152
 msgid "Color"
 msgstr ""
 
@@ -679,7 +678,7 @@ msgstr ""
 #: views/html-buttons.php:678
 #: views/html-buttons.php:894
 #: views/html-buttons.php:1108
-#: widgets/class-elementor-spoki-button.php:146
+#: widgets/class-elementor-spoki-button.php:177
 msgid "Squared"
 msgstr ""
 
@@ -687,7 +686,7 @@ msgstr ""
 #: views/html-buttons.php:677
 #: views/html-buttons.php:893
 #: views/html-buttons.php:1107
-#: widgets/class-elementor-spoki-button.php:145
+#: widgets/class-elementor-spoki-button.php:176
 msgid "Rounded"
 msgstr ""
 
@@ -946,8 +945,8 @@ msgid "Paste the snippet in an HTML block in the page where you want to hide the
 msgstr ""
 
 #: views/html-buttons.php:564
-#: views/html-buttons.php:1290
-#: views/html-buttons.php:1306
+#: views/html-buttons.php:1293
+#: views/html-buttons.php:1309
 msgid "Enjoy"
 msgstr ""
 
@@ -1111,7 +1110,6 @@ msgid "“Args” are ways to make the shortcode more specific. For example, by 
 msgstr ""
 
 #: views/html-buttons.php:1238
-#: widgets/class-elementor-spoki-button.php:89
 msgid "The text inside the button."
 msgstr ""
 
@@ -1153,7 +1151,7 @@ msgid "The font size of the button cta (px). <i>Default value: \"12\"</i>."
 msgstr ""
 
 #: views/html-buttons.php:1250
-#: widgets/class-elementor-spoki-button.php:183
+#: widgets/class-elementor-spoki-button.php:121
 msgid "The html title attr of the link of the button."
 msgstr ""
 
@@ -1183,35 +1181,35 @@ msgstr ""
 msgid "Spoki WhatsApp Button basic element for Elementor."
 msgstr ""
 
-#: views/html-buttons.php:1286
+#: views/html-buttons.php:1289
 msgid "Customize the page with Elementor"
 msgstr ""
 
-#: views/html-buttons.php:1287
+#: views/html-buttons.php:1290
 msgid "Select the \"<b>Spoki WhatsApp Button</b>\" from the \"BASIC\" section"
 msgstr ""
 
-#: views/html-buttons.php:1288
+#: views/html-buttons.php:1291
 msgid "Drag & Drop the element where you want"
 msgstr ""
 
-#: views/html-buttons.php:1289
+#: views/html-buttons.php:1292
 msgid "Customize the button"
 msgstr ""
 
-#: views/html-buttons.php:1300
+#: views/html-buttons.php:1303
 msgid "Generate WhatsApp QR Code."
 msgstr ""
 
-#: views/html-buttons.php:1304
+#: views/html-buttons.php:1307
 msgid "Create the WhatsApp Qr Code"
 msgstr ""
 
-#: views/html-buttons.php:1305
+#: views/html-buttons.php:1308
 msgid "Print or insert the snippet where you want"
 msgstr ""
 
-#: views/html-buttons.php:1311
+#: views/html-buttons.php:1314
 msgid "Create QR Code"
 msgstr ""
 
@@ -1762,70 +1760,71 @@ msgstr ""
 msgid "Spoki WhatsApp Button"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:88
-msgid "CTA"
+#: widgets/class-elementor-spoki-button.php:80
+#: widgets/class-elementor-spoki-button.php:133
+msgid "Button"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:92
+#: widgets/class-elementor-spoki-button.php:88
+msgid "Text"
+msgstr ""
+
+#: widgets/class-elementor-spoki-button.php:91
 msgid "Contact us"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:99
+#: widgets/class-elementor-spoki-button.php:98
 msgid "Message"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:100
+#: widgets/class-elementor-spoki-button.php:99
 msgid "The text of the message the customer will send to phone via WhatsApp on button click."
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:103
+#: widgets/class-elementor-spoki-button.php:102
 msgid "Hi, I need more info about your company"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:110
+#: widgets/class-elementor-spoki-button.php:109
 msgid "Phone"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:111
+#: widgets/class-elementor-spoki-button.php:110
 msgid "The WhatsApp telephone that will receive the message."
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:114
+#: widgets/class-elementor-spoki-button.php:113
 msgid "+393331234567"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:122
-msgid "The background color of the button. Default value: \"#23D366\"."
-msgstr ""
-
-#: widgets/class-elementor-spoki-button.php:126
-msgid "#23D366"
-msgstr ""
-
-#: widgets/class-elementor-spoki-button.php:133
-msgid "Full Width"
+#: widgets/class-elementor-spoki-button.php:120
+msgid "Title"
 msgstr ""
 
 #: widgets/class-elementor-spoki-button.php:141
-msgid "Border Type"
-msgstr ""
-
-#: widgets/class-elementor-spoki-button.php:154
-msgid "Margin"
-msgstr ""
-
-#: widgets/class-elementor-spoki-button.php:170
 msgid "Font Size"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:171
-msgid "The font size of the button cta (px)."
-msgstr ""
-
-#: widgets/class-elementor-spoki-button.php:175
+#: widgets/class-elementor-spoki-button.php:145
 msgid "12"
 msgstr ""
 
-#: widgets/class-elementor-spoki-button.php:182
-msgid "Title"
+#: widgets/class-elementor-spoki-button.php:153
+msgid "Default #23D366"
+msgstr ""
+
+#: widgets/class-elementor-spoki-button.php:157
+msgid "#23D366"
+msgstr ""
+
+#: widgets/class-elementor-spoki-button.php:164
+msgid "Full Width"
+msgstr ""
+
+#: widgets/class-elementor-spoki-button.php:172
+msgid "Border Type"
+msgstr ""
+
+#: widgets/class-elementor-spoki-button.php:185
+msgid "Margin"
 msgstr ""

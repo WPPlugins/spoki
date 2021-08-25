@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.7.0\n"
+"Project-Id-Version: Spoki 2.7.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-08-05T12:48:42+00:00\n"
-"PO-Revision-Date: 2021-08-05 14:48+0200\n"
+"POT-Creation-Date: 2021-08-17T10:02:39+00:00\n"
+"PO-Revision-Date: 2021-08-17 12:03+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -221,7 +221,7 @@ msgstr "Spoki PRO"
 msgid " Allows you to trigger webhook automatically upon cart abandonment and recovery"
 msgstr " Consente di attivare automaticamente il webhook in caso di abbandono e recupero del carrello"
 
-#: views/html-abandoned-carts.php:82 views/html-buttons.php:10 views/html-buttons.php:1321 views/html-customer-notifications.php:8 views/html-customer-notifications.php:226 views/html-seller-notifications.php:9 views/html-seller-notifications.php:74
+#: views/html-abandoned-carts.php:82 views/html-buttons.php:10 views/html-buttons.php:1324 views/html-customer-notifications.php:8 views/html-customer-notifications.php:226 views/html-seller-notifications.php:9 views/html-seller-notifications.php:74
 msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
 msgstr "Installa e attiva il plug-in <strong>WooCommerce</strong> per abilitare le funzionalità Spoki per WooCommerce."
 
@@ -410,7 +410,7 @@ msgstr "Totale notifiche di creazione ordine inviate"
 msgid "Floating Button"
 msgstr "Pulsante Fisso"
 
-#: views/html-account-overview.php:525 views/html-account-overview.php:551 views/html-account-overview.php:634 views/html-account-overview.php:660 views/html-account-overview.php:679 views/html-account-overview.php:705 views/html-account-overview.php:724 views/html-account-overview.php:750 widgets/class-elementor-spoki-button.php:80
+#: views/html-account-overview.php:525 views/html-account-overview.php:551 views/html-account-overview.php:634 views/html-account-overview.php:660 views/html-account-overview.php:679 views/html-account-overview.php:705 views/html-account-overview.php:724 views/html-account-overview.php:750
 msgid "Customize"
 msgstr "Personalizza"
 
@@ -462,7 +462,7 @@ msgstr "Pagina prodotto"
 msgid "Cart page"
 msgstr "Pagina carrello"
 
-#: views/html-buttons.php:31 views/html-buttons.php:1297
+#: views/html-buttons.php:31 views/html-buttons.php:1300
 msgid "QR Code"
 msgstr "QR Code"
 
@@ -510,7 +510,7 @@ msgstr "Destra"
 msgid "Select where to display the button on the screen"
 msgstr "Seleziona dove visualizzare il pulsante sullo schermo"
 
-#: views/html-buttons.php:104 views/html-buttons.php:342 views/html-buttons.php:654 views/html-buttons.php:870 views/html-buttons.php:1084 widgets/class-elementor-spoki-button.php:121
+#: views/html-buttons.php:104 views/html-buttons.php:342 views/html-buttons.php:654 views/html-buttons.php:870 views/html-buttons.php:1084 widgets/class-elementor-spoki-button.php:152
 msgid "Color"
 msgstr "Colore"
 
@@ -526,11 +526,11 @@ msgstr "Tipo bordo"
 msgid "Circle"
 msgstr "Rotondo"
 
-#: views/html-buttons.php:128 views/html-buttons.php:678 views/html-buttons.php:894 views/html-buttons.php:1108 widgets/class-elementor-spoki-button.php:146
+#: views/html-buttons.php:128 views/html-buttons.php:678 views/html-buttons.php:894 views/html-buttons.php:1108 widgets/class-elementor-spoki-button.php:177
 msgid "Squared"
 msgstr "Quadrato"
 
-#: views/html-buttons.php:129 views/html-buttons.php:677 views/html-buttons.php:893 views/html-buttons.php:1107 widgets/class-elementor-spoki-button.php:145
+#: views/html-buttons.php:129 views/html-buttons.php:677 views/html-buttons.php:893 views/html-buttons.php:1107 widgets/class-elementor-spoki-button.php:176
 msgid "Rounded"
 msgstr "Arrotondato"
 
@@ -778,7 +778,7 @@ msgstr "copia"
 msgid "Paste the snippet in an HTML block in the page where you want to hide the button"
 msgstr "Incolla il codice in un blocco HTML nella pagina dove vuoi nascondere il pulsante"
 
-#: views/html-buttons.php:564 views/html-buttons.php:1290 views/html-buttons.php:1306
+#: views/html-buttons.php:564 views/html-buttons.php:1293 views/html-buttons.php:1309
 msgid "Enjoy"
 msgstr "Enjoy"
 
@@ -918,7 +918,7 @@ msgstr "Args (o Arguments)"
 msgid "“Args” are ways to make the shortcode more specific. For example, by adding <code>cta=\"contact us\"</code> to the <code>[spoki_button]</code> shortcode, it will create a WhatsApp button with the cta \"contact us\"."
 msgstr "Gli “Args” servono per personalizzare lo shortcode. Ad esempio, aggiungendo <code>cta=“contattaci”</code> allo shortcode <code>[spoki_button]</code>, verrà creato un pulsante WhatsApp con il cta “contattaci”."
 
-#: views/html-buttons.php:1238 widgets/class-elementor-spoki-button.php:89
+#: views/html-buttons.php:1238
 msgid "The text inside the button."
 msgstr "Il testo all’interno del pulsante."
 
@@ -959,7 +959,7 @@ msgstr "Spazio a destra del pulsante (px). <i>Valore predefinito: “0”</i>."
 msgid "The font size of the button cta (px). <i>Default value: \"12\"</i>."
 msgstr "La dimensione del carattere del pulsante cta (px). <i>Valore predefinito: “12”</i>."
 
-#: views/html-buttons.php:1250 widgets/class-elementor-spoki-button.php:183
+#: views/html-buttons.php:1250 widgets/class-elementor-spoki-button.php:121
 msgid "The html title attr of the link of the button."
 msgstr "L’attributo html “title” del link del pulsante."
 
@@ -987,35 +987,35 @@ msgstr "Pulsante Elementor"
 msgid "Spoki WhatsApp Button basic element for Elementor."
 msgstr "Elemento di base “Pulsante WhatsApp Spoki” per Elementor."
 
-#: views/html-buttons.php:1286
+#: views/html-buttons.php:1289
 msgid "Customize the page with Elementor"
 msgstr "Personalizza la pagina con Elementor"
 
-#: views/html-buttons.php:1287
+#: views/html-buttons.php:1290
 msgid "Select the \"<b>Spoki WhatsApp Button</b>\" from the \"BASIC\" section"
 msgstr "Seleziona il “<b>Pulsante WhatsApp Spoki</b>” dalla sezione “BASIC”"
 
-#: views/html-buttons.php:1288
+#: views/html-buttons.php:1291
 msgid "Drag & Drop the element where you want"
 msgstr "Trascina l’elemento dove vuoi"
 
-#: views/html-buttons.php:1289
+#: views/html-buttons.php:1292
 msgid "Customize the button"
 msgstr "Personalizza il pulsante"
 
-#: views/html-buttons.php:1300
+#: views/html-buttons.php:1303
 msgid "Generate WhatsApp QR Code."
 msgstr "Genera QR Code WhatsApp."
 
-#: views/html-buttons.php:1304
+#: views/html-buttons.php:1307
 msgid "Create the WhatsApp Qr Code"
 msgstr "Genera il QR Code WhatsApp"
 
-#: views/html-buttons.php:1305
+#: views/html-buttons.php:1308
 msgid "Print or insert the snippet where you want"
 msgstr "Stampa o inserisci lo snippet dove vuoi"
 
-#: views/html-buttons.php:1311
+#: views/html-buttons.php:1314
 msgid "Create QR Code"
 msgstr "Crea QR Code"
 
@@ -1582,73 +1582,82 @@ msgstr "Contattaci"
 msgid "Spoki WhatsApp Button"
 msgstr "Pulsante WhatsApp Spoki"
 
-#: widgets/class-elementor-spoki-button.php:88
-msgid "CTA"
-msgstr "CTA"
+#: widgets/class-elementor-spoki-button.php:80 widgets/class-elementor-spoki-button.php:133
+msgid "Button"
+msgstr "Pulsante"
 
-#: widgets/class-elementor-spoki-button.php:92
+#: widgets/class-elementor-spoki-button.php:88
+msgid "Text"
+msgstr "Testo"
+
+#: widgets/class-elementor-spoki-button.php:91
 msgid "Contact us"
 msgstr "Contattaci"
 
-#: widgets/class-elementor-spoki-button.php:99
+#: widgets/class-elementor-spoki-button.php:98
 msgid "Message"
 msgstr "Messaggio"
 
-#: widgets/class-elementor-spoki-button.php:100
+#: widgets/class-elementor-spoki-button.php:99
 msgid "The text of the message the customer will send to phone via WhatsApp on button click."
 msgstr "Il messaggio che il cliente ti invierà tramite WhatsApp al clic del pulsante."
 
-#: widgets/class-elementor-spoki-button.php:103
+#: widgets/class-elementor-spoki-button.php:102
 msgid "Hi, I need more info about your company"
 msgstr "Ciao, vorrei avere maggiori informazioni sulla tua attività"
 
-#: widgets/class-elementor-spoki-button.php:110
+#: widgets/class-elementor-spoki-button.php:109
 msgid "Phone"
 msgstr "Telefono"
 
-#: widgets/class-elementor-spoki-button.php:111
+#: widgets/class-elementor-spoki-button.php:110
 msgid "The WhatsApp telephone that will receive the message."
 msgstr "Il numero di telefono WhatsApp che riceverà il messaggio."
 
-#: widgets/class-elementor-spoki-button.php:114
+#: widgets/class-elementor-spoki-button.php:113
 msgid "+393331234567"
 msgstr "+393331234567"
 
-#: widgets/class-elementor-spoki-button.php:122
-msgid "The background color of the button. Default value: \"#23D366\"."
-msgstr "Il colore di sfondo del pulsante. Valore predefinito: “#23D366”."
-
-#: widgets/class-elementor-spoki-button.php:126
-msgid "#23D366"
-msgstr "#23D366"
-
-#: widgets/class-elementor-spoki-button.php:133
-msgid "Full Width"
-msgstr "Lunghezza Piena"
+#: widgets/class-elementor-spoki-button.php:120
+msgid "Title"
+msgstr "Title"
 
 #: widgets/class-elementor-spoki-button.php:141
-msgid "Border Type"
-msgstr "Tipo Bordo"
-
-#: widgets/class-elementor-spoki-button.php:154
-msgid "Margin"
-msgstr "Margine"
-
-#: widgets/class-elementor-spoki-button.php:170
 msgid "Font Size"
 msgstr "Dimensione del Font"
 
-#: widgets/class-elementor-spoki-button.php:171
-msgid "The font size of the button cta (px)."
-msgstr "La dimensione del carattere del pulsante (px)."
-
-#: widgets/class-elementor-spoki-button.php:175
+#: widgets/class-elementor-spoki-button.php:145
 msgid "12"
 msgstr "12"
 
-#: widgets/class-elementor-spoki-button.php:182
-msgid "Title"
-msgstr "Title"
+#: widgets/class-elementor-spoki-button.php:153
+msgid "Default #23D366"
+msgstr "Default #23D366"
+
+#: widgets/class-elementor-spoki-button.php:157
+msgid "#23D366"
+msgstr "#23D366"
+
+#: widgets/class-elementor-spoki-button.php:164
+msgid "Full Width"
+msgstr "Lunghezza Piena"
+
+#: widgets/class-elementor-spoki-button.php:172
+msgid "Border Type"
+msgstr "Tipo Bordo"
+
+#: widgets/class-elementor-spoki-button.php:185
+msgid "Margin"
+msgstr "Margine"
+
+#~ msgid "CTA"
+#~ msgstr "CTA"
+
+#~ msgid "The background color of the button. Default value: \"#23D366\"."
+#~ msgstr "Il colore di sfondo del pulsante. Valore predefinito: “#23D366”."
+
+#~ msgid "The font size of the button cta (px)."
+#~ msgstr "La dimensione del carattere del pulsante (px)."
 
 #~ msgid "Spece before button"
 #~ msgstr "Spazio prima del pulsante"

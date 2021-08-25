@@ -1281,6 +1281,9 @@ if (false == $has_wc) : ?>
         <a href="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/elementor-button.png' ?>" target="_blank">
             <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/elementor-button.png' ?>"/>
         </a>
+        <a href="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/elementor-button-2.png' ?>" target="_blank">
+            <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/elementor-button.png' ?>"/>
+        </a>
         <p>
         <ol>
             <li> <?php _e('Customize the page with Elementor', "spoki") ?></li>

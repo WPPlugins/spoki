@@ -75,9 +75,9 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 	protected function _register_controls() {
 
 		$this->start_controls_section(
-			'customize_section',
+			'button_section',
 			[
-				'label' => __( 'Customize', 'spoki' ),
+				'label' => __( 'Button', 'spoki' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -85,8 +85,7 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'cta',
 			[
-				'label' => __( 'CTA', 'spoki' ),
-				'description' => __( 'The text inside the button.', 'spoki' ),
+				'label' => __( 'Text', 'spoki' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'input_type' => 'text',
 				'placeholder' => __( 'Contact us', 'spoki' ),
@@ -116,10 +115,42 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'title',
+			[
+				'label' => __( 'Title', 'spoki' ),
+				'description' => __( 'The html title attr of the link of the button.', 'spoki' ),
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'input_type' => 'text',
+				'placeholder' => __( '', 'spoki' ),
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'style_section',
+			[
+				'label' => __( 'Button', 'spoki' ),
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'font_size',
+			[
+				'label' => __( 'Font Size', 'spoki' ),
+				'type' => \Elementor\Controls_Manager::NUMBER,
+				'input_type' => 'number',
+				'default' => 12,
+				'placeholder' => __( '12', 'spoki' ),
+			]
+		);
+
+		$this->add_control(
 			'color',
 			[
 				'label' => __( 'Color', 'spoki' ),
-				'description' => __( 'The background color of the button. Default value: "#23D366".', 'spoki' ),
+				'description' => __( 'Default #23D366', 'spoki' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'input_type' => 'text',
 				'default' => '#23D366',
@@ -161,29 +192,6 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 					'left' => '0',
 					'isLinked' => false,
 				],
-			]
-		);
-
-		$this->add_control(
-			'font_size',
-			[
-				'label' => __( 'Font Size', 'spoki' ),
-				'description' => __( 'The font size of the button cta (px).', 'spoki' ),
-				'type' => \Elementor\Controls_Manager::NUMBER,
-				'input_type' => 'number',
-				'default' => 12,
-				'placeholder' => __( '12', 'spoki' ),
-			]
-		);
-
-		$this->add_control(
-			'title',
-			[
-				'label' => __( 'Title', 'spoki' ),
-				'description' => __( 'The html title attr of the link of the button.', 'spoki' ),
-				'type' => \Elementor\Controls_Manager::TEXT,
-				'input_type' => 'text',
-				'placeholder' => __( '', 'spoki' ),
 			]
 		);
 

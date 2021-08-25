@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 5.8.1
 Requires PHP: 7.2
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,22 +167,26 @@ If your customers click on the fixed chat button on your site, they will send a 
 2. WhatsApp buttons | Website Shop Page
 3. WhatsApp button | Website Product Page
 4. WhatsApp button | Website Cart Page
-5. Statistics (v2.7.0)
-6. Floating Button (v2.7.0)
-7. Shortcode Button (v2.7.0)
-8. Customer Notifications (v2.7.0)
-9. Abandoned Carts (v2.7.0)
-10. Seller Notifications (v2.7.0)
-11. Shop Page (v2.7.0)
-12. Product Page (v2.7.0)
-13. Cart Page (v2.7.0)
-14. QR Code (v2.7.0)
-15. Elementor (v2.7.0)
-16. Settings (v2.7.0)
-17. Send From Your Number (v2.7.0)
-18. Invite a friend (v2.7.0)
+5. Statistics (v2.7.1)
+6. Floating Button (v2.7.1)
+7. Shortcode Button (v2.7.1)
+8. Customer Notifications (v2.7.1)
+9. Abandoned Carts (v2.7.1)
+10. Seller Notifications (v2.7.1)
+11. Shop Page (v2.7.1)
+12. Product Page (v2.7.1)
+13. Cart Page (v2.7.1)
+14. QR Code (v2.7.1)
+15. Elementor (v2.7.1)
+16. Settings (v2.7.1)
+17. Send From Your Number (v2.7.1)
+18. Invite a friend (v2.7.1)
 
 == Changelog ==
+
+= 2.7.1 - 2021-08-17 =
+* Improved elementor button
+* Added nofollow to WA links
 
 = 2.7.0 - 2021-08-05 =
 * Spoki WhatsApp Button element for Elementor
