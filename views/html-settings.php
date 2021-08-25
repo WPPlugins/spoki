@@ -317,7 +317,31 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
             </td>
         </tr>
     </table>
-
+    <br/>
+    <hr/>
+    <h2><?php _e('Plugin settings', "spoki") ?></h2>
+    <table class="form-table">
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[billing_data][pec]">
+					<?php _e('Plugin updates', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <div>
+                    <input type="checkbox" id="disable_auto_update" <?php if ($is_current_tab) echo 'required' ?>
+                           name="<?php echo SPOKI_OPTIONS ?>[disable_auto_update]"
+                           value="1" <?php if (isset($this->options['disable_auto_update'])) echo checked(1, $this->options['disable_auto_update'], false) ?>>
+                    <label for="disable_auto_update">
+						<?php _e('Disable automatic updates', "spoki") ?>
+                    </label>
+                </div>
+                <p class="description">
+					<?php _e("If checked the plugin will not update automatically after a new release.", "spoki") ?>
+                </p>
+            </td>
+        </tr>
+    </table>
     <br/><br/><br/>
     <div>
         <input type="checkbox" id="terms_check" <?php if ($is_current_tab) echo 'required' ?>

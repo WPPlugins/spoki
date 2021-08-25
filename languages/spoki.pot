@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and WooCommerce Notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.7.1\n"
+"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.7.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-08-17T10:02:39+00:00\n"
+"POT-Creation-Date: 2021-08-25T12:20:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -84,8 +84,8 @@ msgid "<strong>Warning!</strong> Visitors may have abandoned their cart! Discove
 msgstr ""
 
 #: includes/page-setup.php:28
-#: spoki.php:200
-#: spoki.php:201
+#: spoki.php:202
+#: spoki.php:203
 msgid "Spoki"
 msgstr ""
 
@@ -95,7 +95,7 @@ msgstr ""
 
 #: includes/page-setup.php:37
 #: includes/page-setup.php:65
-#: spoki.php:193
+#: spoki.php:195
 #: views/html-account-overview.php:265
 #: views/html-account-overview.php:395
 #: views/html-account-overview.php:480
@@ -110,30 +110,30 @@ msgid "Settings"
 msgstr ""
 
 #: includes/page-setup.php:48
-#: spoki.php:189
+#: spoki.php:191
 msgid "Buttons"
 msgstr ""
 
 #: includes/page-setup.php:51
-#: spoki.php:190
+#: spoki.php:192
 #: views/html-account-overview.php:384
 #: views/html-customer-notifications.php:23
 msgid "Customer Notifications"
 msgstr ""
 
 #: includes/page-setup.php:55
-#: spoki.php:191
+#: spoki.php:193
 #: views/html-account-overview.php:468
 msgid "Seller Notifications"
 msgstr ""
 
 #: includes/page-setup.php:57
-#: spoki.php:186
+#: spoki.php:188
 msgid "New"
 msgstr ""
 
 #: includes/page-setup.php:62
-#: spoki.php:192
+#: spoki.php:194
 #: views/html-abandoned-carts.php:10
 #: views/html-account-overview.php:252
 #: views/html-customer-notifications.php:133
@@ -146,7 +146,7 @@ msgid "Send from your phone number"
 msgstr ""
 
 #: includes/page-setup.php:71
-#: spoki.php:194
+#: spoki.php:196
 #: views/html-invite-friend.php:7
 msgid "Invite a friend"
 msgstr ""
@@ -167,40 +167,40 @@ msgstr ""
 msgid "You won't receive further emails from us, thank you!"
 msgstr ""
 
-#: spoki.php:188
+#: spoki.php:190
 msgid "Statistics"
 msgstr ""
 
-#: spoki.php:195
+#: spoki.php:197
 #: views/html-account-overview.php:25
 #: views/html-account-overview.php:162
 #: views/html-account-overview.php:187
 msgid "Upgrade"
 msgstr ""
 
-#: spoki.php:948
+#: spoki.php:968
 #: views/html-buttons.php:226
 #: views/html-buttons.php:317
 msgid "Chat with us 👋"
 msgstr ""
 
-#: spoki.php:999
-#: spoki.php:1078
+#: spoki.php:1019
+#: spoki.php:1098
 #: views/html-buttons.php:627
 #: views/html-buttons.php:842
 msgid "Request support on WhatsApp"
 msgstr ""
 
-#: spoki.php:1003
-#: spoki.php:1030
-#: spoki.php:1082
+#: spoki.php:1023
+#: spoki.php:1050
+#: spoki.php:1102
 #: views/html-buttons.php:645
 #: views/html-buttons.php:860
 #: views/html-buttons.php:1075
 msgid "Hi, I want to buy:"
 msgstr ""
 
-#: spoki.php:1026
+#: spoki.php:1046
 #: views/html-buttons.php:1057
 msgid "Order via WhatsApp"
 msgstr ""
@@ -1447,7 +1447,7 @@ msgstr ""
 msgid "Other changes"
 msgstr ""
 
-#: views/html-news.php:22
+#: views/html-news.php:24
 msgid "Complete feature list"
 msgstr ""
 
@@ -1494,22 +1494,22 @@ msgid "We will send you your configuration keys to this email."
 msgstr ""
 
 #: views/html-onboarding.php:125
-#: views/html-settings.php:327
+#: views/html-settings.php:351
 msgid "I accept"
 msgstr ""
 
 #: views/html-onboarding.php:126
-#: views/html-settings.php:328
+#: views/html-settings.php:352
 msgid "general terms and conditions"
 msgstr ""
 
 #: views/html-onboarding.php:127
-#: views/html-settings.php:329
+#: views/html-settings.php:353
 msgid "for using the Spoki service and the"
 msgstr ""
 
 #: views/html-onboarding.php:128
-#: views/html-settings.php:330
+#: views/html-settings.php:354
 msgid "privacy policy"
 msgstr ""
 
@@ -1668,6 +1668,22 @@ msgstr ""
 
 #: views/html-settings.php:309
 msgid "SID"
+msgstr ""
+
+#: views/html-settings.php:322
+msgid "Plugin settings"
+msgstr ""
+
+#: views/html-settings.php:327
+msgid "Plugin updates"
+msgstr ""
+
+#: views/html-settings.php:336
+msgid "Disable automatic updates"
+msgstr ""
+
+#: views/html-settings.php:340
+msgid "If checked the plugin will not update automatically after a new release."
 msgstr ""
 
 #. translators: %2$s: Support link.

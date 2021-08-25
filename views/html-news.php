@@ -14,6 +14,8 @@ if ($is_current_tab) : ?>
         </h3>
         <h4><?php _e('Other changes', "spoki") ?></h4>
         <ul>
+            <li>• Disable plugin auto updates from settings</li>
+            <li>• Improved order status notification conditions</li>
             <li>• Fixed statistics for buttons with custom phone</li>
         </ul>
         <br/>

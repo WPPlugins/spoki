@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.7.1\n"
+"Project-Id-Version: Spoki 2.7.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-08-17T10:02:39+00:00\n"
-"PO-Revision-Date: 2021-08-17 12:03+0200\n"
+"POT-Creation-Date: 2021-08-25T12:20:53+00:00\n"
+"PO-Revision-Date: 2021-08-25 14:21+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -99,7 +99,7 @@ msgstr ""
 msgid "<strong>Warning!</strong> Visitors may have abandoned their cart! Discover the new <a href=\"%1$s\">Abandoned Carts</a> feature and reduce dropout rates."
 msgstr "<strong>Attenzione!</strong> I tuoi visitatori potrebbero aver abbandonato il proprio carrello! Scopri la nuova funzionalità <a href=“%1$s”>Carrelli abbandonati</a> e riduci i tassi di abbandono."
 
-#: includes/page-setup.php:28 spoki.php:200 spoki.php:201
+#: includes/page-setup.php:28 spoki.php:202 spoki.php:203
 msgid "Spoki"
 msgstr "Spoki"
 
@@ -107,27 +107,27 @@ msgstr "Spoki"
 msgid "Please insert a valid telephone number!"
 msgstr "Inserisci un numero di telefono valido!"
 
-#: includes/page-setup.php:37 includes/page-setup.php:65 spoki.php:193 views/html-account-overview.php:265 views/html-account-overview.php:395 views/html-account-overview.php:480 views/html-account-overview.php:531 views/html-account-overview.php:570 views/html-account-overview.php:601 views/html-account-overview.php:640 views/html-account-overview.php:685 views/html-account-overview.php:730 views/html-settings.php:21
+#: includes/page-setup.php:37 includes/page-setup.php:65 spoki.php:195 views/html-account-overview.php:265 views/html-account-overview.php:395 views/html-account-overview.php:480 views/html-account-overview.php:531 views/html-account-overview.php:570 views/html-account-overview.php:601 views/html-account-overview.php:640 views/html-account-overview.php:685 views/html-account-overview.php:730 views/html-settings.php:21
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: includes/page-setup.php:48 spoki.php:189
+#: includes/page-setup.php:48 spoki.php:191
 msgid "Buttons"
 msgstr "Pulsanti"
 
-#: includes/page-setup.php:51 spoki.php:190 views/html-account-overview.php:384 views/html-customer-notifications.php:23
+#: includes/page-setup.php:51 spoki.php:192 views/html-account-overview.php:384 views/html-customer-notifications.php:23
 msgid "Customer Notifications"
 msgstr "Notifiche cliente"
 
-#: includes/page-setup.php:55 spoki.php:191 views/html-account-overview.php:468
+#: includes/page-setup.php:55 spoki.php:193 views/html-account-overview.php:468
 msgid "Seller Notifications"
 msgstr "Notifiche venditore"
 
-#: includes/page-setup.php:57 spoki.php:186
+#: includes/page-setup.php:57 spoki.php:188
 msgid "New"
 msgstr "Nuovo"
 
-#: includes/page-setup.php:62 spoki.php:192 views/html-abandoned-carts.php:10 views/html-account-overview.php:252 views/html-customer-notifications.php:133 views/html-seller-notifications.php:57
+#: includes/page-setup.php:62 spoki.php:194 views/html-abandoned-carts.php:10 views/html-account-overview.php:252 views/html-customer-notifications.php:133 views/html-seller-notifications.php:57
 msgid "Abandoned Carts"
 msgstr "Carrelli Abbandonati"
 
@@ -135,7 +135,7 @@ msgstr "Carrelli Abbandonati"
 msgid "Send from your phone number"
 msgstr "Invia dal tuo numero"
 
-#: includes/page-setup.php:71 spoki.php:194 views/html-invite-friend.php:7
+#: includes/page-setup.php:71 spoki.php:196 views/html-invite-friend.php:7
 msgid "Invite a friend"
 msgstr "Invita un amico"
 
@@ -155,27 +155,27 @@ msgstr "No Grazie"
 msgid "You won't receive further emails from us, thank you!"
 msgstr "Non riceverai più email da noi, grazie!"
 
-#: spoki.php:188
+#: spoki.php:190
 msgid "Statistics"
 msgstr "Statistiche"
 
-#: spoki.php:195 views/html-account-overview.php:25 views/html-account-overview.php:162 views/html-account-overview.php:187
+#: spoki.php:197 views/html-account-overview.php:25 views/html-account-overview.php:162 views/html-account-overview.php:187
 msgid "Upgrade"
 msgstr "Upgrade"
 
-#: spoki.php:948 views/html-buttons.php:226 views/html-buttons.php:317
+#: spoki.php:968 views/html-buttons.php:226 views/html-buttons.php:317
 msgid "Chat with us 👋"
 msgstr "Chatta con noi 👋"
 
-#: spoki.php:999 spoki.php:1078 views/html-buttons.php:627 views/html-buttons.php:842
+#: spoki.php:1019 spoki.php:1098 views/html-buttons.php:627 views/html-buttons.php:842
 msgid "Request support on WhatsApp"
 msgstr "Richiedi assistenza su WhatsApp"
 
-#: spoki.php:1003 spoki.php:1030 spoki.php:1082 views/html-buttons.php:645 views/html-buttons.php:860 views/html-buttons.php:1075
+#: spoki.php:1023 spoki.php:1050 spoki.php:1102 views/html-buttons.php:645 views/html-buttons.php:860 views/html-buttons.php:1075
 msgid "Hi, I want to buy:"
 msgstr "Salve, vorrei acquistare:"
 
-#: spoki.php:1026 views/html-buttons.php:1057
+#: spoki.php:1046 views/html-buttons.php:1057
 msgid "Order via WhatsApp"
 msgstr "Ordina su WhatsApp"
 
@@ -1239,7 +1239,7 @@ msgstr "Novità di Spoki"
 msgid "Other changes"
 msgstr "Altre modifiche"
 
-#: views/html-news.php:22
+#: views/html-news.php:24
 msgid "Complete feature list"
 msgstr "Elenco completo delle funzionalità"
 
@@ -1279,19 +1279,19 @@ msgstr "La tua migliore email"
 msgid "We will send you your configuration keys to this email."
 msgstr "Ti invieremo le tue chiavi di configurazione a questa email."
 
-#: views/html-onboarding.php:125 views/html-settings.php:327
+#: views/html-onboarding.php:125 views/html-settings.php:351
 msgid "I accept"
 msgstr "Accetto"
 
-#: views/html-onboarding.php:126 views/html-settings.php:328
+#: views/html-onboarding.php:126 views/html-settings.php:352
 msgid "general terms and conditions"
 msgstr "i termini e condizioni generali"
 
-#: views/html-onboarding.php:127 views/html-settings.php:329
+#: views/html-onboarding.php:127 views/html-settings.php:353
 msgid "for using the Spoki service and the"
 msgstr "per l’utilizzo del servizio Spoki e la"
 
-#: views/html-onboarding.php:128 views/html-settings.php:330
+#: views/html-onboarding.php:128 views/html-settings.php:354
 msgid "privacy policy"
 msgstr "privacy policy"
 
@@ -1451,6 +1451,22 @@ msgstr "PEC"
 #: views/html-settings.php:309
 msgid "SID"
 msgstr "SID"
+
+#: views/html-settings.php:322
+msgid "Plugin settings"
+msgstr "Impostazioni Plugin"
+
+#: views/html-settings.php:327
+msgid "Plugin updates"
+msgstr "Aggiornamenti Plugin"
+
+#: views/html-settings.php:336
+msgid "Disable automatic updates"
+msgstr "Disabilita aggiornamenti automatici"
+
+#: views/html-settings.php:340
+msgid "If checked the plugin will not update automatically after a new release."
+msgstr "Se abilitato il plugin non si aggiornerà automaticamente dopo un nuovo rilascio."
 
 #. translators: %2$s: Support link.
 #: views/html-spoki-overview.php:5

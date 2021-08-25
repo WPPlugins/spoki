@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.7.1
+ * Version:           2.7.2
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -88,6 +88,7 @@ final class WpSpoki
 		);
 		$has_order_created_to_seller_notification = (isset($this->options['woocommerce']['order_created_to_seller']) && $this->options['woocommerce']['order_created_to_seller'] == 1);
 		$has_cart_recovered_to_seller_notification = (isset($this->options['abandoned_carts']['notify_to_admin']) && $this->options['abandoned_carts']['notify_to_admin'] == 1);
+		$is_auto_update_disabled = (isset($this->options['disable_auto_update']) && $this->options['disable_auto_update'] == 1);
 
 		$this->shop = [
 			"name" => $this->options['shop_name'] ?? get_bloginfo('name'),
@@ -110,6 +111,7 @@ final class WpSpoki
 			"has_notifications" => $has_notifications,
 			"has_order_created_to_seller_notification" => $has_order_created_to_seller_notification,
 			"has_cart_recovered_to_seller_notification" => $has_cart_recovered_to_seller_notification,
+			"is_auto_update_disabled" => $is_auto_update_disabled,
 		];
 
 		register_activation_hook(SPOKI_PLUGIN_FILE, array($this, 'activation_reset'));
@@ -265,7 +267,8 @@ final class WpSpoki
 	function auto_update_plugin($update, $item)
 	{
 		$plugins = array('spoki');
-		if (in_array($item->slug, $plugins))
+		$is_auto_update_disabled = (isset($this->options['disable_auto_update']) && $this->options['disable_auto_update'] == 1);
+		if (in_array($item->slug, $plugins) && !$is_auto_update_disabled)
 			return true;
 		else return $update;
 	}
@@ -441,14 +444,14 @@ final class WpSpoki
 		if (isset($this->options['secret'])) {
 			include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 			if (spoki_has_woocommerce()) {
-				if (isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1) {
-					add_action('woocommerce_order_status_changed', array($this, 'send_woocommerce_order_updated_alert'), 10, 3);
+				$has_order_created_notification = (isset($this->options['woocommerce']['order_created']) && $this->options['woocommerce']['order_created'] == 1);
+				$has_order_updated_notification = (isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1);
+
+				if ($has_order_created_notification || $has_order_updated_notification) {
+					add_action('woocommerce_order_status_changed', array($this, 'send_woocommerce_order_created_or_updated_alert'), 10, 3);
 				}
 				if (isset($this->options['woocommerce']['order_created_to_seller']) && $this->options['woocommerce']['order_created_to_seller'] == 1) {
 					add_action('woocommerce_checkout_order_created', array($this, 'send_woocommerce_order_created_to_seller_alert'), 10, 3);
-				}
-				if (isset($this->options['woocommerce']['order_created']) && $this->options['woocommerce']['order_created'] == 1) {
-					add_action('woocommerce_checkout_order_created', array($this, 'send_woocommerce_order_created_alert'), 10, 3);
 				}
 				if (isset($this->options['woocommerce']['order_deleted']) && $this->options['woocommerce']['order_deleted'] == 1) {
 					add_action('woocommerce_cancelled_order', array($this, 'send_woocommerce_order_deleted_alert'), 10, 3);
@@ -502,13 +505,30 @@ final class WpSpoki
 	}
 
 	/**
-	 * Send the Spoki notification for order status updated
+	 * Send the Spoki notification for order status created or updated
 	 *
 	 * @param $order_get_id
+	 * @param $from
+	 * @param $to
 	 */
-	public function send_woocommerce_order_updated_alert($order_get_id)
+	public function send_woocommerce_order_created_or_updated_alert($order_get_id, $from, $to)
 	{
-		$this->send_woocommerce_order_alert($order_get_id, 'order.updated');
+		/** A new order has been created */
+		if (($from === 'pending' || $from === 'on_hold' || $from === 'failed') && $to === 'processing') {
+			$has_order_created_notification = (isset($this->options['woocommerce']['order_created']) && $this->options['woocommerce']['order_created'] == 1);
+			if ($has_order_created_notification) {
+				$this->send_woocommerce_order_created_alert($order_get_id);
+			}
+			return;
+		}
+
+		/** The order has been updated */
+		if ($to === 'completed' || $to === 'refunded' || $to === 'processing') {
+			$has_order_updated_notification = (isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1);
+			if ($has_order_updated_notification) {
+				$this->send_woocommerce_order_alert($order_get_id, 'order.updated');
+			}
+		}
 	}
 
 	/**
