@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 5.8.1
 Requires PHP: 7.2
-Stable tag: 2.7.2
+Stable tag: 2.7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,22 +167,25 @@ If your customers click on the fixed chat button on your site, they will send a 
 2. WhatsApp buttons | Website Shop Page
 3. WhatsApp button | Website Product Page
 4. WhatsApp button | Website Cart Page
-5. Statistics (v2.7.2)
-6. Floating Button (v2.7.2)
-7. Shortcode Button (v2.7.2)
-8. Customer Notifications (v2.7.2)
-9. Abandoned Carts (v2.7.2)
-10. Seller Notifications (v2.7.2)
-11. Shop Page (v2.7.2)
-12. Product Page (v2.7.2)
-13. Cart Page (v2.7.2)
-14. QR Code (v2.7.2)
-15. Elementor (v2.7.2)
-16. Settings (v2.7.2)
-17. Send From Your Number (v2.7.2)
-18. Invite a friend (v2.7.2)
+5. Statistics (v2.7.3)
+6. Floating Button (v2.7.3)
+7. Shortcode Button (v2.7.3)
+8. Customer Notifications (v2.7.3)
+9. Abandoned Carts (v2.7.3)
+10. Seller Notifications (v2.7.3)
+11. Shop Page (v2.7.3)
+12. Product Page (v2.7.3)
+13. Cart Page (v2.7.3)
+14. QR Code (v2.7.3)
+15. Elementor (v2.7.3)
+16. Settings (v2.7.3)
+17. Send From Your Number (v2.7.3)
+18. Invite a friend (v2.7.3)
 
 == Changelog ==
+
+= 2.7.3 - 2021-09-06 =
+* Fixed Floating Button Widget script
 
 = 2.7.2 - 2021-08-25 =
 * Disable plugin auto updates from settings
