@@ -10,6 +10,7 @@ if ($is_current_tab) : ?>
             <ul style="line-height: 1.5;">
                 <li>• Spoki WhatsApp Button element for Elementor</li>
                 <li>• Show statistics of Elementor buttons</li>
+                <li>• Select up to 30 days for "Require a review" notification</li>
             </ul>
         </h3>
         <h4><?php _e('Other changes', "spoki") ?></h4>

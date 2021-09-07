@@ -323,13 +323,13 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
     <table class="form-table">
         <tr>
             <th scope="row">
-                <label for="<?php echo SPOKI_OPTIONS ?>[billing_data][pec]">
-					<?php _e('Plugin updates', "spoki") ?>
+                <label for="<?php echo SPOKI_OPTIONS ?>[disable_auto_update]">
+					<?php _e('Disable plugin updates', "spoki") ?>
                 </label>
             </th>
             <td>
                 <div>
-                    <input type="checkbox" id="disable_auto_update" <?php if ($is_current_tab) echo 'required' ?>
+                    <input type="checkbox" id="disable_auto_update"
                            name="<?php echo SPOKI_OPTIONS ?>[disable_auto_update]"
                            value="1" <?php if (isset($this->options['disable_auto_update'])) echo checked(1, $this->options['disable_auto_update'], false) ?>>
                     <label for="disable_auto_update">

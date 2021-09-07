@@ -89,7 +89,7 @@ if (!$has_wc) : ?>
                             <option value="1" <?php echo ($currentDays == 1) ? 'selected' : '' ?>>
 								1 <?php _e('day', "spoki") ?>
                             </option>
-                            <?php foreach ([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] as $day): ?>
+                            <?php foreach ([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] as $day): ?>
                                 <option value="<?php echo $day ?>" <?php echo ($currentDays == $day) ? 'selected' : '' ?>>
                                     <?php echo $day . ' ' . __('days', "spoki") ?>
                                 </option>
