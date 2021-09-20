@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.7.4
+ * Version:           2.8.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -559,14 +559,22 @@ final class WpSpoki
 	 * Send the Spoki notification for abandoned cart recovered to seller
 	 *
 	 * @param $order_id
+	 * @param $checkout_id
+	 * @param $contacted
 	 */
-	public function send_woocommerce_abandoned_cart_recovered_alert($order_id)
+	public function send_woocommerce_abandoned_cart_recovered_alert($order_id, $checkout_id, $contacted)
 	{
 		$has_cart_recovered_to_seller_notification = (isset($this->options['abandoned_carts']['notify_to_admin']) && $this->options['abandoned_carts']['notify_to_admin'] == 1);
 
-		if ($has_cart_recovered_to_seller_notification) {
+		if ($contacted && $has_cart_recovered_to_seller_notification) {
 			$this->send_woocommerce_order_alert($order_id, 'order.resumed_cart');
 		}
+
+		// TODO v2.8.1
+		// $this->send_woocommerce_order_alert($order_id, 'order.resumed_cart', [
+		// 	"is_active" => $contacted && $has_cart_recovered_to_seller_notification,
+		// 	"checkout_id" => $checkout_id
+		// ]);
 	}
 
 	/**
@@ -644,7 +652,7 @@ final class WpSpoki
 	 * @param $data
 	 * @return bool
 	 */
-	private function spoki_send($data, $topic): bool
+	public function spoki_send($data, $topic): bool
 	{
 		$request_params = array(
 			"headers" => array(

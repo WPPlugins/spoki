@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Spoki Abandoned Carts Db class.
  */
@@ -72,6 +73,7 @@ class Spoki_Abandoned_Carts_Db
 				order_status ENUM( 'normal','abandoned','completed','lost') DEFAULT 'normal',
 				unsubscribed  boolean DEFAULT 0,
 				contacted  boolean DEFAULT 0,
+				recontacted  boolean DEFAULT 0,
 				coupon_code VARCHAR(50),
 				time DATETIME DEFAULT NULL,
 				PRIMARY KEY  (`id`),
@@ -80,8 +82,14 @@ class Spoki_Abandoned_Carts_Db
 
 			include_once ABSPATH . 'wp-admin/includes/upgrade.php';
 			dbDelta($sql);
+		} else {
+			// add "recontacted" column for version <= 2.7.4
+			$check_column = (array)$wpdb->get_results("SELECT count(COLUMN_NAME) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME = '{$cart_abandonment_db}' AND COLUMN_NAME = 'recontacted'")[0];
+			$check_column = (int)array_shift($check_column);
+			if ($check_column == 0) {
+				$wpdb->query("ALTER TABLE $cart_abandonment_db ADD COLUMN `recontacted` boolean DEFAULT 0");
+			}
 		}
-
 	}
 
 	/**

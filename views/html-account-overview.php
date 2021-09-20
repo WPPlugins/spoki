@@ -285,6 +285,12 @@ if ($has_wc && $is_current_tab) :
 										<?php _e('Enable tracking', "spoki") ?>
                                     </button>
                                 </a>
+							<?php else: ?>
+                                <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts&section=resend">
+                                    <button type="button" class="button button-link mt-1">
+										<?php _e('Resend Notifications', "spoki") ?>
+                                    </button>
+                                </a>
 							<?php endif; ?>
                         </div>
                     </div>

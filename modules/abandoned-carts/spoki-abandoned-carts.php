@@ -216,7 +216,7 @@ class Spoki_Abandoned_Carts
 						$checkout_details,
 						array('session_id' => $session_id)
 					);
-					$this->webhook_abandonedCheckout_to_spoki($session_id, '');
+					$this->webhook_abandonedCheckout_to_spoki($session_id, '', false);
 				} else {
 
 					$checkout_details['session_id'] = sanitize_text_field($session_id);
@@ -228,7 +228,7 @@ class Spoki_Abandoned_Carts
 
 					// Storing session_id in WooCommerce session.
 					WC()->session->set('spoki_session_id', $session_id);
-					$this->webhook_abandonedCheckout_to_spoki($session_id, '');
+					$this->webhook_abandonedCheckout_to_spoki($session_id, '', true);
 				}
 			}
 
@@ -254,11 +254,9 @@ class Spoki_Abandoned_Carts
 			$captured_data = $this->get_checkout_details($session_id);
 			if ($captured_data) {
 				$captured_data->order_status = SPOKI_CART_COMPLETED_ORDER;
-				$this->webhook_abandonedCheckout_to_spoki($session_id, SPOKI_CART_COMPLETED_ORDER);
+				$this->webhook_abandonedCheckout_to_spoki($session_id, SPOKI_CART_COMPLETED_ORDER, false);
 
-				if ($captured_data->contacted == 1) {
-					Spoki()->send_woocommerce_abandoned_cart_recovered_alert($order_id);
-				}
+				Spoki()->send_woocommerce_abandoned_cart_recovered_alert($order_id, $session_id, $captured_data->contacted == 1);
 
 				global $wpdb;
 				$cart_abandonment_table = $wpdb->prefix . SPOKI_ABANDONMENT_TABLE;
@@ -325,6 +323,44 @@ class Spoki_Abandoned_Carts
 				);
 			}
 		}
+	}
+
+	public function spoki_resend_ca_notification($session_id): bool
+	{
+		global $wpdb;
+		$checkoutDetails = $this->get_checkout_details($session_id);
+		$other_fields = unserialize($checkoutDetails->other_fields);
+		$parts = explode(',', $other_fields['spoki_location']);
+
+		if (count($parts) > 1) {
+			$country = $parts[0];
+		} else {
+			$country = $parts[0];
+		}
+
+		$data = array(
+			'sessionId' => $checkoutDetails->session_id,
+			'email' => $checkoutDetails->email,
+			'phone' => sanitize_text_field($other_fields['spoki_phone_number']),
+			'country' => sanitize_text_field($country),
+			'name' => sanitize_text_field($other_fields['spoki_first_name']) . ' ' . sanitize_text_field($other_fields['spoki_last_name']),
+			'total' => $checkoutDetails->cart_total,
+			'status' => SPOKI_CART_ABANDONED_ORDER,
+			'checkoutUrl' => get_permalink($checkoutDetails->checkout_id) . '?session_id=' . $checkoutDetails->session_id,
+			'currency' => get_woocommerce_currency(),
+			'wordpressDomain' => get_home_url()
+		);
+
+		$recontacted = Spoki()->send_woocommerce_abandoned_cart_alert(array_merge($data, ["checkout_info" => $other_fields]));
+		if ($recontacted) {
+			$cart_abandonment_table = $wpdb->prefix . SPOKI_ABANDONMENT_TABLE;
+			$wpdb->update(
+				$cart_abandonment_table,
+				['recontacted' => 1],
+				array('session_id' => $checkoutDetails->session_id)
+			);
+		}
+		return $recontacted;
 	}
 
 	public function schedule_hook()
@@ -583,7 +619,7 @@ class Spoki_Abandoned_Carts
 		return $result;
 	}
 
-	public function webhook_abandonedCheckout_to_spoki($session_id, $order_status)
+	public function webhook_abandonedCheckout_to_spoki($session_id, $order_status, $is_create)
 	{
 		$checkoutDetails = $this->get_checkout_details($session_id);
 
@@ -624,8 +660,8 @@ class Spoki_Abandoned_Carts
 			'data_format' => 'body',
 		];
 
-		$response = wp_remote_post($url, $options);
-
+		wp_remote_post($url, $options);
+		// TODO v2.8.1 Spoki()->spoki_send($options, $is_create ? 'cart.created' : 'cart.updated');
 		return true;
 	}
 
@@ -774,5 +810,20 @@ class Spoki_Abandoned_Carts
 			ARRAY_A
 		);
 		return $attributable_revenue;
+	}
+
+	/**
+	 *  Get Recontactable carts.
+	 *
+	 * @param string $type abondened|completed.
+	 */
+	public function get_recontactable_carts()
+	{
+		global $wpdb;
+		$cart_abandonment_table = $wpdb->prefix . SPOKI_ABANDONMENT_TABLE;
+		$results = $wpdb->get_results(
+			$wpdb->prepare('SELECT * FROM `' . $cart_abandonment_table . '` WHERE `order_status` = %s AND `contacted` = 1 AND `recontacted` = 0 ORDER BY `time`', SPOKI_CART_ABANDONED_ORDER) // phpcs:ignore
+		);
+		return $results;
 	}
 }

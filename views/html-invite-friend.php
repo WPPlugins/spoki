@@ -44,7 +44,7 @@ if ($is_current_tab) : ?>
             window.open('https://api.whatsapp.com/send/?phone=447782375016&text=' + encodeURI('<?php _e("Hi Spoki, I invited a friend with the website follow: ", "spoki") ?>' + url))
         });
     </script>
-<?php elseif ($has_wc): ?>
+<?php elseif ($has_wc && $GLOBALS['current_tab'] == 'welcome'): ?>
     <div class="notice notifications-status-message bg-spoki-secondary" style="border-color: #b185e8">
         <p style="font-weight: normal"><?php _e("Earn 100＋ available contacts for FREE", "spoki") ?>:<a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=invite-a-friend"><?php _e("invite a friend", "spoki") ?></a></p>
     </div>
