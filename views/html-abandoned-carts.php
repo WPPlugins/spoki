@@ -114,13 +114,16 @@ $statistics = [
 			<?php _e('<b>Resend</b> the abandoned cart WhatsApp message <b>to those who have not converted</b> their cart yet.', "spoki") ?>
         </p>
 		<?php if ($has_abandoned_carts): ?>
-            <h3>
-				<?php _e('⚠️ <b>Attention!</b> You can contact a user <b>only once</b> after the first time.', "spoki") ?>
+            <h3 style="font-weight: normal">
+				<?php _e('⚠️ <b>Attention!</b> You can resend the abandoned cart notification <i>only once</i> to preserve the quality of your WhatsApp conversations and avoid massive SPAM.', "spoki") ?>
             </h3>
 			<?php
 			$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
 			$recontactable_carts = $spoki_abandoned_carts->get_recontactable_carts();
 			$total_revenue = 0;
+			Spoki()->fetch_account_info();
+			$available_coins = isset($this->options['account_info']['available_coins']) ? $this->options['account_info']['available_coins'] : 0;
+			$upgrade_url = Spoki()->get_plan_link(true);
 
 			foreach ($recontactable_carts as $cart) {
 				$checkout = $spoki_abandoned_carts->get_checkout_details($cart->session_id);
@@ -193,11 +196,21 @@ $statistics = [
 								?>
                             </h2>
                         </div>
-                        <a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=perform-resend&resend=<?php _e($stat["days"]) ?>">
-                            <button type="button" class="button button-primary" <?php if ($stat["count"] == 0) echo "disabled" ?>>
-								<?php _e('Resend Abandoned Cart Notification', "spoki") ?>
-                            </button>
-                        </a>
+                        <span class="d-flex align-items-center">
+                            <a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=perform-resend&resend=<?php _e($stat["days"]) ?>">
+                                <button type="button" class="button button-primary" <?php if ($stat["count"] == 0 || $available_coins < $stat["count"]) echo "disabled" ?>>
+                                    <?php _e('Resend Abandoned Cart Notification', "spoki") ?>
+                                </button>
+                            </a>
+                            <?php if ($available_coins < $stat["count"]): ?>
+                                <p style="margin: 0 1rem; color: red"><?php _e('You don\'t have enough available contacts.', "spoki") ?></p>
+                                <a href="<?php print($upgrade_url) ?>" target="_blank">
+                                    <button type="button" class="button button-primary bg-spoki" style="border: none;">
+                                        ⇡ <?php _e('Upgrade', "spoki") ?>
+                                    </button>
+                                </a>
+							<?php endif; ?>
+                        </span>
                     </div>
                     <div class="spoki-card-body d-flex flex-direction-xs-column">
                         <div class="spoki-statistic">
@@ -243,7 +256,7 @@ $statistics = [
             <h2>
 				<?php _e('Enable the Abandoned Cart Tracking before continue.', "spoki") ?>
                 <a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=settings">
-                    <?php _e('Abandoned Carts', "spoki") ?>
+					<?php _e('Abandoned Carts', "spoki") ?>
                 </a>
             </h2>
 		<?php endif; ?>

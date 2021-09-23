@@ -41,7 +41,8 @@ if ($is_current_tab) : ?>
                 alert('<?php _e("insert a valid url", "spoki") ?>');
                 return;
             }
-            window.open('https://api.whatsapp.com/send/?phone=447782375016&text=' + encodeURI('<?php _e("Hi Spoki, I invited a friend with the website follow: ", "spoki") ?>' + url))
+            const message = `<?php /* translators: %1$s: Domain.*/printf(__('Hi Spoki, my website is %1$s. I invited a friend with the website follow: ', "spoki"), get_bloginfo('url') ) ?>`.trim() + url;
+            window.open('https://api.whatsapp.com/send/?phone=447782375016&text=' + encodeURI(message))
         });
     </script>
 <?php elseif ($has_wc && $GLOBALS['current_tab'] == 'welcome'): ?>

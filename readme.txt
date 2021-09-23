@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 5.8.1
 Requires PHP: 7.2
-Stable tag: 2.8.0
+Stable tag: 2.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,6 +183,10 @@ If your customers click on the fixed chat button on your site, they will send a 
 18. Invite a friend (v2.7.4)
 
 == Changelog ==
+
+= 2.8.1 - 2021-09-23 =
+* Fixed "Resend "Abandoned Cart" if user have not enough contacts
+* Send own domain when invite a friend
 
 = 2.8.0 - 2021-09-20 =
 * Resend "Abandoned Cart" notifications to already contacted users
