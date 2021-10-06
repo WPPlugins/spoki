@@ -43,6 +43,10 @@
     align-items: center;
 }
 
+.align-items-baseline {
+    align-items: baseline;
+}
+
 .spoki-admin .title {
     display: flex;
     align-items: center;

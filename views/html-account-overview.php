@@ -5,31 +5,35 @@ $has_elementor = spoki_has_elementor();
 
 /** Spoki Account Overview */
 if ($has_wc && $is_current_tab) :
-	Spoki()->fetch_account_info();
+	$account_info = Spoki()->fetch_account_info();
 	$is_free = (!isset($this->options['account_info']['plan']['slug']) || $this->options['account_info']['plan']['slug'] == 'flex-10');
-	$plan_start = isset($this->options['account_info']['plan']['start_datetime']) ? (new DateTime($this->options['account_info']['plan']['start_datetime']))->format('d/m/Y') : null;
-	$plan_end = isset($this->options['account_info']['plan']['end_datetime']) ? (new DateTime($this->options['account_info']['plan']['end_datetime']))->format('d/m/Y') : null;
-	$available_coins = isset($this->options['account_info']['available_coins']) ? $this->options['account_info']['available_coins'] : 0;
+	$plan_start = isset($this->options['account_info']['plan']['start_datetime']) ? (new DateTime($account_info['plan']['start_datetime']))->format('d/m/Y') : null;
+	$plan_end = isset($account_info['plan']['end_datetime']) ? (new DateTime($account_info['plan']['end_datetime']))->format('d/m/Y') : null;
+	$available_coins = $account_info['available_coins'] ?? 0;
 	$coins_status = $available_coins < 3 ? 'expired' : ($available_coins < 6 ? 'expiring' : 'ok');
 	$upgrade_url = Spoki()->get_plan_link(true);
+	$is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pro'] == true;
+	$is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_info['plan']['is_credit_based'] == true;
 
-	if (isset($available_coins) && $coins_status != 'ok') { ?>
+	if (!$is_credit_based && isset($available_coins) && $coins_status != 'ok') { ?>
         <div class="notice notice-<?php echo $coins_status == 'expiring' ? 'warning' : 'error' ?>">
             <p>
 				<?php $available_coins > 0 ?
 					_e('<b>Your available contacts are expiring!</b>', "spoki") :
 					_e('<b>Your available contacts are expired!</b>', "spoki")
 				?>
-                <a href="<?php print($upgrade_url) ?>" target="_blank">
-                    <button type="button" class="button button-primary bg-spoki" style="border: none;">
-                        ⇡ <?php _e('Upgrade', "spoki") ?>
-                    </button>
-                </a>
+				<?php if (!$is_pro): ?>
+                    <a href="<?php print($upgrade_url) ?>" target="_blank">
+                        <button type="button" class="button button-primary bg-spoki" style="border: none;">
+                            ⇡ <?php _e('Upgrade', "spoki") ?>
+                        </button>
+                    </a>
+				<?php endif; ?>
             </p>
         </div>
 	<?php }
 
-	if (isset($this->options['account_info'])) :
+	if (isset($account_info)) :
 		$has_notifications = Spoki()->shop['has_notifications'];
 		$has_order_created_to_seller_notification = Spoki()->shop['has_order_created_to_seller_notification'];
 		$has_leave_review_notification = Spoki()->shop['has_leave_review_notification'];
@@ -148,8 +152,9 @@ if ($has_wc && $is_current_tab) :
             </script>
 
 
-            <!-- Contacts Overview -->
-            <div class="spoki-account-overview spoki-card">
+            <?php if (!$is_credit_based): ?>
+                <!-- Contacts Overview -->
+                <div class="spoki-account-overview spoki-card">
                 <div class="spoki-card-header header">
                     <div class="d-flex align-items-center">
 
@@ -157,11 +162,13 @@ if ($has_wc && $is_current_tab) :
 							<?php _e("Contacts overview", "spoki") ?>
                         </h2>
                     </div>
-                    <a href="<?php print($upgrade_url) ?>" target="_blank">
-                        <button type="button" class="button button-primary bg-spoki" style="border: none">
-                            ⇡ <?php _e('Upgrade', "spoki") ?>
-                        </button>
-                    </a>
+					<?php if (!$is_pro): ?>
+                        <a href="<?php print($upgrade_url) ?>" target="_blank">
+                            <button type="button" class="button button-primary bg-spoki" style="border: none">
+                                ⇡ <?php _e('Upgrade', "spoki") ?>
+                            </button>
+                        </a>
+					<?php endif; ?>
                 </div>
                 <div class="body spoki-card-body">
                     <div class="spoki-statistic">
@@ -182,18 +189,20 @@ if ($has_wc && $is_current_tab) :
 										_e('<b>Your available contacts are expiring!</b>', "spoki") :
 										_e('<b>Your available contacts are expired!</b>', "spoki")
 									?>
-                                    <a href="<?php print($upgrade_url) ?>" target="_blank">
-                                        <button type="button" class="button button-primary bg-spoki" style="border: none;">
-                                            ⇡ <?php _e('Upgrade', "spoki") ?>
-                                        </button>
-                                    </a>
+									<?php if (!$is_pro): ?>
+                                        <a href="<?php print($upgrade_url) ?>" target="_blank">
+                                            <button type="button" class="button button-primary bg-spoki" style="border: none;">
+                                                ⇡ <?php _e('Upgrade', "spoki") ?>
+                                            </button>
+                                        </a>
+									<?php endif; ?>
                                 </p>
 							<?php endif ?>
                         </div>
                     </div>
                     <div class="spoki-statistic">
                         <span class="coins">
-                            <?php echo $this->options['account_info']['active_contacts'] ?>
+                            <?php echo $account_info['active_contacts'] ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Active contacts", "spoki") ?></h3>
@@ -209,14 +218,14 @@ if ($has_wc && $is_current_tab) :
                 <div class="footer spoki-card-footer">
                     <span>
                         <?php
-						if (isset($this->options['account_info']['plan'])) {
-							$price = ($this->options['account_info']['plan']['standard_amount'] != $this->options['account_info']['plan']['amount']) ?
-								'<del aria-hidden="true">' . wc_price($this->options['account_info']['plan']['standard_amount'] / 100, ['currency' => 'EUR']) . '</del> <ins>' . wc_price($this->options['account_info']['plan']['amount'] / 100, ['currency' => 'EUR']) . '</ins>' :
-								wc_price($this->options['account_info']['plan']['amount'] / 100, ['currency' => 'EUR']);
+						if (isset($account_info['plan'])) {
+							$price = ($account_info['plan']['standard_amount'] != $account_info['plan']['amount']) ?
+								'<del aria-hidden="true">' . wc_price($account_info['plan']['standard_amount'] / 100, ['currency' => 'EUR']) . '</del> <ins>' . wc_price($account_info['plan']['amount'] / 100, ['currency' => 'EUR']) . '</ins>' :
+								wc_price($account_info['plan']['amount'] / 100, ['currency' => 'EUR']);
 							/* translators: %1$s: Plan name. */
 							/* translators: %2$s: Renew date. */
 							/* translators: %3$s: Plane price. */
-							printf(__('Your plan <i>"%1$s"</i> will automatically renew the <i>%2$s</i> for the price of <b>%3$s</b>.', "spoki"), $this->options['account_info']['plan']['name'], $plan_end ? $plan_end : '--', $price);
+							printf(__('Your plan <i>"%1$s"</i> will automatically renew the <i>%2$s</i> for the price of <b>%3$s</b>.', "spoki"), $account_info['plan']['name'], $plan_end ? $plan_end : '--', $price);
 						} ?>
                     </span>
                     <p class="note">
@@ -226,16 +235,19 @@ if ($has_wc && $is_current_tab) :
                     </p>
                 </div>
             </div>
+            <?php endif; ?>
 
             <!-- Abandoned Carts Overview -->
 			<?php
 			$conversion_rate = 0;
 			$abandoned_report = ["no_of_orders" => 0, "revenue" => 0];
 			$recovered_report = ["no_of_orders" => 0, "revenue" => 0];
+			$recontacted_recovered_report = ["no_of_orders" => 0, "revenue" => 0];
 			if ($has_abandoned_carts) {
 				$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
 				$abandoned_report = $spoki_abandoned_carts->get_report_by_type(SPOKI_CART_ABANDONED_ORDER);
 				$recovered_report = $spoki_abandoned_carts->get_report_by_type(SPOKI_CART_COMPLETED_ORDER);
+				$recontacted_recovered_report = $spoki_abandoned_carts->get_recontacted_recovered_report();
 				$conversion_rate = 0;
 				$total_orders = ($recovered_report['no_of_orders'] + $abandoned_report['no_of_orders']);
 				if ($total_orders) {
@@ -314,13 +326,31 @@ if ($has_wc && $is_current_tab) :
 							<?php endif; ?>
                         </div>
                     </div>
-                    <div class="spoki-statistic">
+                    <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
+                        <span class="coins">
+                            <?php echo $recontacted_recovered_report['no_of_orders'] ?>
+                        </span>
+                        <div>
+                            <h3 class="label"><?php _e("Recontacted and recovered", "spoki") ?></h3>
+                            <p class="subtitle">
+                                <small>
+									<?php _e("Total recontacted and recovered carts", "spoki") ?>.
+                                </small>
+                            </p>
+							<?php if (!$has_abandoned_carts): ?>
+                                <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts">
+                                    <button type="button" class="button button-link">
+										<?php _e('Enable tracking', "spoki") ?>
+                                    </button>
+                                </a>
+							<?php endif; ?>
+                        </div>
                     </div>
                 </div>
                 <div class="spoki-card-body d-flex flex-direction-xs-column">
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
                         <span class="coins small">
-                            <?php echo esc_attr(get_woocommerce_currency_symbol()) . esc_attr(number_format_i18n($abandoned_report['revenue'], 2)); ?>
+                            &euro;<?php echo esc_attr(number_format_i18n($abandoned_report['revenue'], 2)); ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Recoverable Revenue", "spoki") ?></h3>
@@ -340,7 +370,7 @@ if ($has_wc && $is_current_tab) :
                     </div>
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
                         <span class="coins small">
-                            <?php echo esc_attr(get_woocommerce_currency_symbol()) . esc_attr(number_format_i18n($recovered_report['revenue'], 2)); ?>
+                            &euro;<?php echo esc_attr(number_format_i18n($recovered_report['revenue'], 2)); ?>
                         </span>
                         <div>
                             <h3 class="label"><?php _e("Recovered Revenue", "spoki") ?></h3>
@@ -360,13 +390,13 @@ if ($has_wc && $is_current_tab) :
                     </div>
                     <div class="spoki-statistic <?php if (!$has_abandoned_carts) echo 'disabled' ?>">
                         <span class="coins small">
-                            <?php echo esc_attr($conversion_rate) . '%'; ?>
+                            &euro;<?php echo esc_attr(number_format_i18n($recontacted_recovered_report['revenue'], 2)); ?>
                         </span>
                         <div>
-                            <h3 class="label"><?php _e("Recovery Rate", "spoki") ?></h3>
+                            <h3 class="label"><?php _e("Recontacted and recovered Revenue", "spoki") ?></h3>
                             <p class="subtitle">
                                 <small>
-									<?php _e("Total recovery rate", "spoki") ?>.
+									<?php _e("Total recontacted and recovered revenue", "spoki") ?>.
                                 </small>
                             </p>
 							<?php if (!$has_abandoned_carts): ?>
@@ -378,10 +408,38 @@ if ($has_wc && $is_current_tab) :
 							<?php endif; ?>
                         </div>
                     </div>
+                    <!--                    <div class="spoki-statistic --><?php //if (!$has_abandoned_carts) echo 'disabled'
+					?><!--">-->
+                    <!--                        <span class="coins small">-->
+                    <!--                            --><?php //echo esc_attr($conversion_rate) . '%';
+					?>
+                    <!--                        </span>-->
+                    <!--                        <div>-->
+                    <!--                            <h3 class="label">--><?php //_e("Recovery Rate", "spoki")
+					?><!--</h3>-->
+                    <!--                            <p class="subtitle">-->
+                    <!--                                <small>-->
+                    <!--									--><?php //_e("Total recovery rate", "spoki")
+					?><!--.-->
+                    <!--                                </small>-->
+                    <!--                            </p>-->
+                    <!--							--><?php //if (!$has_abandoned_carts):
+					?>
+                    <!--                                <a href="?page=--><?php //echo urlencode(SPOKI_PLUGIN_NAME)
+					?><!--&tab=abandoned-carts">-->
+                    <!--                                    <button type="button" class="button button-link">-->
+                    <!--										--><?php //_e('Enable tracking', "spoki")
+					?>
+                    <!--                                    </button>-->
+                    <!--                                </a>-->
+                    <!--							--><?php //endif;
+					?>
+                    <!--                        </div>-->
+                    <!--                    </div>-->
                 </div>
             </div>
 
-			<?php if (isset($this->options['account_info']['statistics']['notifications'])) : ?>
+			<?php if (isset($account_info['statistics']['notifications'])) : ?>
                 <!-- Customer Notifications Overview -->
                 <div class="spoki-card">
                     <div class="spoki-card-header">
@@ -406,7 +464,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body d-flex flex-direction-xs-column">
                         <div class="spoki-statistic <?php if (!$has_leave_review_notification) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['notifications']['leave_review'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['notifications']['leave_review'] ?? '0' ?>
                             </span>
                             <div>
                                 <h3 class="label">
@@ -427,7 +485,7 @@ if ($has_wc && $is_current_tab) :
                         </div>
                         <div class="spoki-statistic <?php if (!$has_order_status_notifications) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['notifications']['order_status'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['notifications']['order_status'] ?? '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Order status", "spoki") ?></h3>
@@ -446,7 +504,7 @@ if ($has_wc && $is_current_tab) :
                         </div>
                         <div class="spoki-statistic <?php if (!$has_order_note_added_notification) echo 'disabled' ?>">
                                 <span class="coins">
-                                    <?php echo $this->options['account_info']['statistics']['notifications']['tracking_info'] ?? '0' ?>
+                                    <?php echo $account_info['statistics']['notifications']['tracking_info'] ?? '0' ?>
                                 </span>
                             <div>
                                 <h3 class="label"><?php _e("Tracking number added", "spoki") ?></h3>
@@ -491,7 +549,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body d-flex flex-direction-xs-column">
                         <div class="spoki-statistic <?php if (!$has_order_created_to_seller_notification) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['notifications']['order_created_to_seller'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['notifications']['order_created_to_seller'] ?? '0' ?>
                             </span>
                             <div>
                                 <h3 class="label">
@@ -542,7 +600,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic <?php if (!$has_fixed_support_button) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['widget_fixed'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['widget_fixed'] ?? '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -580,7 +638,7 @@ if ($has_wc && $is_current_tab) :
                         <div class="spoki-card-body">
                             <div class="spoki-statistic">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['widget_elementor'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['widget_elementor'] ?? '0' ?>
                             </span>
                                 <div>
                                     <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -611,7 +669,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['widget_shortcode'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['widget_shortcode'] ?? '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -651,7 +709,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic <?php if (!$has_product_item_listing_button) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['widget_woo_shop'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['widget_woo_shop'] ?? '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -696,7 +754,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic <?php if (!$has_single_product_button) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['widget_woo_item'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['widget_woo_item'] ?? '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -741,7 +799,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic <?php if (!$has_cart_button) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $this->options['account_info']['statistics']['widget_woo_cart'] ?? '0' ?>
+                                <?php echo $account_info['statistics']['widget_woo_cart'] ?? '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>

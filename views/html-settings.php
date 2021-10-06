@@ -4,14 +4,16 @@ $is_current_tab = $GLOBALS['current_tab'] == 'settings';
 $has_valid_secret = isset($this->options['secret_status']['code']) && $this->options['secret_status']['code'] == 200;
 $has_key = (isset($this->options['secret']) && trim($this->options['secret']) != '') || (isset($this->options['delivery_url']) && trim($this->options['delivery_url']) != '');
 $has_spoki_keys = (isset($this->options['secret']) && trim($this->options['secret']) != '') && (isset($this->options['delivery_url']) && trim($this->options['delivery_url']) != '');
+$account_info = $this->options['account_info'] ?? null;
 
 if ($is_current_tab) {
 	Spoki()->check_secret_status();
 
-	if ($has_wc && $has_spoki_keys && !isset($this->options['account_info']['plan']['name'])) {
-		Spoki()->fetch_account_info();
+	if ($has_wc && $has_spoki_keys && !isset($account_info['plan']['name'])) {
+		$account_info = Spoki()->fetch_account_info();
 	}
 }
+$is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pro'] == true;
 
 if ($has_wc && $has_key && !$has_valid_secret) { ?>
     <div class="notice notice-error">
@@ -152,9 +154,11 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
             <td>
                 <p>
 					<?php
-					if ($has_spoki_keys && isset($this->options['account_info']['plan']['name'])) {
-						echo "<b>" . $this->options['account_info']['plan']['name'] . "</b> ";
-						echo "<a href='" . $this->options['account_info']['upgrade_url'] . "' target='_blank'><button type='button' class='button button-primary bg-spoki' style='border: none;'>" . __('Change plan', "spoki") . "</button></a>";
+					if ($has_spoki_keys && isset($account_info['plan']['name'])) {
+						echo "<b>" . $account_info['plan']['name'] . "</b> ";
+						if (!$is_pro) {
+							echo "<a href='" . $account_info['upgrade_url'] . "' target='_blank'><button type='button' class='button button-primary bg-spoki' style='border: none;'>" . __('Change plan', "spoki") . "</button></a>";
+                        }
 					} else {
 						_e('There is no associated Spoki plan.<br/>If you already have a Spoki account insert your Spoki keys below, if not', "spoki");
 						echo " <a href='" . Spoki()->get_plan_link(false) . "' target='_blank'>" . __('enable Spoki Free', "spoki") . "</a>.";

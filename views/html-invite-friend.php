@@ -1,6 +1,8 @@
 <?php
 $has_wc = spoki_has_woocommerce();
 $is_current_tab = $GLOBALS['current_tab'] == 'invite-a-friend';
+$account_info = $this->options['account_info'] ?? null;
+$is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_info['plan']['is_credit_based'] == true;
 
 if ($is_current_tab) : ?>
     <h2>
@@ -45,7 +47,7 @@ if ($is_current_tab) : ?>
             window.open('https://api.whatsapp.com/send/?phone=447782375016&text=' + encodeURI(message))
         });
     </script>
-<?php elseif ($has_wc && $GLOBALS['current_tab'] == 'welcome'): ?>
+<?php elseif ($has_wc && !$is_credit_based && $GLOBALS['current_tab'] == 'welcome'): ?>
     <div class="notice notifications-status-message bg-spoki-secondary" style="border-color: #b185e8">
         <p style="font-weight: normal"><?php _e("Earn 100＋ available contacts for FREE", "spoki") ?>:<a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=invite-a-friend"><?php _e("invite a friend", "spoki") ?></a></p>
     </div>

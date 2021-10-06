@@ -1,18 +1,24 @@
 <?php
+$account_info = $this->options['account_info'] ?? null;
 $has_wc = spoki_has_woocommerce();
 $is_current_tab = $GLOBALS['current_tab'] == 'abandoned-carts';
-$is_pro = isset($this->options['account_info']['plan']['slug']) && strpos($this->options['account_info']['plan']['slug'], 'pro') !== false;
 $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
 $sections = ['settings', 'resend', 'perform-resend'];
 $current_section = isset($_GET['section']) && in_array($_GET['section'], $sections) ? $_GET['section'] : $sections[0];
 $resend_days = isset($_GET['resend']) ? intval($_GET['resend']) : null;
 
 $statistics = [
-	["days" => 30, "count" => 0, "revenue" => 0],
-	["days" => 10, "count" => 0, "revenue" => 0],
-	["days" => 5, "count" => 0, "revenue" => 0],
-	["days" => 0, "count" => 0, "revenue" => 0],
+	["days" => 60, "less_than" => null, "count" => 0, "revenue" => 0, "order" => 4],
+	["days" => 30, "less_than" => 60, "count" => 0, "revenue" => 0, "order" => 3],
+	["days" => 10, "less_than" => 30, "count" => 0, "revenue" => 0, "order" => 2],
+	["days" => 5, "less_than" => 10, "count" => 0, "revenue" => 0, "order" => 1],
+	["days" => 0, "less_than" => null, "count" => 0, "revenue" => 0, "order" => 0],
 ];
+
+if ($is_current_tab) {
+	$account_info = Spoki()->fetch_account_info();
+}
+$is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pro'] == true;
 
 ?>
 
@@ -49,8 +55,26 @@ $statistics = [
                                value="1" <?php if (isset($this->options['abandoned_carts']['enable_tracking'])) echo checked(1, $this->options['abandoned_carts']['enable_tracking'], false) ?>>
 
                         <label for="enable_tracking"><?php _e('Start capturing abandoned carts', "spoki") ?></label>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="<?php echo SPOKI_OPTIONS ?>[abandoned_carts][waiting_minutes]">
+							<?php _e('Trigger After', "spoki") ?>
+                        </label>
+                    </th>
+                    <td>
+                        <select id="<?php echo SPOKI_OPTIONS ?>[abandoned_carts][waiting_minutes]" name="<?php echo SPOKI_OPTIONS ?>[abandoned_carts][waiting_minutes]" class="regular-text">
+							<?php $current = $this->options['abandoned_carts']['waiting_minutes'] ?? 15;
+							foreach ([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60] as $minutes): ?>
+                                <option value="<?php _e($minutes) ?>" <?php echo ($current == $minutes) ? 'selected' : '' ?>>
+									<?php _e($minutes) ?><?php _e('minutes', "spoki") ?>
+                                </option>
+							<?php endforeach; ?>
+                        </select>
+                        <label for="enable_tracking"></label>
                         <p class="description">
-                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('Cart will be considered abandoned if order is not completed in <b>15 minutes</b>', "spoki") ?>
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('The cart will be considered abandoned if the order is not completed within the selected time.', "spoki") ?>
                         </p>
                     </td>
                 </tr>
@@ -121,8 +145,8 @@ $statistics = [
 			$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
 			$recontactable_carts = $spoki_abandoned_carts->get_recontactable_carts();
 			$total_revenue = 0;
-			Spoki()->fetch_account_info();
-			$available_coins = isset($this->options['account_info']['available_coins']) ? $this->options['account_info']['available_coins'] : 0;
+			$account_info = Spoki()->fetch_account_info();
+			$available_coins = $account_info['available_coins'] ?? 0;
 			$upgrade_url = Spoki()->get_plan_link(true);
 
 			foreach ($recontactable_carts as $cart) {
@@ -168,7 +192,7 @@ $statistics = [
                     </div>
                     <div class="spoki-statistic">
                             <span class="coins small">
-                                <?php echo esc_attr(get_woocommerce_currency_symbol()) . esc_attr(number_format_i18n($total_revenue, 2)); ?>
+                                &euro;<?php echo esc_attr(number_format_i18n($total_revenue, 2)); ?>
                             </span>
                         <div>
                             <h3 class="label"><?php _e("Total Revenue", "spoki") ?></h3>
@@ -181,22 +205,32 @@ $statistics = [
                     </div>
                 </div>
             </div>
-			<?php foreach ($statistics as $stat): ?>
-                <div class="spoki-card">
-                    <div class="spoki-card-header">
-                        <div class="d-flex align-items-center">
-                            <h2 class="title">
+            <div class="d-flex flex-direction-column">
+				<?php foreach ($statistics as $stat): ?>
+                    <div class="spoki-card" style="order: <?php _e($stat["order"]) ?>">
+                        <div class="spoki-card-header">
+                            <div class="d-flex align-items-baseline">
+                                <h2 class="title">
+									<?php
+									if ($stat["days"] == 0) {
+										_e("Less then 5 days ago", "spoki");
+									} else {
+										/* translators: %1$s: Count. */
+										printf(__('%1$s+ days ago', "spoki"), $stat["days"]);
+									}
+									?>
+                                </h2>
+
 								<?php
-								if ($stat["days"] == 0) {
-									_e("Less then 5 days ago", "spoki");
-								} else {
-									/* translators: %1$s: Count. */
-									printf(__('%1$s+ days ago', "spoki"), $stat["days"]);
+								if ($stat["less_than"]) {
+									echo "<small style='margin-left: 5px'>(";
+									/* translators: %1$s: LessThan. */
+									printf(__('less than %1$s days ago', "spoki"), $stat["less_than"]);
+									echo ")</small>";
 								}
 								?>
-                            </h2>
-                        </div>
-                        <span class="d-flex align-items-center">
+                            </div>
+                            <span class="d-flex align-items-center">
                             <a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=perform-resend&resend=<?php _e($stat["days"]) ?>">
                                 <button type="button" class="button button-primary" <?php if ($stat["count"] == 0 || $available_coins < $stat["count"]) echo "disabled" ?>>
                                     <?php _e('Resend Abandoned Cart Notification', "spoki") ?>
@@ -204,54 +238,57 @@ $statistics = [
                             </a>
                             <?php if ($available_coins < $stat["count"]): ?>
                                 <p style="margin: 0 1rem; color: red"><?php _e('You don\'t have enough available contacts.', "spoki") ?></p>
-                                <a href="<?php print($upgrade_url) ?>" target="_blank">
-                                    <button type="button" class="button button-primary bg-spoki" style="border: none;">
-                                        ⇡ <?php _e('Upgrade', "spoki") ?>
-                                    </button>
-                                </a>
+                                <?php if (!$is_pro): ?>
+                                    <a href="<?php print($upgrade_url) ?>" target="_blank">
+                                        <button type="button" class="button button-primary bg-spoki" style="border: none;">
+                                            ⇡ <?php _e('Upgrade', "spoki") ?>
+                                        </button>
+                                    </a>
+								<?php endif; ?>
 							<?php endif; ?>
                         </span>
-                    </div>
-                    <div class="spoki-card-body d-flex flex-direction-xs-column">
-                        <div class="spoki-statistic">
+                        </div>
+                        <div class="spoki-card-body d-flex flex-direction-xs-column">
+                            <div class="spoki-statistic">
                                 <span class="coins">
                                     <?php echo $stat["count"] ?>
                                 </span>
-                            <div>
-                                <h3 class="label"><?php _e("Count", "spoki") ?></h3>
-                                <p class="subtitle">
-                                    <small>
-										<?php
-										/* translators: %1$s: Count. */
-										printf(__('Count of carts abandoned for more than %1$s days that you can contact again.', "spoki"), $stat["days"])
-										?>
-                                    </small>
-                                </p>
-                            </div>
-                        </div>
-                        <div class="spoki-statistic">
-                                <span class="coins small">
-                                    <?php echo esc_attr(get_woocommerce_currency_symbol()) . esc_attr(number_format_i18n($stat['revenue'], 2)); ?>
-                                </span>
-                            <div>
-                                <h3 class="label"><?php _e("Revenue", "spoki") ?></h3>
-                                <p class="subtitle">
-                                    <small>
-										<?php
-										if ($stat["days"] == 0) {
-											_e("Revenue of carts abandoned for less than 5 days that you can recontact.", "spoki");
-										} else {
+                                <div>
+                                    <h3 class="label"><?php _e("Count", "spoki") ?></h3>
+                                    <p class="subtitle">
+                                        <small>
+											<?php
 											/* translators: %1$s: Count. */
-											printf(__('Revenue of carts abandoned for more than %1$s days that you can recontact.', "spoki"), $stat["days"]);
-										}
-										?>
-                                    </small>
-                                </p>
+											printf(__('Count of carts abandoned for more than %1$s days that you can contact again.', "spoki"), $stat["days"])
+											?>
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="spoki-statistic">
+                                <span class="coins small">
+                                    &euro;<?php echo esc_attr(number_format_i18n($stat['revenue'], 2)); ?>
+                                </span>
+                                <div>
+                                    <h3 class="label"><?php _e("Revenue", "spoki") ?></h3>
+                                    <p class="subtitle">
+                                        <small>
+											<?php
+											if ($stat["days"] == 0) {
+												_e("Revenue of carts abandoned for less than 5 days that you can recontact.", "spoki");
+											} else {
+												/* translators: %1$s: Count. */
+												printf(__('Revenue of carts abandoned for more than %1$s days that you can recontact.', "spoki"), $stat["days"]);
+											}
+											?>
+                                        </small>
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-			<?php endforeach; ?>
+				<?php endforeach; ?>
+            </div>
 		<?php else: ?>
             <h2>
 				<?php _e('Enable the Abandoned Cart Tracking before continue.', "spoki") ?>
@@ -264,19 +301,9 @@ $statistics = [
 
     <!-- Perform Resend Section -->
 	<?php if ($is_current_tab && $current_section == 'perform-resend'): ?>
-        <h2>
-			<?php _e('Resending Abandoned Cart Notifications...', "spoki") ?>
-        </h2>
-        <p class="description">
-			<?php
-			/* translators: %1$s: Count */
-			printf(__('Spoki is sending the Abandoned cart notifications to %1$s users...', "spoki"), $resend_days);
-			?>
-        </p>
-        <h4>
-			<?php _e("Please don't close the page before the process finish.", "spoki") ?>
-        </h4>
 		<?php
+		$available_coins = $account_info['available_coins'] ?? 0;
+		$upgrade_url = Spoki()->get_plan_link(true);
 		$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
 		$recontactable_carts = $spoki_abandoned_carts->get_recontactable_carts();
 		$session_ids = [];
@@ -302,31 +329,50 @@ $statistics = [
 			}
 		}
 		?>
+        <h2>
+			<?php _e('Resending Abandoned Cart Notifications...', "spoki") ?>
+        </h2>
         <p>
 			<?php
 			/* translators: %1$s: Count */
 			printf(__('Total users to contact: %1$s', "spoki"), count($session_ids));
 			?>
         </p>
-		<?php if (count($session_ids) > 0): ?>
-            <table class="form-table">
-                <tr>
-                    <th>#</th>
-                    <th><?php _e("Recontanted Status") ?></th>
-                </tr>
-				<?php
-				$i = 1;
-				foreach ($session_ids as $session_id):
-					?>
+		<?php if ($available_coins < count($session_ids)): ?>
+            <div class="d-flex">
+                <p style="margin: 0 1rem; color: red"><?php _e('You don\'t have enough available contacts.', "spoki") ?></p>
+				<?php if (!$is_pro): ?>
+                    <a href="<?php print($upgrade_url) ?>" target="_blank">
+                        <button type="button" class="button button-primary bg-spoki" style="border: none;">
+                            ⇡ <?php _e('Upgrade', "spoki") ?>
+                        </button>
+                    </a>
+				<?php endif; ?>
+            </div>
+		<?php else: ?>
+			<?php if (count($session_ids) > 0): ?>
+                <h4>
+					<?php _e("Please don't close the page before the process finish.", "spoki") ?>
+                </h4>
+                <table class="form-table">
                     <tr>
-                        <td>#<?php _e($i) ?></td>
-                        <td><?php echo $spoki_abandoned_carts->spoki_resend_ca_notification($session_id) ? '✅' : '❌' ?></td>
+                        <th>#</th>
+                        <th><?php _e("Recontanted Status") ?></th>
                     </tr>
 					<?php
-					$i++;
-				endforeach;
-				?>
-            </table>
+					$i = 1;
+					foreach ($session_ids as $session_id):
+						?>
+                        <tr>
+                            <td>#<?php _e($i) ?></td>
+                            <td><?php echo $spoki_abandoned_carts->spoki_resend_ca_notification($session_id) ? '✅' : '❌' ?></td>
+                        </tr>
+						<?php
+						$i++;
+					endforeach;
+					?>
+                </table>
+			<?php endif; ?>
 		<?php endif; ?>
         <a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=resend">
             <button type="button" class="button button-primary">
