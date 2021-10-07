@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 5.8.1
 Requires PHP: 7.2
-Stable tag: 2.8.2
+Stable tag: 2.8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,25 +167,28 @@ If your customers click on the fixed chat button on your site, they will send a 
 2. WhatsApp buttons | Website Shop Page
 3. WhatsApp button | Website Product Page
 4. WhatsApp button | Website Cart Page
-5. Statistics (v2.8.2)
-6. Floating Button (v2.8.2)
-7. Shortcode Button (v2.8.2)
-8. Customer Notifications (v2.8.2)
-9. Abandoned Carts Settings (v2.8.2)
-10. Resend Abandoned Carts (v2.8.2)
-11. Seller Notifications (v2.8.2)
-12. Shop Page (v2.8.2)
-13. Product Page (v2.8.2)
-14. Cart Page (v2.8.2)
-15. QR Code (v2.8.2)
-16. Elementor (v2.8.2)
-17. Settings (v2.8.2)
-18. Send From Your Number (v2.8.2)
-19. Invite a friend (v2.8.2)
+5. Statistics (v2.8.3)
+6. Floating Button (v2.8.3)
+7. Shortcode Button (v2.8.3)
+8. Customer Notifications (v2.8.3)
+9. Abandoned Carts Settings (v2.8.3)
+10. Resend Abandoned Carts (v2.8.3)
+11. Seller Notifications (v2.8.3)
+12. Shop Page (v2.8.3)
+13. Product Page (v2.8.3)
+14. Cart Page (v2.8.3)
+15. QR Code (v2.8.3)
+16. Elementor (v2.8.3)
+17. Settings (v2.8.3)
+18. Send From Your Number (v2.8.3)
+19. Invite a friend (v2.8.3)
 
 == Changelog ==
 
-= 2.8.2 - 2021-09-30 =
+= 2.8.3 - 2021-10-07 =
+* Hotfix: improved performance
+
+= 2.8.2 - 2021-10-06 =
 * Select the Trigger Time for Abandoned Cart Notification
 * Recontacted and recovered statistics
 * Added "60+ days ago" slot to recontact abandoned carts
