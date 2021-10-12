@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 5.8.1
 Requires PHP: 7.2
-Stable tag: 2.8.3
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,23 +167,29 @@ If your customers click on the fixed chat button on your site, they will send a 
 2. WhatsApp buttons | Website Shop Page
 3. WhatsApp button | Website Product Page
 4. WhatsApp button | Website Cart Page
-5. Statistics (v2.8.3)
-6. Floating Button (v2.8.3)
-7. Shortcode Button (v2.8.3)
-8. Customer Notifications (v2.8.3)
-9. Abandoned Carts Settings (v2.8.3)
-10. Resend Abandoned Carts (v2.8.3)
-11. Seller Notifications (v2.8.3)
-12. Shop Page (v2.8.3)
-13. Product Page (v2.8.3)
-14. Cart Page (v2.8.3)
-15. QR Code (v2.8.3)
-16. Elementor (v2.8.3)
-17. Settings (v2.8.3)
-18. Send From Your Number (v2.8.3)
-19. Invite a friend (v2.8.3)
+5. Statistics
+6. Floating Button
+7. Shortcode Button
+8. Customer Notifications
+9. Abandoned Carts Settings
+10. Resend Abandoned Carts
+11. Seller Notifications
+12. Shop Page
+13. Product Page
+14. Cart Page
+15. QR Code
+16. Elementor
+17. Settings
+18. Send From Your Number
+19. Invite a friend
 
 == Changelog ==
+
+= 2.9.0 - 2021-10-12 =
+* Customize buttons Padding
+* Put store currency in the message of product & checkout buttons
+* Customize shortcode buttons with custom css, id & class
+* Minor fixes to prevent null pointers
 
 = 2.8.3 - 2021-10-07 =
 * Hotfix: improved performance

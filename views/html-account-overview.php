@@ -464,7 +464,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body d-flex flex-direction-xs-column">
                         <div class="spoki-statistic <?php if (!$has_leave_review_notification) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['notifications']['leave_review'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['notifications']['leave_review']) ? $account_info['statistics']['notifications']['leave_review'] : '0' ?>
                             </span>
                             <div>
                                 <h3 class="label">
@@ -485,7 +485,7 @@ if ($has_wc && $is_current_tab) :
                         </div>
                         <div class="spoki-statistic <?php if (!$has_order_status_notifications) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['notifications']['order_status'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['notifications']['order_status']) ? $account_info['statistics']['notifications']['order_status'] : '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Order status", "spoki") ?></h3>
@@ -504,7 +504,7 @@ if ($has_wc && $is_current_tab) :
                         </div>
                         <div class="spoki-statistic <?php if (!$has_order_note_added_notification) echo 'disabled' ?>">
                                 <span class="coins">
-                                    <?php echo $account_info['statistics']['notifications']['tracking_info'] ?? '0' ?>
+                                    <?php echo isset($account_info['statistics']['notifications']['tracking_info']) ? $account_info['statistics']['notifications']['tracking_info'] : '0' ?>
                                 </span>
                             <div>
                                 <h3 class="label"><?php _e("Tracking number added", "spoki") ?></h3>
@@ -549,7 +549,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body d-flex flex-direction-xs-column">
                         <div class="spoki-statistic <?php if (!$has_order_created_to_seller_notification) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['notifications']['order_created_to_seller'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['notifications']['order_created_to_seller']) ? $account_info['statistics']['notifications']['order_created_to_seller'] : '0' ?>
                             </span>
                             <div>
                                 <h3 class="label">
@@ -600,7 +600,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic <?php if (!$has_fixed_support_button) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['widget_fixed'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['widget_fixed']) ? $account_info['statistics']['widget_fixed'] : '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -638,7 +638,7 @@ if ($has_wc && $is_current_tab) :
                         <div class="spoki-card-body">
                             <div class="spoki-statistic">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['widget_elementor'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['widget_elementor']) ? $account_info['statistics']['widget_elementor'] : '0' ?>
                             </span>
                                 <div>
                                     <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -669,7 +669,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['widget_shortcode'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['widget_shortcode']) ? $account_info['statistics']['widget_shortcode'] : '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -709,7 +709,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic <?php if (!$has_product_item_listing_button) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['widget_woo_shop'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['widget_woo_shop']) ? $account_info['statistics']['widget_woo_shop'] : '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -754,7 +754,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic <?php if (!$has_single_product_button) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['widget_woo_item'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['widget_woo_item']) ? $account_info['statistics']['widget_woo_item'] : '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>
@@ -799,7 +799,7 @@ if ($has_wc && $is_current_tab) :
                     <div class="spoki-card-body">
                         <div class="spoki-statistic <?php if (!$has_cart_button) echo 'disabled' ?>">
                             <span class="coins">
-                                <?php echo $account_info['statistics']['widget_woo_cart'] ?? '0' ?>
+                                <?php echo isset($account_info['statistics']['widget_woo_cart']) ? $account_info['statistics']['widget_woo_cart'] : '0' ?>
                             </span>
                             <div>
                                 <h3 class="label"><?php _e("Clicks", "spoki") ?></h3>

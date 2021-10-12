@@ -195,6 +195,22 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'padding',
+			[
+				'label' => __( 'Margin', 'spoki' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default' => [
+					'top' => '8',
+					'right' => '14',
+					'bottom' => '8',
+					'left' => '14',
+					'isLinked' => false,
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 	}
@@ -217,12 +233,20 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 		$type = 6;
 		$color = $attrs['color'] ?? null;
 		$border_type = $attrs['border_type'] ?? null;
-		$margin_top = $attrs['margin']['top'] ?? null;
-		$margin_left = $attrs['margin']['left'] ?? null;
-		$margin_right = $attrs['margin']['right'] ?? null;
-		$margin_bottom = $attrs['margin']['bottom'] ?? null;
 		$font_size = $attrs['font_size'] ?? null;
-		Spoki()->render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $color, $border_type, $margin_top, $margin_bottom, $margin_left, $margin_right, $font_size, '');
+		$margin = [
+			"top" => isset($attrs['margin']['top']) ? $attrs['margin']['top'] : null,
+			"bottom" => isset($attrs['margin']['bottom']) ? $attrs['margin']['bottom'] : null,
+			"left" => isset($attrs['margin']['left']) ? $attrs['margin']['left'] : null,
+			"right" => isset($attrs['margin']['right']) ? $attrs['margin']['right'] : null,
+		];
+		$padding = [
+			"top" => isset($attrs['padding']['top']) ? $attrs['padding']['top'] : null,
+			"bottom" => isset($attrs['padding']['bottom']) ? $attrs['padding']['bottom'] : null,
+			"left" => isset($attrs['padding']['left']) ? $attrs['padding']['left'] : null,
+			"right" => isset($attrs['padding']['right']) ? $attrs['padding']['right'] : null,
+		];
+		Spoki()->render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $margin, $padding, $color, $border_type, $font_size, '');
 	}
 
 }

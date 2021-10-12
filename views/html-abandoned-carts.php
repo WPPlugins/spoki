@@ -65,7 +65,7 @@ $is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pr
                     </th>
                     <td>
                         <select id="<?php echo SPOKI_OPTIONS ?>[abandoned_carts][waiting_minutes]" name="<?php echo SPOKI_OPTIONS ?>[abandoned_carts][waiting_minutes]" class="regular-text">
-							<?php $current = $this->options['abandoned_carts']['waiting_minutes'] ?? 15;
+							<?php $current = isset($this->options['abandoned_carts']['waiting_minutes']) ? $this->options['abandoned_carts']['waiting_minutes'] : 15;
 							foreach ([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60] as $minutes): ?>
                                 <option value="<?php _e($minutes) ?>" <?php echo ($current == $minutes) ? 'selected' : '' ?>>
 									<?php _e($minutes) ?><?php _e('minutes', "spoki") ?>
