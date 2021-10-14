@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.9.0
+ * Version:           2.9.1
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -188,13 +188,12 @@ final class WpSpoki
 	function add_submenu()
 	{
 		$has_woocommerce = ('woocommerce/woocommerce.php');
-		$badge_seller_notifications = !$this->shop['has_order_created_to_seller_notification'] ? '<span class="update-plugins bg-spoki" style="min-width: max-content"><span class="plugin-count" style="white-space: nowrap; overflow: hidden">' . __('New', "spoki") . '</span></span>' : '';
 		$is_pro = isset($this->options['account_info']['plan']['is_pro']) && $this->options['account_info']['plan']['is_pro'] == true;
 
 		add_submenu_page('spoki', __('Statistics', "spoki"), __('Statistics', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=welcome");
 		add_submenu_page('spoki', __('Buttons', "spoki"), __('Buttons', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=buttons");
 		add_submenu_page('spoki', __('Customer Notifications', "spoki"), __('Customer Notifications', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=customer-notifications");
-		add_submenu_page('spoki', __('Seller Notifications', "spoki"), "<div style='display:flex;align-items:center;'>" . __('Seller Notifications', "spoki") . $badge_seller_notifications . "</div>", 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=seller-notifications");
+		add_submenu_page('spoki', __('Seller Notifications', "spoki"), __('Seller Notifications', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=seller-notifications");
 		add_submenu_page('spoki', __('Abandoned Carts', "spoki"), __('Abandoned Carts', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=abandoned-carts");
 		add_submenu_page('spoki', __('Settings', "spoki"), __('Settings', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=settings");
 		add_submenu_page('spoki', __('Invite a friend', "spoki"), __('Invite a friend', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=invite-a-friend");
@@ -502,16 +501,7 @@ final class WpSpoki
 	 */
 	public function send_woocommerce_order_created_or_updated_alert($order_get_id, $from, $to)
 	{
-		/** A new order has been created */
-		if (($from === 'pending' || $from === 'on_hold' || $from === 'failed') && $to === 'processing') {
-			$this->send_woocommerce_order_created_alert($order_get_id);
-			return;
-		}
-
-		/** The order has been updated */
-		if ($to === 'completed' || $to === 'refunded' || $to === 'processing') {
-			$this->send_woocommerce_order_alert($order_get_id, 'order.updated');
-		}
+		$this->send_woocommerce_order_alert($order_get_id, 'order.updated', ["from_status" => $from, "to_status" => $to]);
 	}
 
 	/**
@@ -561,16 +551,6 @@ final class WpSpoki
 	}
 
 	/**
-	 * Send the Spoki notification for order created
-	 *
-	 * @param $order_get_id
-	 */
-	public function send_woocommerce_order_created_alert($order_get_id)
-	{
-		$this->send_woocommerce_order_alert($order_get_id, 'order.created');
-	}
-
-	/**
 	 * Send the Spoki notification for order deleted
 	 *
 	 * @param $order_get_id
@@ -591,7 +571,7 @@ final class WpSpoki
 	{
 		$order = wc_get_order($order_get_id);
 		$session = [];
-		if (WC()->session && $topic == 'order.created') {
+		if (WC()->session) {
 			$session = ['session_id' => WC()->session->get('spoki_session_id')];
 		}
 		$order_data = array_merge(((isset($order) && false != $order ? $order->get_data() : ["id" => $order_get_id])), $additional_data);

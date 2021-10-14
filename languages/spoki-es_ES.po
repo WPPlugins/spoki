@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and Woocommerce notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.9.0\n"
+"Project-Id-Version: Spoki 2.9.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-10-12T09:08:06+00:00\n"
-"PO-Revision-Date: 2021-10-12 11:18+0200\n"
+"POT-Creation-Date: 2021-10-14T09:22:43+00:00\n"
+"PO-Revision-Date: 2021-10-14 11:23+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -99,7 +99,7 @@ msgstr ""
 msgid "<strong>Warning!</strong> Visitors may have abandoned their cart! Discover the new <a href=\"%1$s\">Abandoned Carts</a> feature and reduce dropout rates."
 msgstr "<strong>¡Advertencia!</strong> ¡Es posible que los visitantes hayan abandonado su carrito! Descubra la nueva función <a href=“%1$s”>Carros abandonados</a> y reduzca las tasas de abandono."
 
-#: includes/page-setup.php:32 spoki.php:208 spoki.php:209
+#: includes/page-setup.php:32 spoki.php:207 spoki.php:208
 msgid "Spoki"
 msgstr "Spoki"
 
@@ -107,43 +107,39 @@ msgstr "Spoki"
 msgid "Please insert a valid telephone number!"
 msgstr "¡Introduce un número de teléfono válido!"
 
-#: includes/page-setup.php:41 includes/page-setup.php:69 spoki.php:199 views/html-abandoned-carts.php:27 views/html-account-overview.php:277 views/html-account-overview.php:459 views/html-account-overview.php:544 views/html-account-overview.php:595 views/html-account-overview.php:634 views/html-account-overview.php:665 views/html-account-overview.php:704 views/html-account-overview.php:749 views/html-account-overview.php:794 views/html-settings.php:23
+#: includes/page-setup.php:41 includes/page-setup.php:66 spoki.php:198 views/html-abandoned-carts.php:27 views/html-account-overview.php:277 views/html-account-overview.php:459 views/html-account-overview.php:544 views/html-account-overview.php:595 views/html-account-overview.php:634 views/html-account-overview.php:665 views/html-account-overview.php:704 views/html-account-overview.php:749 views/html-account-overview.php:794 views/html-settings.php:23
 msgid "Settings"
 msgstr "Configuración"
 
-#: includes/page-setup.php:52 spoki.php:195
+#: includes/page-setup.php:52 spoki.php:194
 msgid "Buttons"
 msgstr "Botones"
 
-#: includes/page-setup.php:55 spoki.php:196 views/html-account-overview.php:448 views/html-customer-notifications.php:23
+#: includes/page-setup.php:55 spoki.php:195 views/html-account-overview.php:448 views/html-customer-notifications.php:23
 msgid "Customer Notifications"
 msgstr "Notificaciones a los clientes"
 
-#: includes/page-setup.php:59 spoki.php:197 views/html-account-overview.php:532
+#: includes/page-setup.php:59 spoki.php:196 views/html-account-overview.php:532
 msgid "Seller Notifications"
 msgstr "Notificaciones al vendedor"
 
-#: includes/page-setup.php:61 spoki.php:191
-msgid "New"
-msgstr "Nuevo"
-
-#: includes/page-setup.php:66 spoki.php:198 views/html-abandoned-carts.php:36 views/html-abandoned-carts.php:296 views/html-account-overview.php:264 views/html-customer-notifications.php:133 views/html-seller-notifications.php:57
+#: includes/page-setup.php:63 spoki.php:197 views/html-abandoned-carts.php:36 views/html-abandoned-carts.php:296 views/html-account-overview.php:264 views/html-customer-notifications.php:133 views/html-seller-notifications.php:57
 msgid "Abandoned Carts"
 msgstr "Carros abandonados"
 
-#: includes/page-setup.php:73
+#: includes/page-setup.php:70
 msgid "Send from your phone number"
 msgstr "Enviar desde su número de teléfono"
 
-#: includes/page-setup.php:78 spoki.php:200 views/html-invite-friend.php:9
+#: includes/page-setup.php:75 spoki.php:199 views/html-invite-friend.php:9
 msgid "Invite a friend"
 msgstr "Invitar a un amigo"
 
-#: includes/page-setup.php:100
+#: includes/page-setup.php:97
 msgid "What's New?"
 msgstr "¿Qué hay de nuevo?"
 
-#: includes/page-setup.php:107
+#: includes/page-setup.php:104
 msgid "Need Support?"
 msgstr "¿Necesita ayuda?"
 
@@ -155,27 +151,27 @@ msgstr "No, gracias"
 msgid "You won't receive further emails from us, thank you!"
 msgstr "No recibirá más correos electrónicos nuestros, ¡gracias!"
 
-#: spoki.php:194
+#: spoki.php:193
 msgid "Statistics"
 msgstr "Estadísticas"
 
-#: spoki.php:202 views/html-abandoned-carts.php:244 views/html-abandoned-carts.php:347 views/html-account-overview.php:28 views/html-account-overview.php:168 views/html-account-overview.php:195
+#: spoki.php:201 views/html-abandoned-carts.php:244 views/html-abandoned-carts.php:347 views/html-account-overview.php:28 views/html-account-overview.php:168 views/html-account-overview.php:195
 msgid "Upgrade"
 msgstr "Upgrade"
 
-#: spoki.php:992 views/html-buttons.php:226 views/html-buttons.php:317
+#: spoki.php:972 views/html-buttons.php:226 views/html-buttons.php:317
 msgid "Chat with us 👋"
 msgstr "Habla con nosotros 👋"
 
-#: spoki.php:1043 spoki.php:1143 views/html-buttons.php:626 views/html-buttons.php:836
+#: spoki.php:1023 spoki.php:1123 views/html-buttons.php:626 views/html-buttons.php:836
 msgid "Request support on WhatsApp"
 msgstr "Solicita ayuda por WhatsApp"
 
-#: spoki.php:1047 spoki.php:1084 spoki.php:1147 views/html-buttons.php:644 views/html-buttons.php:854 views/html-buttons.php:1064
+#: spoki.php:1027 spoki.php:1064 spoki.php:1127 views/html-buttons.php:644 views/html-buttons.php:854 views/html-buttons.php:1064
 msgid "Hi, I want to buy:"
 msgstr "Hola, quiero comprar:"
 
-#: spoki.php:1080 views/html-buttons.php:1046
+#: spoki.php:1060 views/html-buttons.php:1046
 msgid "Order via WhatsApp"
 msgstr "Ordena por WhatsApp"
 
@@ -1345,11 +1341,11 @@ msgstr "invitar a un amigo"
 msgid "What's New in Spoki"
 msgstr "Novedades de Spoki"
 
-#: views/html-news.php:18
+#: views/html-news.php:16
 msgid "Other changes"
 msgstr "Otros cambios"
 
-#: views/html-news.php:29
+#: views/html-news.php:23
 msgid "Complete feature list"
 msgstr "Lista completa de funciones"
 
@@ -1772,6 +1768,9 @@ msgstr "Ancho completo"
 #: widgets/class-elementor-spoki-button.php:172
 msgid "Border Type"
 msgstr "Tipo de borde"
+
+#~ msgid "New"
+#~ msgstr "Nuevo"
 
 #~ msgid "Margin Top"
 #~ msgstr "Margen superior"

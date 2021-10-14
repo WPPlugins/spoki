@@ -57,9 +57,6 @@ if ($has_wc && !$has_abandoned_carts): ?>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=seller-notifications" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'seller-notifications') ? 'nav-tab-active' : ''; ?>">
             <div class="nav-tab-content">
 				<?php _e('Seller Notifications', "spoki"); ?>
-				<?php if (!$has_seller_notifications): ?>
-                    <div class="spoki-badge"><?php _e('New', "spoki") ?></div>
-				<?php endif; ?>
             </div>
         </a>
         <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=abandoned-carts" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'abandoned-carts') ? 'nav-tab-active' : ''; ?>">

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and WooCommerce Notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.9.0\n"
+"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.9.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-10-12T09:08:06+00:00\n"
+"POT-Creation-Date: 2021-10-14T09:22:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -84,8 +84,8 @@ msgid "<strong>Warning!</strong> Visitors may have abandoned their cart! Discove
 msgstr ""
 
 #: includes/page-setup.php:32
+#: spoki.php:207
 #: spoki.php:208
-#: spoki.php:209
 msgid "Spoki"
 msgstr ""
 
@@ -94,8 +94,8 @@ msgid "Please insert a valid telephone number!"
 msgstr ""
 
 #: includes/page-setup.php:41
-#: includes/page-setup.php:69
-#: spoki.php:199
+#: includes/page-setup.php:66
+#: spoki.php:198
 #: views/html-abandoned-carts.php:27
 #: views/html-account-overview.php:277
 #: views/html-account-overview.php:459
@@ -111,30 +111,25 @@ msgid "Settings"
 msgstr ""
 
 #: includes/page-setup.php:52
-#: spoki.php:195
+#: spoki.php:194
 msgid "Buttons"
 msgstr ""
 
 #: includes/page-setup.php:55
-#: spoki.php:196
+#: spoki.php:195
 #: views/html-account-overview.php:448
 #: views/html-customer-notifications.php:23
 msgid "Customer Notifications"
 msgstr ""
 
 #: includes/page-setup.php:59
-#: spoki.php:197
+#: spoki.php:196
 #: views/html-account-overview.php:532
 msgid "Seller Notifications"
 msgstr ""
 
-#: includes/page-setup.php:61
-#: spoki.php:191
-msgid "New"
-msgstr ""
-
-#: includes/page-setup.php:66
-#: spoki.php:198
+#: includes/page-setup.php:63
+#: spoki.php:197
 #: views/html-abandoned-carts.php:36
 #: views/html-abandoned-carts.php:296
 #: views/html-account-overview.php:264
@@ -143,21 +138,21 @@ msgstr ""
 msgid "Abandoned Carts"
 msgstr ""
 
-#: includes/page-setup.php:73
+#: includes/page-setup.php:70
 msgid "Send from your phone number"
 msgstr ""
 
-#: includes/page-setup.php:78
-#: spoki.php:200
+#: includes/page-setup.php:75
+#: spoki.php:199
 #: views/html-invite-friend.php:9
 msgid "Invite a friend"
 msgstr ""
 
-#: includes/page-setup.php:100
+#: includes/page-setup.php:97
 msgid "What's New?"
 msgstr ""
 
-#: includes/page-setup.php:107
+#: includes/page-setup.php:104
 msgid "Need Support?"
 msgstr ""
 
@@ -169,11 +164,11 @@ msgstr ""
 msgid "You won't receive further emails from us, thank you!"
 msgstr ""
 
-#: spoki.php:194
+#: spoki.php:193
 msgid "Statistics"
 msgstr ""
 
-#: spoki.php:202
+#: spoki.php:201
 #: views/html-abandoned-carts.php:244
 #: views/html-abandoned-carts.php:347
 #: views/html-account-overview.php:28
@@ -182,29 +177,29 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: spoki.php:992
+#: spoki.php:972
 #: views/html-buttons.php:226
 #: views/html-buttons.php:317
 msgid "Chat with us 👋"
 msgstr ""
 
-#: spoki.php:1043
-#: spoki.php:1143
+#: spoki.php:1023
+#: spoki.php:1123
 #: views/html-buttons.php:626
 #: views/html-buttons.php:836
 msgid "Request support on WhatsApp"
 msgstr ""
 
-#: spoki.php:1047
-#: spoki.php:1084
-#: spoki.php:1147
+#: spoki.php:1027
+#: spoki.php:1064
+#: spoki.php:1127
 #: views/html-buttons.php:644
 #: views/html-buttons.php:854
 #: views/html-buttons.php:1064
 msgid "Hi, I want to buy:"
 msgstr ""
 
-#: spoki.php:1080
+#: spoki.php:1060
 #: views/html-buttons.php:1046
 msgid "Order via WhatsApp"
 msgstr ""
@@ -1554,11 +1549,11 @@ msgstr ""
 msgid "What's New in Spoki"
 msgstr ""
 
-#: views/html-news.php:18
+#: views/html-news.php:16
 msgid "Other changes"
 msgstr ""
 
-#: views/html-news.php:29
+#: views/html-news.php:23
 msgid "Complete feature list"
 msgstr ""
 
