@@ -11,6 +11,8 @@ if ($is_current_tab) : ?>
                 <li>• Customize buttons Padding</li>
                 <li>• Customize shortcode buttons with custom css, id & class</li>
                 <li>• Put store currency in the message of product & checkout buttons</li>
+                <li>• Added "immediatly" option for "Require a review" notification</li>
+                <li>• Added hours and days options for "Abandoned cart" notification</li>
             </ul>
         </h3>
         <h4><?php _e('Other changes', "spoki") ?></h4>

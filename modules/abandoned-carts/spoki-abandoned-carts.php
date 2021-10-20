@@ -190,7 +190,7 @@ class Spoki_Abandoned_Carts
 				}
 			}
 
-			$checkout_details = $this->prepare_abandonment_data($post_data);
+			$checkout_details = $this->prepare_abandonment_data($session_id, $post_data);
 
 			if (isset($session_checkout_details) && $session_checkout_details->order_status === "completed") {
 				WC()->session->__unset('spoki_session_id');
@@ -251,6 +251,7 @@ class Spoki_Abandoned_Carts
 					[
 						"order_status" => SPOKI_CART_COMPLETED_ORDER,
 						"session_id" => NULL,
+						"order_id" => $order_id,
 						"email" => NULL,
 						"checkout_id" => NULL
 					],
@@ -360,7 +361,7 @@ class Spoki_Abandoned_Carts
 		return $fields;
 	}
 
-	public function prepare_abandonment_data($post_data = array())
+	public function prepare_abandonment_data($session_id, $post_data = array())
 	{
 
 		if (function_exists('WC')) {
@@ -391,6 +392,7 @@ class Spoki_Abandoned_Carts
 				'spoki_last_name' => $post_data['spoki_surname'],
 				'spoki_phone_number' => $post_data['spoki_phone'],
 				'spoki_location' => $post_data['spoki_country'] . ', ' . $post_data['spoki_city'],
+				'spoki_session_id' => $session_id ?? null,
 			);
 
 			$checkout_details = array(
@@ -519,6 +521,16 @@ class Spoki_Abandoned_Carts
 		$cart_abandonment_table = $wpdb->prefix . SPOKI_ABANDONMENT_TABLE;
 		$result = $wpdb->get_row(
 			$wpdb->prepare('SELECT * FROM `' . $cart_abandonment_table . '` WHERE session_id = %s', $spoki_session_id) // phpcs:ignore
+		);
+		return $result;
+	}
+
+	public function get_order_checkout_details($order_id)
+	{
+		global $wpdb;
+		$cart_abandonment_table = $wpdb->prefix . SPOKI_ABANDONMENT_TABLE;
+		$result = $wpdb->get_row(
+			$wpdb->prepare('SELECT * FROM `' . $cart_abandonment_table . '` WHERE order_id = %s', $order_id) // phpcs:ignore
 		);
 		return $result;
 	}

@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.9.1
+ * Version:           2.9.2
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -449,6 +449,7 @@ final class WpSpoki
 		if (isset($this->options['secret'])) {
 			include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 			if (spoki_has_woocommerce()) {
+				add_action('woocommerce_checkout_update_order_meta', array($this, 'send_woocommerce_order_created_alert'), 1, 3);
 				add_action('woocommerce_order_status_changed', array($this, 'send_woocommerce_order_created_or_updated_alert'), 1, 3);
 				add_action('woocommerce_cancelled_order', array($this, 'send_woocommerce_order_deleted_alert'), 10, 3);
 				add_action('woocommerce_trash_order', array($this, 'send_woocommerce_order_deleted_alert'), 10, 3);
@@ -490,6 +491,18 @@ final class WpSpoki
 		$db = Spoki_Abandoned_Carts_Db::instance();
 		$db->create_tables();
 		$db->init_tables();
+	}
+
+	/**
+	 * Send the Spoki notification for order status created or updated
+	 *
+	 * @param $order_get_id
+	 * @param $from
+	 * @param $to
+	 */
+	public function send_woocommerce_order_created_alert($order_get_id)
+	{
+		$this->send_woocommerce_order_alert($order_get_id, 'order.updated');
 	}
 
 	/**
@@ -570,11 +583,30 @@ final class WpSpoki
 	public function send_woocommerce_order_alert($order_get_id, $topic, $additional_data = [])
 	{
 		$order = wc_get_order($order_get_id);
+
+		// Session Handling
 		$session = [];
-		if (WC()->session) {
-			$session = ['session_id' => WC()->session->get('spoki_session_id')];
+		try {
+			$session_id = WC()->session ? WC()->session->get('spoki_session_id') : null;
+			if (!$session_id && $this->shop['has_abandoned_carts']) {
+				$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
+				$checkout = $spoki_abandoned_carts->get_order_checkout_details($order_get_id);
+				$other_fields = unserialize($checkout->other_fields);
+				$session_id = $other_fields['spoki_session_id'];
+			}
+			if ($session_id) {
+				$session = ['session_id' => $session_id];
+			}
+		} catch (Exception $e) {
+			// Can't set session_id
 		}
+
 		$order_data = array_merge(((isset($order) && false != $order ? $order->get_data() : ["id" => $order_get_id])), $additional_data);
+		if (!isset($order_data["to_status"])) {
+			$order_data["from_status"] = $order_data["status"];
+			$order_data["to_status"] = $order_data["status"];
+		}
+
 		$parts = explode(',', isset($order_data['billing']['country']) ? $order_data['billing']['country'] : '');
 		$country = $parts[0];
 		$customer = [
@@ -632,7 +664,9 @@ final class WpSpoki
 			"sslverify" => false,
 			"timeout" => 60,
 		);
-		$response = wp_remote_post($this->options['delivery_url'], $request_params);
+
+		$url = $this->options['delivery_url'];
+		$response = wp_remote_post($url, $request_params);
 		$code = wp_remote_retrieve_response_code($response);
 		return $code == 200;
 	}

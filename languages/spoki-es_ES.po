@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and Woocommerce notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.9.1\n"
+"Project-Id-Version: Spoki 2.9.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-10-14T09:22:43+00:00\n"
-"PO-Revision-Date: 2021-10-14 11:23+0200\n"
+"POT-Creation-Date: 2021-10-19T15:07:53+00:00\n"
+"PO-Revision-Date: 2021-10-19 17:08+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -123,7 +123,7 @@ msgstr "Notificaciones a los clientes"
 msgid "Seller Notifications"
 msgstr "Notificaciones al vendedor"
 
-#: includes/page-setup.php:63 spoki.php:197 views/html-abandoned-carts.php:36 views/html-abandoned-carts.php:296 views/html-account-overview.php:264 views/html-customer-notifications.php:133 views/html-seller-notifications.php:57
+#: includes/page-setup.php:63 spoki.php:197 views/html-abandoned-carts.php:36 views/html-abandoned-carts.php:306 views/html-account-overview.php:264 views/html-customer-notifications.php:136 views/html-seller-notifications.php:57
 msgid "Abandoned Carts"
 msgstr "Carros abandonados"
 
@@ -155,7 +155,7 @@ msgstr "No recibirá más correos electrónicos nuestros, ¡gracias!"
 msgid "Statistics"
 msgstr "Estadísticas"
 
-#: spoki.php:201 views/html-abandoned-carts.php:244 views/html-abandoned-carts.php:347 views/html-account-overview.php:28 views/html-account-overview.php:168 views/html-account-overview.php:195
+#: spoki.php:201 views/html-abandoned-carts.php:254 views/html-abandoned-carts.php:357 views/html-account-overview.php:28 views/html-account-overview.php:168 views/html-account-overview.php:195
 msgid "Upgrade"
 msgstr "Upgrade"
 
@@ -199,126 +199,134 @@ msgstr "Activar después"
 msgid "minutes"
 msgstr "minutos"
 
-#: views/html-abandoned-carts.php:77 views/html-account-overview.php:233 views/html-buttons.php:59 views/html-buttons.php:75 views/html-buttons.php:97 views/html-buttons.php:114 views/html-buttons.php:132 views/html-buttons.php:151 views/html-buttons.php:170 views/html-buttons.php:189 views/html-buttons.php:228 views/html-buttons.php:247 views/html-buttons.php:290 views/html-buttons.php:334 views/html-buttons.php:351 views/html-buttons.php:368 views/html-buttons.php:410 views/html-buttons.php:435 views/html-buttons.php:452 views/html-buttons.php:469 views/html-buttons.php:610 views/html-buttons.php:629 views/html-buttons.php:646 views/html-buttons.php:663 views/html-buttons.php:803 views/html-buttons.php:820 views/html-buttons.php:839 views/html-buttons.php:857 views/html-buttons.php:874 views/html-buttons.php:1014 views/html-buttons.php:1049 views/html-buttons.php:1066 views/html-buttons.php:1083 views/html-customer-notifications.php:112 views/html-customer-notifications.php:140
-#: views/html-customer-notifications.php:216 views/html-onboarding.php:33 views/html-onboarding.php:72 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-seller-notifications.php:43 views/html-seller-notifications.php:64 views/html-settings.php:55 views/html-settings.php:114 views/html-settings.php:132
+#: views/html-abandoned-carts.php:76
+msgid "hours"
+msgstr "horas"
+
+#: views/html-abandoned-carts.php:81 views/html-customer-notifications.php:97
+msgid "days"
+msgstr "dias"
+
+#: views/html-abandoned-carts.php:87 views/html-account-overview.php:233 views/html-buttons.php:59 views/html-buttons.php:75 views/html-buttons.php:97 views/html-buttons.php:114 views/html-buttons.php:132 views/html-buttons.php:151 views/html-buttons.php:170 views/html-buttons.php:189 views/html-buttons.php:228 views/html-buttons.php:247 views/html-buttons.php:290 views/html-buttons.php:334 views/html-buttons.php:351 views/html-buttons.php:368 views/html-buttons.php:410 views/html-buttons.php:435 views/html-buttons.php:452 views/html-buttons.php:469 views/html-buttons.php:610 views/html-buttons.php:629 views/html-buttons.php:646 views/html-buttons.php:663 views/html-buttons.php:803 views/html-buttons.php:820 views/html-buttons.php:839 views/html-buttons.php:857 views/html-buttons.php:874 views/html-buttons.php:1014 views/html-buttons.php:1049 views/html-buttons.php:1066 views/html-buttons.php:1083 views/html-customer-notifications.php:115 views/html-customer-notifications.php:143
+#: views/html-customer-notifications.php:219 views/html-onboarding.php:33 views/html-onboarding.php:72 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-seller-notifications.php:43 views/html-seller-notifications.php:64 views/html-settings.php:55 views/html-settings.php:114 views/html-settings.php:132
 msgid "Note"
 msgstr "Nota"
 
-#: views/html-abandoned-carts.php:77
+#: views/html-abandoned-carts.php:87
 msgid "The cart will be considered abandoned if the order is not completed within the selected time."
 msgstr "El carrito se considerará abandonado si el pedido no se completa en el tiempo seleccionado."
 
-#: views/html-abandoned-carts.php:84
+#: views/html-abandoned-carts.php:94
 msgid "Notify recovery to admin"
 msgstr "Notificar la recuperación al administrador"
 
 #. translators: %1$s: Telephone
-#: views/html-abandoned-carts.php:95
+#: views/html-abandoned-carts.php:105
 msgid "Send a <b>cart recovered notification</b> to your WhatsApp Telephone <small>(%1$s)</small>"
 msgstr "Envíe una <b>notificación de recuperación del carrito</b> a su teléfono de WhatsApp <small>(%1$s)</small>"
 
-#: views/html-abandoned-carts.php:104
+#: views/html-abandoned-carts.php:114
 msgid "Enable Webhook"
 msgstr "Habilitar Webhook"
 
-#: views/html-abandoned-carts.php:108
+#: views/html-abandoned-carts.php:118
 msgid "Spoki PRO"
 msgstr "Spoki PRO"
 
-#: views/html-abandoned-carts.php:119
+#: views/html-abandoned-carts.php:129
 msgid " Allows you to trigger webhook automatically upon cart abandonment and recovery"
 msgstr " Le permite activar webhook automáticamente tras el abandono y la recuperación del carrito"
 
-#: views/html-abandoned-carts.php:126 views/html-buttons.php:10 views/html-buttons.php:1321 views/html-customer-notifications.php:8 views/html-customer-notifications.php:226 views/html-seller-notifications.php:9 views/html-seller-notifications.php:74
+#: views/html-abandoned-carts.php:136 views/html-buttons.php:10 views/html-buttons.php:1321 views/html-customer-notifications.php:8 views/html-customer-notifications.php:229 views/html-seller-notifications.php:9 views/html-seller-notifications.php:74
 msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
 msgstr "Instale y active el complemento <strong>WooCommerce</strong> para habilitar las funciones de Spoki para WooCommerce."
 
-#: views/html-abandoned-carts.php:135 views/html-abandoned-carts.php:236
+#: views/html-abandoned-carts.php:145 views/html-abandoned-carts.php:246
 msgid "Resend Abandoned Cart Notification"
 msgstr "Reenviar notificación de carrito abandonado"
 
-#: views/html-abandoned-carts.php:138
+#: views/html-abandoned-carts.php:148
 msgid "<b>Resend</b> the abandoned cart WhatsApp message <b>to those who have not converted</b> their cart yet."
 msgstr "<b>Reenvíe</b> el mensaje de WhatsApp del carrito abandonado <b>a aquellos que aún no han convertido</b> su carrito."
 
-#: views/html-abandoned-carts.php:142
+#: views/html-abandoned-carts.php:152
 msgid "⚠️ <b>Attention!</b> You can resend the abandoned cart notification <i>only once</i> to preserve the quality of your WhatsApp conversations and avoid massive SPAM."
 msgstr "⚠️ <b>¡Atención!</b> Puede reenviar la notificación de carrito abandonado <i>solo una vez</i> para preservar la calidad de sus conversaciones de WhatsApp y evitar SPAM masivo."
 
-#: views/html-abandoned-carts.php:175
+#: views/html-abandoned-carts.php:185
 msgid "All Recontactable Users"
 msgstr "Todos los usuarios recontactables"
 
-#: views/html-abandoned-carts.php:185
+#: views/html-abandoned-carts.php:195
 msgid "Total Count"
 msgstr "Cuenta total"
 
-#: views/html-abandoned-carts.php:188
+#: views/html-abandoned-carts.php:198
 msgid "People you can send the abandoned cart message to for the second time"
 msgstr "Personas a las que puede enviar el mensaje de carrito abandonado por segunda vez"
 
-#: views/html-abandoned-carts.php:198
+#: views/html-abandoned-carts.php:208
 msgid "Total Revenue"
 msgstr "Los ingresos totales"
 
-#: views/html-abandoned-carts.php:201
+#: views/html-abandoned-carts.php:211
 msgid "Total revenue of abandoned carts that you can recontact"
 msgstr "Ingresos totales de carritos abandonados que puede volver a contactar"
 
-#: views/html-abandoned-carts.php:216
+#: views/html-abandoned-carts.php:226
 msgid "Less then 5 days ago"
 msgstr "Hace menos de 5 días"
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:219
+#: views/html-abandoned-carts.php:229
 msgid "%1$s+ days ago"
 msgstr "Hace %1$s+ días"
 
 #. translators: %1$s: LessThan.
-#: views/html-abandoned-carts.php:228
+#: views/html-abandoned-carts.php:238
 msgid "less than %1$s days ago"
 msgstr "hace menos de %1$s días"
 
-#: views/html-abandoned-carts.php:240 views/html-abandoned-carts.php:343
+#: views/html-abandoned-carts.php:250 views/html-abandoned-carts.php:353
 msgid "You don't have enough available contacts."
 msgstr "No tienes suficientes contactos disponibles."
 
-#: views/html-abandoned-carts.php:257
+#: views/html-abandoned-carts.php:267
 msgid "Count"
 msgstr "Contar"
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:262
+#: views/html-abandoned-carts.php:272
 msgid "Count of carts abandoned for more than %1$s days that you can contact again."
 msgstr "Recuento de carritos abandonados durante más de %1$s días con los que puede volver a ponerse en contacto."
 
-#: views/html-abandoned-carts.php:273
+#: views/html-abandoned-carts.php:283
 msgid "Revenue"
 msgstr "Ingresos"
 
-#: views/html-abandoned-carts.php:278
+#: views/html-abandoned-carts.php:288
 msgid "Revenue of carts abandoned for less than 5 days that you can recontact."
 msgstr "Ingresos de carritos abandonados por menos de 5 días que puede volver a contactar."
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:281
+#: views/html-abandoned-carts.php:291
 msgid "Revenue of carts abandoned for more than %1$s days that you can recontact."
 msgstr "Ingresos de carritos abandonados durante más de %1$s días que puede volver a ponerse en contacto."
 
-#: views/html-abandoned-carts.php:294
+#: views/html-abandoned-carts.php:304
 msgid "Enable the Abandoned Cart Tracking before continue."
 msgstr "Habilite el seguimiento de carritos abandonados antes de continuar."
 
-#: views/html-abandoned-carts.php:333
+#: views/html-abandoned-carts.php:343
 msgid "Resending Abandoned Cart Notifications..."
 msgstr "Reenvío de notificaciones de carritos abandonados…"
 
 #. translators: %1$s: Count
-#: views/html-abandoned-carts.php:338
+#: views/html-abandoned-carts.php:348
 msgid "Total users to contact: %1$s"
 msgstr "Total de usuarios con los que contactar: %1$s"
 
-#: views/html-abandoned-carts.php:355
+#: views/html-abandoned-carts.php:365
 msgid "Please don't close the page before the process finish."
 msgstr "No cierre la página antes de que finalice el proceso."
 
@@ -499,7 +507,7 @@ msgstr "Estado del pedido"
 msgid "Total order status notifications sent (created, updated, deleted)"
 msgstr "Total de notificaciones de estado del pedido enviadas (creadas, actualizadas, eliminadas)"
 
-#: views/html-account-overview.php:510 views/html-customer-notifications.php:202
+#: views/html-account-overview.php:510 views/html-customer-notifications.php:205
 msgid "Tracking number added"
 msgstr "Número de seguimiento añadido"
 
@@ -507,7 +515,7 @@ msgstr "Número de seguimiento añadido"
 msgid "Total tracking info notifications sent"
 msgstr "Total de notificaciones de información de seguimiento enviadas"
 
-#: views/html-account-overview.php:556 views/html-customer-notifications.php:148 views/html-seller-notifications.php:29
+#: views/html-account-overview.php:556 views/html-customer-notifications.php:151 views/html-seller-notifications.php:29
 msgid "Order created"
 msgstr "Pedido creado"
 
@@ -1193,86 +1201,86 @@ msgid "Send notification"
 msgstr "Enviar notificación"
 
 #: views/html-customer-notifications.php:90
+msgid "immediatly"
+msgstr "inmediatamente"
+
+#: views/html-customer-notifications.php:93
 msgid "day"
 msgstr "día"
 
-#: views/html-customer-notifications.php:94
-msgid "days"
-msgstr "dias"
-
-#: views/html-customer-notifications.php:98
+#: views/html-customer-notifications.php:101
 msgid "after the completion of the order."
 msgstr "después de la finalización del pedido."
 
-#: views/html-customer-notifications.php:101
+#: views/html-customer-notifications.php:104
 msgid "Insert the <b>Review Link</b>"
 msgstr "Inserte el <b> enlace de revisión </b>"
 
-#: views/html-customer-notifications.php:103
+#: views/html-customer-notifications.php:106
 msgid "The review link is the website where the customer can leave you a public review."
 msgstr "El enlace de revisión es el sitio web donde el cliente puede dejarle una revisión pública."
 
-#: views/html-customer-notifications.php:109
+#: views/html-customer-notifications.php:112
 msgid "https://google.com/my-website/review"
 msgstr "https://google.com/my-website/review"
 
-#: views/html-customer-notifications.php:112
+#: views/html-customer-notifications.php:115
 msgid "If you leave it empty the customer will send the review to your WhatsApp telephone"
 msgstr "Si lo deja vacío el cliente enviará la reseña a su teléfono de WhatsApp"
 
-#: views/html-customer-notifications.php:115
+#: views/html-customer-notifications.php:118
 msgid "Notification preview"
 msgstr "Vista previa de notificación"
 
-#: views/html-customer-notifications.php:118
+#: views/html-customer-notifications.php:121
 msgid "Hi [FIRST_NAME]! Thank you for purchasing from [SHOP_NAME]! How satisfied are you with your purchase? Leave us a review here [REVIEW_LINK]"
 msgstr "Hola [FIRST_NAME], ¡gracias por haber comprado en [SHOP_NAME]! ¿Cuánto estás satisfecho de tu compra? Déjanos una reseña aquí [REVIEW_LINK]"
 
-#: views/html-customer-notifications.php:126
+#: views/html-customer-notifications.php:129
 msgid "Abandoned carts"
 msgstr "Carros abandonados"
 
-#: views/html-customer-notifications.php:132 views/html-seller-notifications.php:56
+#: views/html-customer-notifications.php:135 views/html-seller-notifications.php:56
 msgid "Enable from"
 msgstr "Habilitar desde"
 
-#: views/html-customer-notifications.php:136 views/html-seller-notifications.php:60
+#: views/html-customer-notifications.php:139 views/html-seller-notifications.php:60
 msgid "Enabled"
 msgstr "Activado"
 
-#: views/html-customer-notifications.php:140
+#: views/html-customer-notifications.php:143
 msgid "Send abandoned cart WhatsApp messages to customers and reduce dropout rates."
 msgstr "Envíe mensajes de WhatsApp de carritos abandonados a los clientes y reduzca las tasas de abandono."
 
-#: views/html-customer-notifications.php:155 views/html-customer-notifications.php:173 views/html-customer-notifications.php:191 views/html-customer-notifications.php:209
+#: views/html-customer-notifications.php:158 views/html-customer-notifications.php:176 views/html-customer-notifications.php:194 views/html-customer-notifications.php:212
 msgid "Enable notification"
 msgstr "Habilitar la notificación"
 
-#: views/html-customer-notifications.php:158
+#: views/html-customer-notifications.php:161
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been created! 👍 Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr "👋 Hola [FIRST_NAME], tu número de pedido [ORDER_NUMBER] 🛍 de la tienda [SHOP_NAME] se ha creado 👍 ¿Necesitas ayuda? ➡️➡️➡️ [CONTACT_LINK] _no_ _contestes_ _a_ _este_ _mensaje_"
 
-#: views/html-customer-notifications.php:166
+#: views/html-customer-notifications.php:169
 msgid "Order updated"
 msgstr "Pedido actualizado"
 
-#: views/html-customer-notifications.php:176
+#: views/html-customer-notifications.php:179
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is \"[ORDER_STATUS]\". Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr "👋 Hola [FIRST_NAME], tu número de pedido [ORDER_NUMBER] 🛍 de la tienda [SHOP_NAME] ha sido actualizado y su estado es [ORDER_STATUS] . 👍 ¿Necesitas ayuda? ➡️➡️➡️ [CONTACT_LINK]  _no_ _contestes_ _a_ _este_ _mensaje_"
 
-#: views/html-customer-notifications.php:184
+#: views/html-customer-notifications.php:187
 msgid "Order deleted"
 msgstr "Pedido anulado"
 
-#: views/html-customer-notifications.php:194
+#: views/html-customer-notifications.php:197
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been updated and its status is CANCELED. Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr "👋 Hola, [FIRST_NAME], tu número de pedido \"[ORDER_NUMBER]\" 🛍 de la tienda [SHOP_NAME] ha sido actualizado y su estado es CANCELADO. ¿Necesitas ayuda? ➡️➡️➡️ [CONTACT_LINK] _no_ _contestes_ _a_ _este_ _mensaje_"
 
-#: views/html-customer-notifications.php:212
+#: views/html-customer-notifications.php:215
 msgid "👋 Hi [FIRST_NAME], your order n° \"[ORDER_NUMBER]\" 🛍 for the store [SHOP_NAME] has been shipped! 🚀 Here the shipping info: [SHIPPING_INFO] Need support? ➡️➡️➡️ [CONTACT_LINK]"
 msgstr "👋 Hola [FIRST_NAME], tu número de pedido [ORDER_NUMBER] 🛍 de la tienda [SHOP_NAME] ha sido enviado 🚀 Aquí está la información de envío: [SHIPPING_INFO]. 👍 ¿Necesitas ayuda? ➡️➡️➡️"
 
-#: views/html-customer-notifications.php:216
+#: views/html-customer-notifications.php:219
 msgid "All the fields relating to the Tracking Number are automatic except for the [SHIPPING_INFO] field that you will have to fill in by inserting in the note: “[tracking] followed by the tracking number” that you want to insert in the note. GLS integrates automatically!"
 msgstr "Todos los campos relacionados con el número de seguimiento son automáticos excepto el campo [ENVÍO_INFO] que deberá completar introduciendo en la nota: “[tracking] seguido del número de seguimiento” que desea introducir en la nota. ¡GLS se integra automáticamente!"
 
@@ -1341,11 +1349,11 @@ msgstr "invitar a un amigo"
 msgid "What's New in Spoki"
 msgstr "Novedades de Spoki"
 
-#: views/html-news.php:16
+#: views/html-news.php:18
 msgid "Other changes"
 msgstr "Otros cambios"
 
-#: views/html-news.php:23
+#: views/html-news.php:25
 msgid "Complete feature list"
 msgstr "Lista completa de funciones"
 

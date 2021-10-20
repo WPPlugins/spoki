@@ -85,7 +85,10 @@ if (!$has_wc) : ?>
                         <br/>
                         <label><?php _e('Send notification', "spoki") ?></label>
                         <?php $currentDays = (isset($this->options['woocommerce']['leave_review_days']) && $this->options['woocommerce']['leave_review_days'] !== "") ? $this->options['woocommerce']['leave_review_days'] : 5; ?>
-                        <select name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review_days]" id="leave_review_days" class="regular-text" style="width: 90px">
+                        <select name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review_days]" id="leave_review_days" class="regular-text" style="width: 120px">
+                            <option value="0" <?php echo ($currentDays == 0) ? 'selected' : '' ?>>
+                                <?php _e('immediatly', "spoki") ?>
+                            </option>
                             <option value="1" <?php echo ($currentDays == 1) ? 'selected' : '' ?>>
 								1 <?php _e('day', "spoki") ?>
                             </option>

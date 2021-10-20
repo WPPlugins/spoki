@@ -64,6 +64,7 @@ class Spoki_Abandoned_Carts_Db
 			$sql = "CREATE TABLE $cart_abandonment_db (
 				id BIGINT(20) NOT NULL AUTO_INCREMENT,
 				checkout_id int(11), 
+				order_id int(11),
 				email VARCHAR(100),
 				phone VARCHAR(100),
 				cart_contents LONGTEXT,
@@ -88,6 +89,13 @@ class Spoki_Abandoned_Carts_Db
 			$check_column = (int)array_shift($check_column);
 			if ($check_column == 0) {
 				$wpdb->query("ALTER TABLE $cart_abandonment_db ADD COLUMN `recontacted` boolean DEFAULT 0");
+			}
+
+			// add "order_id" column for version <= 2.9.2
+			$check_column = (array)$wpdb->get_results("SELECT count(COLUMN_NAME) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME = '{$cart_abandonment_db}' AND COLUMN_NAME = 'order_id'")[0];
+			$check_column = (int)array_shift($check_column);
+			if ($check_column == 0) {
+				$wpdb->query("ALTER TABLE $cart_abandonment_db ADD COLUMN `order_id` int(11) DEFAULT null");
 			}
 		}
 	}
