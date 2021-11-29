@@ -15,7 +15,7 @@ if ($has_wc && $is_current_tab) :
 	$is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pro'] == true;
 	$is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_info['plan']['is_credit_based'] == true;
 
-	if (!$is_credit_based && isset($available_coins) && $coins_status != 'ok') { ?>
+	if (!$is_credit_based && $available_coins && $coins_status != 'ok') { ?>
         <div class="notice notice-<?php echo $coins_status == 'expiring' ? 'warning' : 'error' ?>">
             <p>
 				<?php $available_coins > 0 ?

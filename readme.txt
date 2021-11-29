@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 5.8.1
 Requires PHP: 7.2
-Stable tag: 2.9.2
+Stable tag: 2.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,9 @@ If your customers click on the fixed chat button on your site, they will send a 
 19. Invite a friend
 
 == Changelog ==
+
+= 2.9.3 - 2021-11-29 =
+* Handle recontact abandoned carts for recharge accounts
 
 = 2.9.2 - 2021-10-19 =
 * Added "immediatly" option for "Require a review" notification

@@ -19,7 +19,7 @@ if ($is_current_tab) {
 	$account_info = Spoki()->fetch_account_info();
 }
 $is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pro'] == true;
-
+$is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_info['plan']['is_credit_based'] == true;
 ?>
 
 <div <?php if (!$is_current_tab) echo 'style="display:none"' ?>>
@@ -242,11 +242,11 @@ $is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pr
                             </div>
                             <span class="d-flex align-items-center">
                             <a href="<?php echo "?page=" . urlencode(SPOKI_PLUGIN_NAME) . "&tab=" . urlencode($GLOBALS['current_tab']) ?>&section=perform-resend&resend=<?php _e($stat["days"]) ?>">
-                                <button type="button" class="button button-primary" <?php if ($stat["count"] == 0 || $available_coins < $stat["count"]) echo "disabled" ?>>
+                                <button type="button" class="button button-primary" <?php if ($stat["count"] == 0 || (!$is_credit_based && $available_coins < $stat["count"])) echo "disabled" ?>>
                                     <?php _e('Resend Abandoned Cart Notification', "spoki") ?>
                                 </button>
                             </a>
-                            <?php if ($available_coins < $stat["count"]): ?>
+                            <?php if (!$is_credit_based && $available_coins < $stat["count"]): ?>
                                 <p style="margin: 0 1rem; color: red"><?php _e('You don\'t have enough available contacts.', "spoki") ?></p>
                                 <?php if (!$is_pro): ?>
                                     <a href="<?php print($upgrade_url) ?>" target="_blank">
@@ -348,7 +348,7 @@ $is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pr
 			printf(__('Total users to contact: %1$s', "spoki"), count($session_ids));
 			?>
         </p>
-		<?php if ($available_coins < count($session_ids)): ?>
+		<?php if (!$is_credit_based && $available_coins < count($session_ids)): ?>
             <div class="d-flex">
                 <p style="margin: 0 1rem; color: red"><?php _e('You don\'t have enough available contacts.', "spoki") ?></p>
 				<?php if (!$is_pro): ?>
