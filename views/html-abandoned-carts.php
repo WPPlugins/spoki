@@ -157,7 +157,7 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
 			$total_revenue = 0;
 			$account_info = Spoki()->fetch_account_info();
 			$available_coins = $account_info['available_coins'] ?? 0;
-			$upgrade_url = Spoki()->get_plan_link(true);
+			$upgrade_url = Spoki()->get_pro_plan_link();
 
 			foreach ($recontactable_carts as $cart) {
 				$checkout = $spoki_abandoned_carts->get_checkout_details($cart->session_id);
@@ -313,7 +313,7 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
 	<?php if ($is_current_tab && $current_section == 'perform-resend'): ?>
 		<?php
 		$available_coins = $account_info['available_coins'] ?? 0;
-		$upgrade_url = Spoki()->get_plan_link(true);
+		$upgrade_url = Spoki()->get_pro_plan_link();
 		$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
 		$recontactable_carts = $spoki_abandoned_carts->get_recontactable_carts();
 		$session_ids = [];

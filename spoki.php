@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.9.3
+ * Version:           2.10.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -198,7 +198,7 @@ final class WpSpoki
 		add_submenu_page('spoki', __('Settings', "spoki"), __('Settings', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=settings");
 		add_submenu_page('spoki', __('Invite a friend', "spoki"), __('Invite a friend', "spoki"), 'manage_options', "admin.php?page=" . SPOKI_PLUGIN_NAME . "&tab=invite-a-friend");
 		if (!$is_pro) {
-			add_submenu_page('spoki', __('Upgrade', "spoki"), "<span class='color-spoki text-bold'>⇡ " . __('Upgrade', "spoki") . "</span>", 'manage_options', $this->get_plan_link(true));
+			add_submenu_page('spoki', __('Upgrade', "spoki"), "<span class='color-spoki text-bold'>⇡ " . __('Upgrade', "spoki") . "</span>", 'manage_options', $this->get_pro_plan_link());
 		}
 
 		if ($has_woocommerce) {
@@ -1239,32 +1239,13 @@ final class WpSpoki
 	}
 
 	/**
-	 * Get the link to change plan
-	 *
-	 * @param $is_upgrade
-	 * @return string
-	 */
-	public function get_plan_link($is_upgrade): string
-	{
-		$url = $this->shop['language'] == 'it-IT' ? 'https://spoki.it/spoki-flex-acquista-pacchetti-flex/?' : 'https://spoki.it/spoki-flex-acquista-pacchetti-flex/spoki-flex-packages/?';
-
-		if (isset($this->options['account_info']['upgrade_url'])) {
-			$url = $this->options['account_info']['upgrade_url'];
-		}
-		if ($is_upgrade) {
-			$url .= '&is_upgrade=true';
-		}
-		return $url;
-	}
-
-	/**
 	 * Get the link to change plan to pro
 	 *
 	 * @return string
 	 */
 	public function get_pro_plan_link(): string
 	{
-		return 'https://spoki.it/piani-e-prezzi-spoki-pro/?';
+		return 'https://spoki.it/pricing/';
 	}
 
 	/**

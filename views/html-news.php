@@ -8,17 +8,13 @@ if ($is_current_tab) : ?>
         <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/news.png' ?>"/>
         <h3 style="font-weight: 400">
             <ul style="line-height: 1.5;">
-                <li>• Customize buttons Padding</li>
-                <li>• Customize shortcode buttons with custom css, id & class</li>
-                <li>• Put store currency in the message of product & checkout buttons</li>
-                <li>• Added "immediatly" option for "Require a review" notification</li>
-                <li>• Added hours and days options for "Abandoned cart" notification</li>
+                <li>• New pricing linked</li>
             </ul>
         </h3>
-        <h4><?php _e('Other changes', "spoki") ?></h4>
-        <ul>
-            <li>• Minor fixes to prevent null pointers</li>
-        </ul>
+<!--        <h4>--><?php //_e('Other changes', "spoki") ?><!--</h4>-->
+<!--        <ul>-->
+<!--            <li>• Minor fixes to prevent null pointers</li>-->
+<!--        </ul>-->
         <br/>
         <a href="https://wordpress.org/plugins/spoki/#developers" target="_blank">
             <button type="button" class="button button-secondary">

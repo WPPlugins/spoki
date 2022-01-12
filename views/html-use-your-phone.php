@@ -20,9 +20,10 @@ if ($is_current_tab) : ?>
         <li>• <?php _e('Use the <b>Spoki WebApp Platform</b> where you want', "spoki") ?></li>
     </ul>
     <br/>
-    <a href="https://app.spoki.it/wd/32d66dbe-36ff-43f5-a670-837b5e2c4904/" target="_blank">
+
+    <a href="<?php echo Spoki()->get_pro_plan_link() ?>" target="_blank">
         <button type="button" class="button button-primary bg-spoki" style="border: none; padding: 0.25rem 1rem">
-			<?php _e('Contact Us', "spoki") ?>
+			<?php _e('Go to pricing', "spoki") ?>
         </button>
     </a>
 <?php endif; ?>

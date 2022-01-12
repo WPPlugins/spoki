@@ -11,7 +11,7 @@ if ($has_wc && $is_current_tab) :
 	$plan_end = isset($account_info['plan']['end_datetime']) ? (new DateTime($account_info['plan']['end_datetime']))->format('d/m/Y') : null;
 	$available_coins = $account_info['available_coins'] ?? 0;
 	$coins_status = $available_coins < 3 ? 'expired' : ($available_coins < 6 ? 'expiring' : 'ok');
-	$upgrade_url = Spoki()->get_plan_link(true);
+	$upgrade_url = Spoki()->get_pro_plan_link();
 	$is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pro'] == true;
 	$is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_info['plan']['is_credit_based'] == true;
 

@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and Woocommerce notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.9.3\n"
+"Project-Id-Version: Spoki 2.10.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-10-19T15:07:53+00:00\n"
-"PO-Revision-Date: 2021-11-29 11:00+0100\n"
+"POT-Creation-Date: 2022-01-12T15:49:30+00:00\n"
+"PO-Revision-Date: 2022-01-12 16:52+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -159,19 +159,19 @@ msgstr "Estadísticas"
 msgid "Upgrade"
 msgstr "Upgrade"
 
-#: spoki.php:972 views/html-buttons.php:226 views/html-buttons.php:317
+#: spoki.php:1007 views/html-buttons.php:226 views/html-buttons.php:317
 msgid "Chat with us 👋"
 msgstr "Habla con nosotros 👋"
 
-#: spoki.php:1023 spoki.php:1123 views/html-buttons.php:626 views/html-buttons.php:836
+#: spoki.php:1058 spoki.php:1158 views/html-buttons.php:626 views/html-buttons.php:836
 msgid "Request support on WhatsApp"
 msgstr "Solicita ayuda por WhatsApp"
 
-#: spoki.php:1027 spoki.php:1064 spoki.php:1127 views/html-buttons.php:644 views/html-buttons.php:854 views/html-buttons.php:1064
+#: spoki.php:1062 spoki.php:1099 spoki.php:1162 views/html-buttons.php:644 views/html-buttons.php:854 views/html-buttons.php:1064
 msgid "Hi, I want to buy:"
 msgstr "Hola, quiero comprar:"
 
-#: spoki.php:1060 views/html-buttons.php:1046
+#: spoki.php:1095 views/html-buttons.php:1046
 msgid "Order via WhatsApp"
 msgstr "Ordena por WhatsApp"
 
@@ -1349,11 +1349,7 @@ msgstr "invitar a un amigo"
 msgid "What's New in Spoki"
 msgstr "Novedades de Spoki"
 
-#: views/html-news.php:18
-msgid "Other changes"
-msgstr "Otros cambios"
-
-#: views/html-news.php:25
+#: views/html-news.php:21
 msgid "Complete feature list"
 msgstr "Lista completa de funciones"
 
@@ -1705,9 +1701,9 @@ msgstr "<b>Chatea</b> con tus clientes"
 msgid "Use the <b>Spoki WebApp Platform</b> where you want"
 msgstr "Utilice la <b>Plataforma Web Spoki</b> donde desee"
 
-#: views/html-use-your-phone.php:25
-msgid "Contact Us"
-msgstr "Contacta con nosotras"
+#: views/html-use-your-phone.php:26
+msgid "Go to pricing"
+msgstr "Ir a precios"
 
 #: widgets/class-elementor-spoki-button.php:36
 msgid "Spoki WhatsApp Button"
@@ -1776,6 +1772,12 @@ msgstr "Ancho completo"
 #: widgets/class-elementor-spoki-button.php:172
 msgid "Border Type"
 msgstr "Tipo de borde"
+
+#~ msgid "Other changes"
+#~ msgstr "Otros cambios"
+
+#~ msgid "Contact Us"
+#~ msgstr "Contacta con nosotras"
 
 #~ msgid "New"
 #~ msgstr "Nuevo"

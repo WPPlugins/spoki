@@ -131,7 +131,7 @@ if ($has_wc && !$has_spoki_keys) : ?>
         <input type="hidden" name="<?php echo SPOKI_OPTIONS ?>[onboarding][with_wc]" value="1">
 		<div class="enable-spoki-section">
 			<?php submit_button(__("Enable Spoki Free", "spoki")) ?>
-<!--            <a href="--><?php //echo Spoki()->get_plan_link(false) ?><!--" target="_blank">-->
+<!--            <a href="--><?php //echo Spoki()->get_pro_plan_link() ?><!--" target="_blank">-->
 <!--				--><?php //_e("Discover the free features of Spoki Free!", "spoki") ?>
 <!--            </a>-->
         </div>
