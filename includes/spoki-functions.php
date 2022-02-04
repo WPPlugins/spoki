@@ -75,3 +75,36 @@ function spoki_has_elementor(): bool {
 	}
 	return is_plugin_active( 'elementor/elementor.php');
 }
+
+/**
+ * Check if now is not a working day or time
+ * @return bool
+ */
+function spoki_is_non_working_day_time($working_days_times_options): bool {
+	$is_working_days_times_enabled = isset($working_days_times_options['enabled']) && $working_days_times_options['enabled'] == 1;
+	if (!$is_working_days_times_enabled) {
+		return false;
+	}
+
+	$current_week_day = current_time('w');
+	$is_working_today = isset($working_days_times_options['day_' . $current_week_day]) &&  $working_days_times_options['day_' . $current_week_day] == 1;
+	if (!$is_working_today) {
+		return true;
+	}
+	$opening_time = (isset($working_days_times_options['opening_time']) && trim($working_days_times_options['opening_time']) != '') ? $working_days_times_options['opening_time'] : null;
+	$closing_time = (isset($working_days_times_options['closing_time']) && trim($working_days_times_options['closing_time']) != '') ? $working_days_times_options['closing_time'] : null;
+	if (!$opening_time && !$closing_time) {
+		return false;
+	}
+	if ($opening_time) {
+		$is_before_opening = strtotime(current_time('H:i')) <= strtotime($opening_time);
+		if ($is_before_opening) {
+			return true;
+		}
+	}
+	if ($closing_time) {
+		$is_before_closing = strtotime(current_time('H:i')) <= strtotime($closing_time);
+		return !$is_before_closing;
+	}
+	return false;
+}

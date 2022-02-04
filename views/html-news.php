@@ -8,7 +8,9 @@ if ($is_current_tab) : ?>
         <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/news.png' ?>"/>
         <h3 style="font-weight: 400">
             <ul style="line-height: 1.5;">
-                <li>• New pricing linked</li>
+                <li>• Set working days and times</li>
+                <li>• Hide buttons in non-working days and times</li>
+                <li>• Not enable automatically notifications after onboarding</li>
             </ul>
         </h3>
 <!--        <h4>--><?php //_e('Other changes', "spoki") ?><!--</h4>-->

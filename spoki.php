@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.10.0
+ * Version:           2.11.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -325,17 +325,17 @@ final class WpSpoki
 						"delivery_url" => $response['delivery_url'],
 						"onboarding" => null,
 						"woocommerce" => [
-							"order_created" => 1,
-							"order_updated" => 1,
-							"order_deleted" => 1,
-							"order_note_added" => 1,
-							"leave_review" => 1,
+							"order_created" => 0,
+							"order_updated" => 0,
+							"order_deleted" => 0,
+							"order_note_added" => 0,
+							"leave_review" => 0,
 							"leave_review_days" => 5,
-							"order_created_to_seller" => 1,
+							"order_created_to_seller" => 0,
 						],
 						"abandoned_carts" => [
-							"enable_tracking" => 1,
-							"notify_to_admin" => 1,
+							"enable_tracking" => 0,
+							"notify_to_admin" => 0,
 						]
 					]);
 					$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
@@ -922,6 +922,14 @@ final class WpSpoki
 			$id = $attrs['id'] ?? null;
 			$class_names = $attrs['class_names'] ?? null;
 			$custom_css = $attrs['custom_css'] ?? null;
+
+			$hide_non_working = $attrs['hide_non_working'] ?? '';
+			$working_days_times_options = Spoki()->options['working_days_times'];
+			$is_working_days_times_enabled = isset($working_days_times_options['enabled']) && $working_days_times_options['enabled'] == 1;
+			if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($working_days_times_options)) {
+				return;
+			}
+
 			Spoki()->render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $margin, $padding, $color, $border_type, $font_size, '', $id, $class_names, $custom_css);
 		}
 
@@ -977,7 +985,11 @@ final class WpSpoki
 			if ($hide_on_checkout && (is_checkout() || is_checkout_pay_page())) {
 				return;
 			}
-
+			$hide_non_working = isset($this->options['buttons']['fixed_support_button_hide_non_working']) && $this->options['buttons']['fixed_support_button_hide_non_working'] == 1;
+			$is_working_days_times_enabled = isset($this->options['working_days_times']['enabled']) && $this->options['working_days_times']['enabled'] == 1;
+			if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($this->options['working_days_times'])) {
+				return;
+			}
 
 			/** Can render, go on */
 			$prefix = isset($this->options['prefix']) ? $this->options['prefix'] : '';
@@ -1053,6 +1065,12 @@ final class WpSpoki
 	public function render_product_item_listing_button()
 	{
 		global $product;
+		$hide_non_working = isset($this->options['woocommerce']['product_item_listing_button_hide_non_working']) && $this->options['woocommerce']['product_item_listing_button_hide_non_working'] == 1;
+		$is_working_days_times_enabled = isset($this->options['working_days_times']['enabled']) && $this->options['working_days_times']['enabled'] == 1;
+		if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($this->options['working_days_times'])) {
+			return;
+		}
+
 		$prefix = isset($this->options['prefix']) ? $this->options['prefix'] : '';
 		$phone = $prefix . $this->options['telephone'];
 		$cta = __("Request support on WhatsApp", "spoki");
@@ -1090,6 +1108,11 @@ final class WpSpoki
 	public function render_cart_button()
 	{
 		global $product;
+		$hide_non_working = isset($this->options['woocommerce']['cart_button_hide_non_working']) && $this->options['woocommerce']['cart_button_hide_non_working'] == 1;
+		$is_working_days_times_enabled = isset($this->options['working_days_times']['enabled']) && $this->options['working_days_times']['enabled'] == 1;
+		if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($this->options['working_days_times'])) {
+			return;
+		}
 		$prefix = isset($this->options['prefix']) ? $this->options['prefix'] : '';
 		$phone = $prefix . $this->options['telephone'];
 		$cta = __("Order via WhatsApp", "spoki");
@@ -1153,6 +1176,12 @@ final class WpSpoki
 	public function render_single_product_button()
 	{
 		global $product;
+		$hide_non_working = isset($this->options['woocommerce']['single_product_button_hide_non_working']) && $this->options['woocommerce']['single_product_button_hide_non_working'] == 1;
+		$is_working_days_times_enabled = isset($this->options['working_days_times']['enabled']) && $this->options['working_days_times']['enabled'] == 1;
+		if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($this->options['working_days_times'])) {
+			return;
+		}
+
 		$prefix = isset($this->options['prefix']) ? $this->options['prefix'] : '';
 		$phone = $prefix . $this->options['telephone'];
 		$cta = __("Request support on WhatsApp", "spoki");

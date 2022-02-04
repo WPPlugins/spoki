@@ -125,6 +125,14 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'hide_non_working',
+			[
+				'label' => __( 'Hide on non-working days and times', 'spoki' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+			]
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -246,6 +254,14 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 			"left" => isset($attrs['padding']['left']) ? $attrs['padding']['left'] : null,
 			"right" => isset($attrs['padding']['right']) ? $attrs['padding']['right'] : null,
 		];
+
+		$hide_non_working = $attrs['hide_non_working'] ?? '';
+		$working_days_times_options = Spoki()->options['working_days_times'];
+		$is_working_days_times_enabled = isset($working_days_times_options['enabled']) && $working_days_times_options['enabled'] == 1;
+		if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($working_days_times_options)) {
+			return;
+		}
+
 		Spoki()->render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $margin, $padding, $color, $border_type, $font_size, '');
 	}
 

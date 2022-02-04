@@ -421,6 +421,23 @@ if (false == $has_wc) : ?>
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_non_working]">
+						<?php _e('Hide on non-working days and times', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <input type="checkbox" id="fixed_support_button_hide_non_working"
+                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_non_working]"
+                           value="1" <?php if (isset($this->options['buttons']['fixed_support_button_hide_non_working'])) echo checked(1, $this->options['buttons']['fixed_support_button_hide_non_working'], false) ?>>
+
+                    <label for="fixed_support_button_hide_non_working"><?php _e('Hide the button on non-working days and times', "spoki") ?></label>
+                    <p class="description">
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the working days and times in the settings panel', "spoki") ?>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
                     <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_hide_mobile]">
 						<?php _e('Hide on Mobile', "spoki") ?>
                     </label>
@@ -771,6 +788,21 @@ if (false == $has_wc) : ?>
                         </div>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row">
+                        <label><?php _e('Hide on non-working days and times', "spoki") ?></label>
+                    </th>
+                    <td>
+                        <input type="checkbox" id="product_item_listing_button_hide_non_working"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_hide_non_working]"
+                               value="1" <?php if (isset($this->options['woocommerce']['product_item_listing_button_hide_non_working'])) echo checked(1, $this->options['woocommerce']['product_item_listing_button_hide_non_working'], false) ?>>
+
+                        <label for="product_item_listing_button_hide_non_working"><?php _e('Hide the button on non-working days and times', "spoki") ?></label>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the working days and times in the settings panel', "spoki") ?>
+                        </p>
+                    </td>
+                </tr>
             </table>
         </fieldset>
     </div>
@@ -982,6 +1014,21 @@ if (false == $has_wc) : ?>
                         </div>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row">
+                        <label><?php _e('Hide on non-working days and times', "spoki") ?></label>
+                    </th>
+                    <td>
+                        <input type="checkbox" id="single_product_button_hide_non_working"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_hide_non_working]"
+                               value="1" <?php if (isset($this->options['woocommerce']['single_product_button_hide_non_working'])) echo checked(1, $this->options['woocommerce']['single_product_button_hide_non_working'], false) ?>>
+
+                        <label for="single_product_button_hide_non_working"><?php _e('Hide the button on non-working days and times', "spoki") ?></label>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the working days and times in the settings panel', "spoki") ?>
+                        </p>
+                    </td>
+                </tr>
             </table>
         </fieldset>
     </div>
@@ -1191,6 +1238,21 @@ if (false == $has_wc) : ?>
                         </div>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row">
+                        <label><?php _e('Hide on non-working days and times', "spoki") ?></label>
+                    </th>
+                    <td>
+                        <input type="checkbox" id="cart_button_hide_non_working"
+                               name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_hide_non_working]"
+                               value="1" <?php if (isset($this->options['woocommerce']['cart_button_hide_non_working'])) echo checked(1, $this->options['woocommerce']['cart_button_hide_non_working'], false) ?>>
+
+                        <label for="cart_button_hide_non_working"><?php _e('Hide the button on non-working days and times', "spoki") ?></label>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the working days and times in the settings panel', "spoki") ?>
+                        </p>
+                    </td>
+                </tr>
             </table>
         </fieldset>
     </div>
@@ -1239,6 +1301,7 @@ if (false == $has_wc) : ?>
             <li>• <code>class_names</code>: <?php _e('The additional classes of the button.', "spoki") ?></li>
             <li>• <code>custom_css</code>: <?php _e('insert the custom css code for the button there.', "spoki") ?></li>
             <li>• <code>title</code>: <?php _e('The html title attr of the link of the button.', "spoki") ?></li>
+            <li>• <code>hide_non_working</code>: <?php _e('Hide the button on non-working days and times. <i>To enable set value = "1"</i>.', "spoki") ?></li>
         </ul>
         <h4 style="margin-bottom: 0"><?php _e('Example', "spoki") ?> 1</h4>
         <p class="description"><?php _e('Button with cta only.', "spoki") ?></p>

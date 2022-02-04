@@ -40,13 +40,13 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
                 <div class="spoki-phone-container">
                     <input type="text" class="regular-text spoki-phone-prefix"
                            name="<?php echo SPOKI_OPTIONS ?>[prefix]"
-						   <?php if ($is_current_tab) echo 'required' ?>
+						<?php if ($is_current_tab) echo 'required' ?>
                            value="<?php if (isset($this->options['prefix']) && trim($this->options['prefix']) != '') echo $this->options['prefix'] ?>"
                            placeholder="+39"
                     />
                     <input type="tel" class="regular-text"
                            name="<?php echo SPOKI_OPTIONS ?>[telephone]"
-                           <?php if ($is_current_tab) echo 'required' ?>
+						<?php if ($is_current_tab) echo 'required' ?>
                            placeholder="3331234567"
                            value="<?php if (isset($this->options['telephone']) && trim($this->options['telephone']) != '') echo $this->options['telephone'] ?>"
                     />
@@ -134,6 +134,81 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
                 </p>
             </td>
         </tr>
+        <tr>
+            <th scope="row">
+                <label><?php _e('Working Days and Times', "spoki") ?></label>
+            </th>
+            <td>
+                <label>
+                    <input id="working-days-times-toggle" type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[working_days_times][enabled]" value="1" <?php if (isset($this->options['working_days_times']['enabled'])) echo checked(1, $this->options['working_days_times']['enabled'], false) ?>>
+					<?php _e('Enable working days and times', "spoki") ?>
+                </label>
+                <br/>
+                <br/>
+                <label>
+                    <input class="working-field" disabled type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[working_days_times][day_1]" value="1" <?php if (isset($this->options['working_days_times']['day_1'])) echo checked(1, $this->options['working_days_times']['day_1'], false) ?>>
+					<?php _e('Monday', "spoki") ?>
+                </label>
+                <br/>
+                <label>
+                    <input class="working-field" disabled type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[working_days_times][day_2]" value="1" <?php if (isset($this->options['working_days_times']['day_2'])) echo checked(1, $this->options['working_days_times']['day_2'], false) ?>>
+					<?php _e('Tuesday', "spoki") ?>
+                </label>
+                <br/>
+                <label>
+                    <input class="working-field" disabled type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[working_days_times][day_3]" value="1" <?php if (isset($this->options['working_days_times']['day_3'])) echo checked(1, $this->options['working_days_times']['day_3'], false) ?>>
+					<?php _e('Wednesday', "spoki") ?>
+                </label>
+                <br/>
+                <label>
+                    <input class="working-field" disabled type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[working_days_times][day_4]" value="1" <?php if (isset($this->options['working_days_times']['day_4'])) echo checked(1, $this->options['working_days_times']['day_4'], false) ?>>
+					<?php _e('Thursday', "spoki") ?>
+                </label>
+                <br/>
+                <label>
+                    <input class="working-field" disabled type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[working_days_times][day_5]" value="1" <?php if (isset($this->options['working_days_times']['day_5'])) echo checked(1, $this->options['working_days_times']['day_5'], false) ?>>
+					<?php _e('Friday', "spoki") ?>
+                </label>
+                <br/>
+                <label>
+                    <input class="working-field" disabled type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[working_days_times][day_6]" value="1" <?php if (isset($this->options['working_days_times']['day_6'])) echo checked(1, $this->options['working_days_times']['day_6'], false) ?>>
+					<?php _e('Saturday', "spoki") ?>
+                </label>
+                <br/>
+                <label>
+                    <input class="working-field" disabled type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[working_days_times][day_0]" value="1" <?php if (isset($this->options['working_days_times']['day_0'])) echo checked(1, $this->options['working_days_times']['day_0'], false) ?>>
+					<?php _e('Sunday', "spoki") ?>
+                </label>
+                <br/>
+                <br/>
+                <label>
+					<?php _e('Opening Time', "spoki") ?>:
+                    <input class="working-field" disabled type="time"
+                           name="<?php echo SPOKI_OPTIONS ?>[working_days_times][opening_time]"
+                           value="<?php if (isset($this->options['working_days_times']['opening_time']) && trim($this->options['working_days_times']['opening_time']) != '') echo $this->options['working_days_times']['opening_time'] ?>"
+                    >
+                </label>
+                <br/>
+                <br/>
+                <label>
+					<?php _e('Closing Time', "spoki") ?>:
+                    <input class="working-field" disabled type="time"
+                           name="<?php echo SPOKI_OPTIONS ?>[working_days_times][closing_time]"
+                           value="<?php if (isset($this->options['working_days_times']['closing_time']) && trim($this->options['working_days_times']['closing_time']) != '') echo $this->options['working_days_times']['closing_time'] ?>"
+                    >
+                </label>
+                <script>
+                    (function () {
+                        function toggleWorkingFields(enable) {
+                            Array.from(document.getElementsByClassName('working-field')).forEach(el => enable ? el.removeAttribute('disabled') : el.setAttribute('disabled', true))
+                        }
+                        const workingDaysTimeToggleEl = document.getElementById('working-days-times-toggle');
+                        toggleWorkingFields(workingDaysTimeToggleEl.getAttribute('checked'))
+                        workingDaysTimeToggleEl.addEventListener('click', e => toggleWorkingFields(e.target.checked));
+                    })();
+                </script>
+            </td>
+        </tr>
     </table>
     <!--    <script src="--><?php //echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/js/prefixes.js' ?><!--"></script>-->
     <!--    <script>-->
@@ -158,7 +233,7 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
 						echo "<b>" . $account_info['plan']['name'] . "</b> ";
 						if (!$is_pro) {
 							echo "<a href='" . Spoki()->get_pro_plan_link() . "' target='_blank'><button type='button' class='button button-primary bg-spoki' style='border: none;'>" . __('Change plan', "spoki") . "</button></a>";
-                        }
+						}
 					} else {
 						_e('There is no associated Spoki plan.<br/>If you already have a Spoki account insert your Spoki keys below, if not', "spoki");
 						echo " <a href='" . Spoki()->get_pro_plan_link() . "' target='_blank'>" . __('enable Spoki Free', "spoki") . "</a>.";
