@@ -294,10 +294,25 @@ class Spoki_Abandoned_Carts
 
 	public function restore_cart_abandonment_data($fields = array())
 	{
+		// Restore only if user is not logged in.
+		$spoki_session_id = filter_input(INPUT_GET, 'session_id', FILTER_SANITIZE_STRING);
+		if (!$spoki_session_id) {
+			$url_components = parse_url(home_url($_SERVER['REQUEST_URI']));
+			if (isset($url_components['query'])) {
+				parse_str($url_components['query'], $params);
+				if (isset($params["session_id"])) {
+					$spoki_session_id = $params["session_id"];
+				}
+			}
+		}
+
+		if (!$spoki_session_id) {
+			return false;
+		}
+
 		global $woocommerce;
 		$result = array();
-		// Restore only of user is not logged in.
-		$spoki_session_id = filter_input(INPUT_GET, 'session_id', FILTER_SANITIZE_STRING);
+
 		$result = $this->get_checkout_details($spoki_session_id);
 		if (isset($result) && (SPOKI_CART_ABANDONED_ORDER === $result->order_status || SPOKI_CART_LOST_ORDER === $result->order_status)) {
 			WC()->session->set('spoki_session_id', $spoki_session_id);
