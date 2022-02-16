@@ -69,11 +69,51 @@ if (false == $has_wc) : ?>
                 <td>
                 <textarea class="regular-text"
                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_text]"
-                          cols="50" rows="10"
+                          cols="50" rows="5"
                           placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_text']) && $this->options['buttons']['fixed_support_button_text'] !== '') echo $this->options['buttons']['fixed_support_button_text'] ?></textarea>
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Preset message in chat that the customer can send via button to start a conversation', "spoki") ?>
                     </p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_text]">
+						<?php _e('Customer Message on non-working days and times', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <label>
+                        <input id="fixed-support-button-non-working-text-toggle" type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_non_working_text_enabled]"
+                               value="1" <?php if (isset($this->options['buttons']['fixed_support_button_non_working_text_enabled'])) echo checked(1, $this->options['buttons']['fixed_support_button_non_working_text_enabled'], false) ?>>
+						<?php _e('Enable alternative message on non-working days and times', "spoki") ?>
+                    </label>
+                    <br/>
+                    <textarea
+                            id="fixed-support-button-non-working-text"
+                            class="regular-text"
+                            name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_non_working_text]"
+                            cols="50" rows="5"
+                            placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_non_working_text']) && $this->options['buttons']['fixed_support_button_non_working_text'] !== '') echo $this->options['buttons']['fixed_support_button_non_working_text'] ?></textarea>
+                    <p class="description">
+                        <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you this message only the non-working days and times.<br/>Set the working days and times in the settings panel.', "spoki") ?>
+                    </p>
+                    <script>
+                        (function () {
+                            function toggleNonWorkingText(enable) {
+                                const el = document.getElementById('fixed-support-button-non-working-text');
+                                if (enable) {
+                                    el.removeAttribute('disabled');
+                                } else {
+                                    el.setAttribute('disabled', true);
+                                }
+                            }
+
+                            const nonWorkingTextToggleEl = document.getElementById('fixed-support-button-non-working-text-toggle');
+                            toggleNonWorkingText(nonWorkingTextToggleEl.getAttribute('checked'))
+                            nonWorkingTextToggleEl.addEventListener('click', e => toggleNonWorkingText(e.target.checked));
+                        })();
+                    </script>
                 </td>
             </tr>
             <tr>
@@ -308,7 +348,7 @@ if (false == $has_wc) : ?>
             <tr>
                 <th scope="row">
                     <label for="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_content]">
-						<?php _e('Customer Message', "spoki") ?>
+						<?php _e('Label text', "spoki") ?>
                     </label>
                 </th>
                 <td>
@@ -666,6 +706,46 @@ if (false == $has_wc) : ?>
                 </tr>
                 <tr>
                     <th scope="row">
+                        <label for="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_non_working_text_enabled]">
+							<?php _e('Customer Message on non-working days and times', "spoki") ?>
+                        </label>
+                    </th>
+                    <td>
+                        <label>
+                            <input id="product-item-listing-button-non-working-text-toggle" type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_non_working_text_enabled]"
+                                   value="1" <?php if (isset($this->options['woocommerce']['product_item_listing_button_non_working_text_enabled'])) echo checked(1, $this->options['woocommerce']['product_item_listing_button_non_working_text_enabled'], false) ?>>
+							<?php _e('Enable alternative message on non-working days and times', "spoki") ?>
+                        </label>
+                        <br/>
+                        <textarea
+                                id="product-item-listing-button-non-working-text"
+                                class="regular-text"
+                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_non_working_text]"
+                                cols="50" rows="5"
+                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['product_item_listing_button_non_working_text']) && $this->options['woocommerce']['product_item_listing_button_non_working_text'] !== '') echo $this->options['woocommerce']['product_item_listing_button_non_working_text'] ?></textarea>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you this message only the non-working days and times.<br/>Set the working days and times in the settings panel.', "spoki") ?>
+                        </p>
+                        <script>
+                            (function () {
+                                function toggleNonWorkingText(enable) {
+                                    const el = document.getElementById('product-item-listing-button-non-working-text');
+                                    if (enable) {
+                                        el.removeAttribute('disabled');
+                                    } else {
+                                        el.setAttribute('disabled', true);
+                                    }
+                                }
+
+                                const nonWorkingTextToggleEl = document.getElementById('product-item-listing-button-non-working-text-toggle');
+                                toggleNonWorkingText(nonWorkingTextToggleEl.getAttribute('checked'))
+                                nonWorkingTextToggleEl.addEventListener('click', e => toggleNonWorkingText(e.target.checked));
+                            })();
+                        </script>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
                         <label for="product_item_listing_button_color">
 							<?php _e('Color', "spoki") ?>
                         </label>
@@ -888,6 +968,46 @@ if (false == $has_wc) : ?>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you the following message via WhatsApp whenever press on this button', "spoki") ?>
                         </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="<?php echo SPOKI_OPTIONS ?>[buttons][single_product_button_text]">
+							<?php _e('Customer Message on non-working days and times', "spoki") ?>
+                        </label>
+                    </th>
+                    <td>
+                        <label>
+                            <input id="single-product-button-non-working-text-toggle" type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_non_working_text_enabled]"
+                                   value="1" <?php if (isset($this->options['woocommerce']['single_product_button_non_working_text_enabled'])) echo checked(1, $this->options['woocommerce']['single_product_button_non_working_text_enabled'], false) ?>>
+							<?php _e('Enable alternative message on non-working days and times', "spoki") ?>
+                        </label>
+                        <br/>
+                        <textarea
+                                id="single-product-button-non-working-text"
+                                class="regular-text"
+                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_non_working_text]"
+                                cols="50" rows="5"
+                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['single_product_button_non_working_text']) && $this->options['woocommerce']['single_product_button_non_working_text'] !== '') echo $this->options['woocommerce']['single_product_button_non_working_text'] ?></textarea>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you this message only the non-working days and times.<br/>Set the working days and times in the settings panel.', "spoki") ?>
+                        </p>
+                        <script>
+                            (function () {
+                                function toggleNonWorkingText(enable) {
+                                    const el = document.getElementById('single-product-button-non-working-text');
+                                    if (enable) {
+                                        el.removeAttribute('disabled');
+                                    } else {
+                                        el.setAttribute('disabled', true);
+                                    }
+                                }
+
+                                const nonWorkingTextToggleEl = document.getElementById('single-product-button-non-working-text-toggle');
+                                toggleNonWorkingText(nonWorkingTextToggleEl.getAttribute('checked'))
+                                nonWorkingTextToggleEl.addEventListener('click', e => toggleNonWorkingText(e.target.checked));
+                            })();
+                        </script>
                     </td>
                 </tr>
                 <tr>
@@ -1116,6 +1236,46 @@ if (false == $has_wc) : ?>
                 </tr>
                 <tr>
                     <th scope="row">
+                        <label for="<?php echo SPOKI_OPTIONS ?>[buttons][cart_button_text]">
+							<?php _e('Customer Message on non-working days and times', "spoki") ?>
+                        </label>
+                    </th>
+                    <td>
+                        <label>
+                            <input id="cart-button-non-working-text-toggle" type="checkbox" name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_non_working_text_enabled]"
+                                   value="1" <?php if (isset($this->options['woocommerce']['cart_button_non_working_text_enabled'])) echo checked(1, $this->options['woocommerce']['cart_button_non_working_text_enabled'], false) ?>>
+							<?php _e('Enable alternative message on non-working days and times', "spoki") ?>
+                        </label>
+                        <br/>
+                        <textarea
+                                id="cart-button-non-working-text"
+                                class="regular-text"
+                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_non_working_text]"
+                                cols="50" rows="5"
+                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['cart_button_non_working_text']) && $this->options['woocommerce']['cart_button_non_working_text'] !== '') echo $this->options['woocommerce']['cart_button_non_working_text'] ?></textarea>
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you this message only the non-working days and times.<br/>Set the working days and times in the settings panel.', "spoki") ?>
+                        </p>
+                        <script>
+                            (function () {
+                                function toggleNonWorkingText(enable) {
+                                    const el = document.getElementById('cart-button-non-working-text');
+                                    if (enable) {
+                                        el.removeAttribute('disabled');
+                                    } else {
+                                        el.setAttribute('disabled', true);
+                                    }
+                                }
+
+                                const nonWorkingTextToggleEl = document.getElementById('cart-button-non-working-text-toggle');
+                                toggleNonWorkingText(nonWorkingTextToggleEl.getAttribute('checked'))
+                                nonWorkingTextToggleEl.addEventListener('click', e => toggleNonWorkingText(e.target.checked));
+                            })();
+                        </script>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
                         <label for="cart_button_color">
 							<?php _e('Color', "spoki") ?>
                         </label>
@@ -1283,7 +1443,6 @@ if (false == $has_wc) : ?>
         <ul>
             <li>• <code style="color: black">cta</code>: <?php _e('The text inside the button.', "spoki") ?></li>
             <li>• <code style="color: black">message</code>: <?php _e('The text of the message the customer will send to phone via WhatsApp on button click. <i>Default value: ""</i>.', "spoki") ?></li>
-            </li>
             <li>• <code>phone</code>: <?php /* translators: %1$s: Telephone. */
 				printf(__('The WhatsApp telephone that will receive the message. <i>Default value: "%1$s" <small>(Your WhatsApp Telephone)</small></i>.', "spoki"), Spoki()->shop['telephone']) ?></li>
             <li>• <code>color</code>: <?php _e('The background color of the button. <i>Default value: "#23D366"</i>.', "spoki") ?></li>
@@ -1302,6 +1461,8 @@ if (false == $has_wc) : ?>
             <li>• <code>custom_css</code>: <?php _e('insert the custom css code for the button there.', "spoki") ?></li>
             <li>• <code>title</code>: <?php _e('The html title attr of the link of the button.', "spoki") ?></li>
             <li>• <code>hide_non_working</code>: <?php _e('Hide the button on non-working days and times. <i>To enable set value = "1"</i>.', "spoki") ?></li>
+            <li>• <code>enable_non_working_message</code>: <?php _e('Enable alternative message on non-working days and times. <i>To enable set value = "1"</i>.', "spoki") ?></li>
+            <li>• <code>non_working_message</code>: <?php _e('The customer will send you this message only the non-working days and times.', "spoki") ?></li>
         </ul>
         <h4 style="margin-bottom: 0"><?php _e('Example', "spoki") ?> 1</h4>
         <p class="description"><?php _e('Button with cta only.', "spoki") ?></p>

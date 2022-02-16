@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.11.1
+ * Version:           2.12.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -898,10 +898,24 @@ final class WpSpoki
 		 */
 		function spoki_button_shortcode($attrs, $content = null)
 		{
+			$hide_non_working = $attrs['hide_non_working'] ?? '';
+			$working_days_times_options = Spoki()->options['working_days_times'];
+			$is_working_days_times_enabled = isset($working_days_times_options['enabled']) && $working_days_times_options['enabled'] == 1;
+			$is_non_working_day_time = spoki_is_non_working_day_time($working_days_times_options);
+			if ($hide_non_working && $is_working_days_times_enabled && $is_non_working_day_time) {
+				return;
+			}
+
 			$phone = $attrs['phone'] ?? Spoki()->shop['telephone'];
 			$cta = $attrs['cta'] ?? '';
 			$title = $attrs['title'] ?? '';
+
 			$final_message = urlencode($attrs['message'] ?? '');
+			$is_non_working_days_times_text_enabled = $attrs['enable_non_working_message'] ?? '';
+			if ($is_non_working_day_time && $is_non_working_days_times_text_enabled) {
+				$final_message = urlencode($attrs['non_working_message'] ?? '');
+			}
+
 			$additional_class = $attrs['additional_class'] ?? '';
 			$type = 5;
 			$color = $attrs['color'] ?? null;
@@ -922,13 +936,6 @@ final class WpSpoki
 			$id = $attrs['id'] ?? null;
 			$class_names = $attrs['class_names'] ?? null;
 			$custom_css = $attrs['custom_css'] ?? null;
-
-			$hide_non_working = $attrs['hide_non_working'] ?? '';
-			$working_days_times_options = Spoki()->options['working_days_times'];
-			$is_working_days_times_enabled = isset($working_days_times_options['enabled']) && $working_days_times_options['enabled'] == 1;
-			if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($working_days_times_options)) {
-				return;
-			}
 
 			Spoki()->render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $margin, $padding, $color, $border_type, $font_size, '', $id, $class_names, $custom_css);
 		}
@@ -987,7 +994,8 @@ final class WpSpoki
 			}
 			$hide_non_working = isset($this->options['buttons']['fixed_support_button_hide_non_working']) && $this->options['buttons']['fixed_support_button_hide_non_working'] == 1;
 			$is_working_days_times_enabled = isset($this->options['working_days_times']['enabled']) && $this->options['working_days_times']['enabled'] == 1;
-			if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($this->options['working_days_times'])) {
+			$is_non_working_day_time = spoki_is_non_working_day_time($this->options['working_days_times']);
+			if ($hide_non_working && $is_working_days_times_enabled && $is_non_working_day_time) {
 				return;
 			}
 
@@ -995,6 +1003,10 @@ final class WpSpoki
 			$prefix = isset($this->options['prefix']) ? $this->options['prefix'] : '';
 			$phone = $prefix . $this->options['telephone'];
 			$text = $this->options['buttons']['fixed_support_button_text'];
+			$is_non_working_days_times_text_enabled = isset($this->options['buttons']['fixed_support_button_non_working_text_enabled']) && $this->options['buttons']['fixed_support_button_non_working_text_enabled'] == 1;
+			if ($is_non_working_day_time && $is_non_working_days_times_text_enabled) {
+				$text = isset($this->options['buttons']['fixed_support_button_non_working_text']) ? $this->options['buttons']['fixed_support_button_non_working_text'] : "";
+			}
 			$position = $this->options['buttons']['fixed_support_button_position'] == 'Left' ? 'left' : 'right';
 			$border_type = isset($this->options['buttons']['fixed_support_button_border']) ? $this->options['buttons']['fixed_support_button_border'] : 'circle';
 			$size = isset($this->options['buttons']['fixed_support_button_size']) ? $this->options['buttons']['fixed_support_button_size'] : '50';
@@ -1067,7 +1079,8 @@ final class WpSpoki
 		global $product;
 		$hide_non_working = isset($this->options['woocommerce']['product_item_listing_button_hide_non_working']) && $this->options['woocommerce']['product_item_listing_button_hide_non_working'] == 1;
 		$is_working_days_times_enabled = isset($this->options['working_days_times']['enabled']) && $this->options['working_days_times']['enabled'] == 1;
-		if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($this->options['working_days_times'])) {
+		$is_non_working_day_time = spoki_is_non_working_day_time($this->options['working_days_times']);
+		if ($hide_non_working && $is_working_days_times_enabled && $is_non_working_day_time) {
 			return;
 		}
 
@@ -1080,6 +1093,10 @@ final class WpSpoki
 		$message = __("Hi, I want to buy:", "spoki");
 		if (isset($this->options['woocommerce']['product_item_listing_button_text']) && !empty($this->options['woocommerce']['product_item_listing_button_text'])) {
 			$message = $this->options['woocommerce']['product_item_listing_button_text'];
+		}
+		$is_non_working_days_times_text_enabled = isset($this->options['woocommerce']['product_item_listing_button_non_working_text_enabled']) && $this->options['woocommerce']['product_item_listing_button_non_working_text_enabled'] == 1;
+		if ($is_non_working_day_time && $is_non_working_days_times_text_enabled) {
+			$message = isset($this->options['woocommerce']['product_item_listing_button_non_working_text']) ? $this->options['woocommerce']['product_item_listing_button_non_working_text'] : "";
 		}
 		$color = isset($this->options['woocommerce']['product_item_listing_button_color']) ? $this->options['woocommerce']['product_item_listing_button_color'] : '#23D366';
 		$font_size = isset($this->options['woocommerce']['product_item_listing_button_font_size']) ? $this->options['woocommerce']['product_item_listing_button_font_size'] : '12';
@@ -1110,7 +1127,8 @@ final class WpSpoki
 		global $product;
 		$hide_non_working = isset($this->options['woocommerce']['cart_button_hide_non_working']) && $this->options['woocommerce']['cart_button_hide_non_working'] == 1;
 		$is_working_days_times_enabled = isset($this->options['working_days_times']['enabled']) && $this->options['working_days_times']['enabled'] == 1;
-		if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($this->options['working_days_times'])) {
+		$is_non_working_day_time = spoki_is_non_working_day_time($this->options['working_days_times']);
+		if ($hide_non_working && $is_working_days_times_enabled && $is_non_working_day_time) {
 			return;
 		}
 		$prefix = isset($this->options['prefix']) ? $this->options['prefix'] : '';
@@ -1122,6 +1140,10 @@ final class WpSpoki
 		$message = __("Hi, I want to buy:", "spoki");
 		if (isset($this->options['woocommerce']['cart_button_text']) && !empty($this->options['woocommerce']['cart_button_text'])) {
 			$message = $this->options['woocommerce']['cart_button_text'];
+		}
+		$is_non_working_days_times_text_enabled = isset($this->options['woocommerce']['cart_button_non_working_text_enabled']) && $this->options['woocommerce']['cart_button_non_working_text_enabled'] == 1;
+		if ($is_non_working_day_time && $is_non_working_days_times_text_enabled) {
+			$message = isset($this->options['woocommerce']['cart_button_non_working_text']) ? $this->options['woocommerce']['cart_button_non_working_text'] : "";
 		}
 		$color = isset($this->options['woocommerce']['cart_button_color']) ? $this->options['woocommerce']['cart_button_color'] : '#23D366';
 		$font_size = isset($this->options['woocommerce']['cart_button_font_size']) ? $this->options['woocommerce']['cart_button_font_size'] : '12';
@@ -1178,7 +1200,8 @@ final class WpSpoki
 		global $product;
 		$hide_non_working = isset($this->options['woocommerce']['single_product_button_hide_non_working']) && $this->options['woocommerce']['single_product_button_hide_non_working'] == 1;
 		$is_working_days_times_enabled = isset($this->options['working_days_times']['enabled']) && $this->options['working_days_times']['enabled'] == 1;
-		if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($this->options['working_days_times'])) {
+		$is_non_working_day_time = spoki_is_non_working_day_time($this->options['working_days_times']);
+		if ($hide_non_working && $is_working_days_times_enabled && $is_non_working_day_time) {
 			return;
 		}
 
@@ -1191,6 +1214,10 @@ final class WpSpoki
 		$message = __("Hi, I want to buy:", "spoki");
 		if (isset($this->options['woocommerce']['single_product_button_text']) && !empty($this->options['woocommerce']['single_product_button_text'])) {
 			$message = $this->options['woocommerce']['single_product_button_text'];
+		}
+		$is_non_working_days_times_text_enabled = isset($this->options['woocommerce']['single_product_button_non_working_text_enabled']) && $this->options['woocommerce']['single_product_button_non_working_text_enabled'] == 1;
+		if ($is_non_working_day_time && $is_non_working_days_times_text_enabled) {
+			$message = isset($this->options['woocommerce']['single_product_button_non_working_text']) ? $this->options['woocommerce']['single_product_button_non_working_text'] : "";
 		}
 		$position = isset($this->options['woocommerce']['single_product_button_position']) ? $this->options['woocommerce']['single_product_button_position'] : 'after_atc';
 		$color = isset($this->options['woocommerce']['single_product_button_color']) ? $this->options['woocommerce']['single_product_button_color'] : '#23D366';

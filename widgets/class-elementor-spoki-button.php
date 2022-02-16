@@ -126,9 +126,29 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'enable_non_working_message',
+			[
+				'label' => __( 'Enable non-working message', 'spoki' ),
+				'description' => __( 'Enable alternative message on non-working days and times.', 'spoki' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+			]
+		);
+
+		$this->add_control(
+			'non_working_message',
+			[
+				'label' => __( 'Non-working Message', 'spoki' ),
+				'description' => __( 'The customer will send you this message only the non-working days and times.', 'spoki' ),
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'input_type' => 'text',
+				'placeholder' => __( 'Hi, I need more info about your company', 'spoki' ),
+			]
+		);
+
+		$this->add_control(
 			'hide_non_working',
 			[
-				'label' => __( 'Hide on non-working days and times', 'spoki' ),
+				'label' => __( 'Hide on non-working days and times.', 'spoki' ),
 				'type' => \Elementor\Controls_Manager::SWITCHER,
 			]
 		);
@@ -233,10 +253,24 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 	 */
 	protected function render() {
 		$attrs = $this->get_settings_for_display();
+		$hide_non_working = $attrs['hide_non_working'] ?? '';
+		$working_days_times_options = Spoki()->options['working_days_times'];
+		$is_working_days_times_enabled = isset($working_days_times_options['enabled']) && $working_days_times_options['enabled'] == 1;
+		$is_non_working_day_time = spoki_is_non_working_day_time($working_days_times_options);
+		if ($hide_non_working && $is_working_days_times_enabled && $is_non_working_day_time) {
+			return;
+		}
+
 		$phone = $attrs['phone'] !== '' ? $attrs['phone'] : Spoki()->shop['telephone'];
 		$cta = $attrs['cta'] ?? '';
 		$title = $attrs['title'] ?? '';
+
 		$final_message = urlencode($attrs['message'] ?? '');
+		$is_non_working_days_times_text_enabled = $attrs['enable_non_working_message'] ?? '';
+		if ($is_non_working_day_time && $is_non_working_days_times_text_enabled) {
+			$final_message = urlencode($attrs['non_working_message'] ?? '');
+		}
+
 		$additional_class = $attrs['block'] == 'yes' ? 'size-4' : '';
 		$type = 6;
 		$color = $attrs['color'] ?? null;
@@ -254,13 +288,6 @@ class Elementor_Spoki_Button_Widget extends \Elementor\Widget_Base {
 			"left" => isset($attrs['padding']['left']) ? $attrs['padding']['left'] : null,
 			"right" => isset($attrs['padding']['right']) ? $attrs['padding']['right'] : null,
 		];
-
-		$hide_non_working = $attrs['hide_non_working'] ?? '';
-		$working_days_times_options = Spoki()->options['working_days_times'];
-		$is_working_days_times_enabled = isset($working_days_times_options['enabled']) && $working_days_times_options['enabled'] == 1;
-		if ($hide_non_working && $is_working_days_times_enabled && spoki_is_non_working_day_time($working_days_times_options)) {
-			return;
-		}
 
 		Spoki()->render_relative_button($phone, $cta, $title, $final_message, $additional_class, $type, $margin, $padding, $color, $border_type, $font_size, '');
 	}
