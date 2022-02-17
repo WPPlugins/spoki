@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and Woocommerce notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.12.0\n"
+"Project-Id-Version: Spoki 2.12.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2022-02-16T11:10:17+00:00\n"
-"PO-Revision-Date: 2022-02-16 12:17+0100\n"
+"POT-Creation-Date: 2022-02-17T12:17:51+00:00\n"
+"PO-Revision-Date: 2022-02-17 13:18+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
