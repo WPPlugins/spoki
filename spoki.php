@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.12.1
+ * Version:           2.12.2
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -98,7 +98,7 @@ final class WpSpoki
 			"email" => $this->options['email'] ?? get_bloginfo('admin_email'),
 			"language" => $this->options['language'] ?? get_bloginfo('language'),
 			"telephone" => ($this->options['prefix'] ?? '') . ($this->options['telephone'] ?? ''),
-			"contact_link" => isset($this->options['account_info']['contact_link']) ? $this->options['account_info']['contact_link'] : null,
+			"contact_link" => isset($this->options['contact_link']) ? $this->options['contact_link'] : null,
 			"billing_data" => $billing_data,
 			"has_fixed_support_button" => $has_fixed_support_button,
 			"has_product_item_listing_button" => $has_product_item_listing_button,
@@ -1160,8 +1160,11 @@ final class WpSpoki
 			$price = wp_strip_all_tags(wc_price(wc_get_price_including_tax($product)));
 			$encoded_title = urlencode($product_title);
 			$encoded_product_url = urlencode($product_url);
-			$final_message .= "%0D%0A%0D%0A(ID:%20$product_id)%20*$encoded_title*%20$price%20x$qty%0D%0A$encoded_product_url";
+			$final_message .= "%0D%0A%0D%0A_(ID:%20$product_id)_%20*$encoded_title*%20$price%20x$qty%0D%0A$encoded_product_url";
 		}
+		$total = wp_strip_all_tags(wc_price(WC()->cart->get_subtotal()));
+		$final_message .= "%0D%0A%0D%0A*" . __("Total", "spoki") ."*: %20$total%20";
+
 		$furl = get_bloginfo('url');
 		$href = SPOKI_BASE_API_BUTTONS . "?type=4&phone=$phone&text=$final_message&furl=$furl";
 		$title = "$cta";

@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and Woocommerce notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.12.1\n"
+"Project-Id-Version: Spoki 2.12.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2022-02-17T12:17:51+00:00\n"
-"PO-Revision-Date: 2022-02-17 13:18+0100\n"
+"POT-Creation-Date: 2022-05-09T10:02:59+00:00\n"
+"PO-Revision-Date: 2022-05-09 12:04+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -163,17 +163,21 @@ msgstr "Upgrade"
 msgid "Chat with us 👋"
 msgstr "Habla con nosotros 👋"
 
-#: spoki.php:1089 spoki.php:1210 views/html-buttons.php:683 views/html-buttons.php:948
+#: spoki.php:1089 spoki.php:1213 views/html-buttons.php:683 views/html-buttons.php:948
 msgid "Request support on WhatsApp"
 msgstr "Solicita ayuda por WhatsApp"
 
-#: spoki.php:1093 spoki.php:1140 spoki.php:1214 views/html-buttons.php:701 views/html-buttons.php:966 views/html-buttons.php:1231
+#: spoki.php:1093 spoki.php:1140 spoki.php:1217 views/html-buttons.php:701 views/html-buttons.php:966 views/html-buttons.php:1231
 msgid "Hi, I want to buy:"
 msgstr "Hola, quiero comprar:"
 
 #: spoki.php:1136 views/html-buttons.php:1213
 msgid "Order via WhatsApp"
 msgstr "Ordena por WhatsApp"
+
+#: spoki.php:1166
+msgid "Total"
+msgstr "Total"
 
 #: views/html-abandoned-carts.php:28
 msgid "Resend Notification"
@@ -1389,6 +1393,10 @@ msgstr "invitar a un amigo"
 msgid "What's New in Spoki"
 msgstr "Novedades de Spoki"
 
+#: views/html-news.php:15
+msgid "Other changes"
+msgstr "Otros cambios"
+
 #: views/html-news.php:23
 msgid "Complete feature list"
 msgstr "Lista completa de funciones"
@@ -1872,9 +1880,6 @@ msgstr "Ancho completo"
 #: widgets/class-elementor-spoki-button.php:200
 msgid "Border Type"
 msgstr "Tipo de borde"
-
-#~ msgid "Other changes"
-#~ msgstr "Otros cambios"
 
 #~ msgid "Contact Us"
 #~ msgstr "Contacta con nosotras"
