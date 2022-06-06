@@ -2,9 +2,9 @@
 Contributors: reddoak
 Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor whatsapp button,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
 Requires at least: 5.1
-Tested up to: 5.9.4
+Tested up to: 6.0.1
 Requires PHP: 7.2
-Stable tag: 2.12.2
+Stable tag: 2.12.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,9 @@ If your customers click on the fixed chat button on your site, they will send a 
 19. Invite a friend
 
 == Changelog ==
+
+= 2.12.3 - 2022-06-06 =
+* Support to WP 6.0.1
 
 = 2.12.2 - 2022-05-09 =
 * Total in the WooCommerce Cart Button message
