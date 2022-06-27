@@ -84,6 +84,23 @@ if ($has_wc && $has_key && !$has_valid_secret) { ?>
                 />
             </td>
         </tr>
+        <tr>
+            <th scope="row">
+                <label for="<?php echo SPOKI_OPTIONS ?>[default_prefix]">
+					<?php _e('Default prefix', "spoki") ?>
+                </label>
+            </th>
+            <td>
+                <input type="text" class="regular-text spoki-phone-prefix"
+                       name="<?php echo SPOKI_OPTIONS ?>[default_prefix]"
+                       value="<?php if (isset($this->options['default_prefix']) && trim($this->options['default_prefix']) != '') echo $this->options['default_prefix'] ?>"
+                       placeholder="+39"
+                />
+                <p class="description">
+                    <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the default prefix to set if the customer don\'t specify it in the phone number field in the checkout.<br/>If empty Spoki will try to guess it. ', "spoki"); ?>
+                </p>
+            </td>
+        </tr>
 		<?php if ($is_current_tab): ?>
             <tr>
                 <th>

@@ -144,6 +144,11 @@
     -webkit-font-smoothing: antialiased;
 }
 
+.spoki-fixed-btn-label img {
+    max-height: 16px;
+    max-width: 16px;
+    object-fit: contain;
+}
 .spoki-fixed-btn-label.hide-not-hover {
     display: none;
 }

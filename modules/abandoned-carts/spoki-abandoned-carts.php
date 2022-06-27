@@ -161,6 +161,7 @@ class Spoki_Abandoned_Carts
 			'_gdpr_message' => get_option('spoki_ca_gdpr_message'),
 			'_gdpr_nothanks_msg' => __('No Thanks', 'spoki'),
 			'_gdpr_after_no_thanks_msg' => __('You won\'t receive further emails from us, thank you!', 'spoki'),
+			'_default_prefix' => (Spoki()->options['default_prefix'] ?? '') . '',
 			'enable_ca_tracking' => true,
 		);
 
@@ -387,6 +388,13 @@ class Spoki_Abandoned_Carts
 			// Retrieving cart products and their quantities.
 			$products = WC()->cart->get_cart();
 			$current_time = current_time(SPOKI_CA_DATETIME_FORMAT);
+
+			$phone = trim(sanitize_text_field($post_data['spoki_phone']));
+			if ($phone != '' && !str_starts_with($phone, '+')) {
+				$default_prefix = isset($this->options['default_prefix']) ? $this->options['default_prefix'] : '';
+				$phone = $default_prefix . $phone;
+			}
+
 			$other_fields = array(
 				'spoki_billing_company' => $post_data['spoki_billing_company'],
 				'spoki_billing_address_1' => $post_data['spoki_billing_address_1'],
@@ -405,14 +413,14 @@ class Spoki_Abandoned_Carts
 				'spoki_order_comments' => $post_data['spoki_order_comments'],
 				'spoki_first_name' => $post_data['spoki_name'],
 				'spoki_last_name' => $post_data['spoki_surname'],
-				'spoki_phone_number' => $post_data['spoki_phone'],
+				'spoki_phone_number' => $phone,
 				'spoki_location' => $post_data['spoki_country'] . ', ' . $post_data['spoki_city'],
 				'spoki_session_id' => $session_id ?? null,
 			);
 
 			$checkout_details = array(
 				'email' => $post_data['spoki_email'],
-				'phone' => sanitize_text_field($post_data['spoki_phone']),
+				'phone' => $phone,
 				'cart_contents' => serialize($products),
 				'cart_total' => sanitize_text_field($cart_total),
 				'time' => sanitize_text_field($current_time),
@@ -567,11 +575,18 @@ class Spoki_Abandoned_Carts
 		$other_fields = unserialize($checkoutDetails->other_fields);
 		$parts = explode(',', $other_fields['spoki_location']);
 		$country = $parts[0];
+
+		$phone = trim(sanitize_text_field($other_fields['spoki_phone_number']));
+		if ($phone != '' && !str_starts_with($phone, '+')) {
+			$default_prefix = isset($this->options['default_prefix']) ? $this->options['default_prefix'] : '';
+			$phone = $default_prefix . $phone;
+		}
+
 		$options = [
 			'body' => json_encode([
 				'sessionId' => $checkoutDetails->session_id,
 				'email' => $checkoutDetails->email,
-				'phone' => sanitize_text_field($other_fields['spoki_phone_number']),
+				'phone' => $phone,
 				'country' => sanitize_text_field($country),
 				'name' => sanitize_text_field($other_fields['spoki_first_name']) . ' ' . sanitize_text_field($other_fields['spoki_last_name']),
 				'total' => $checkoutDetails->cart_total,

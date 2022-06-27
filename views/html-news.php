@@ -8,13 +8,14 @@ if ($is_current_tab) : ?>
         <img class="cover-image" src="<?php echo plugins_url() . '/' . SPOKI_PLUGIN_NAME . '/assets/images/news.png' ?>"/>
         <h3 style="font-weight: 400">
             <ul style="line-height: 1.5;">
+                <li>• Set default prefix phone numbers</li>
                 <li>• Total in the WooCommerce Cart Button message</li>
                 <li>• Send different message from buttons on non-working days and times</li>
             </ul>
         </h3>
         <h4><?php _e('Other changes', "spoki") ?></h4>
         <ul>
-            <li>• Improved compatibility with custom checkouts</li>
+            <li>• Fixed emoji size in FAB's label</li>
             <li>• Minor fixes</li>
         </ul>
         <br/>

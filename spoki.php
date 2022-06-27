@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.12.3
+ * Version:           2.13.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -99,6 +99,7 @@ final class WpSpoki
 			"language" => $this->options['language'] ?? get_bloginfo('language'),
 			"telephone" => ($this->options['prefix'] ?? '') . ($this->options['telephone'] ?? ''),
 			"contact_link" => isset($this->options['contact_link']) ? $this->options['contact_link'] : null,
+			"default_prefix" => isset($this->options['default_prefix']) ? $this->options['default_prefix'] : null,
 			"billing_data" => $billing_data,
 			"has_fixed_support_button" => $has_fixed_support_button,
 			"has_product_item_listing_button" => $has_product_item_listing_button,
@@ -353,10 +354,11 @@ final class WpSpoki
 				$telephone_changed = $value['telephone'] != $old_value['telephone'];
 				$prefix_changed = $value['prefix'] != $old_value['prefix'];
 				$contact_link_changed = $value['contact_link'] != $old_value['contact_link'];
+				$default_prefix_changed = $value['default_prefix'] != $old_value['default_prefix'];
 				$billing_data_changed = $value['billing_data'] != $old_value['billing_data'];
 
-				if ($shop_name_changed || $email_changed || $telephone_changed || $prefix_changed || $contact_link_changed || $billing_data_changed) {
-					$this->update_spoki_account($value['prefix'] . $value['telephone'], $value['email'], $value['shop_name'], $value['contact_link'], $value['billing_data']);
+				if ($shop_name_changed || $email_changed || $telephone_changed || $prefix_changed || $default_prefix_changed || $contact_link_changed || $billing_data_changed) {
+					$this->update_spoki_account($value['prefix'] . $value['telephone'], $value['email'], $value['shop_name'], $value['contact_link'], $value['default_prefix'], $value['billing_data']);
 				}
 
 				if ($keys_changed) {
@@ -542,10 +544,17 @@ final class WpSpoki
 		$other_fields = unserialize($checkoutDetails->other_fields);
 		$parts = explode(',', $other_fields['spoki_location']);
 		$country = $parts[0];
+
+		$phone = trim(sanitize_text_field($other_fields['spoki_phone_number']));
+		if ($phone != '' && !str_starts_with($phone, '+')) {
+			$default_prefix = isset($this->options['default_prefix']) ? $this->options['default_prefix'] : '';
+			$phone = $default_prefix . $phone;
+		}
+
 		$data = [
 			"customer" => [
 				'email' => $checkoutDetails->email,
-				'phone' => sanitize_text_field($other_fields['spoki_phone_number']),
+				'phone' => $phone,
 				'country' => sanitize_text_field($country),
 				'first_name' => sanitize_text_field($other_fields['spoki_first_name']),
 				'last_name' => sanitize_text_field($other_fields['spoki_last_name']),
@@ -609,9 +618,14 @@ final class WpSpoki
 
 		$parts = explode(',', isset($order_data['billing']['country']) ? $order_data['billing']['country'] : '');
 		$country = $parts[0];
+		$phone = trim(isset($order_data['billing']['phone']) ? $order_data['billing']['phone'] : '');
+		if ($phone != '' && !str_starts_with($phone, '+')) {
+			$default_prefix = isset($this->options['default_prefix']) ? $this->options['default_prefix'] : '';
+			$phone = $default_prefix . $phone;
+		}
 		$customer = [
 			'email' => isset($order_data['billing']['email']) ? $order_data['billing']['email'] : '',
-			'phone' => isset($order_data['billing']['phone']) ? $order_data['billing']['phone'] : '',
+			'phone' => $phone,
 			'country' => $country ?? '',
 			'first_name' => (isset($order_data['billing']['first_name']) ? $order_data['billing']['first_name'] : ''),
 			'last_name' => (isset($order_data['billing']['last_name']) ? $order_data['billing']['last_name'] : ''),
@@ -714,9 +728,10 @@ final class WpSpoki
 	 * @param $email
 	 * @param $shop_name
 	 * @param $contact_link
+	 * @param $default_prefix
 	 * @param $billing_data
 	 */
-	private function update_spoki_account($phone, $email, $shop_name, $contact_link, $billing_data = [])
+	private function update_spoki_account($phone, $email, $shop_name, $contact_link, $default_prefix, $billing_data = [])
 	{
 		$request_params = array(
 			"headers" => array("Authorization" => $this->options['secret'], "language" => $this->shop['language']),
@@ -725,6 +740,7 @@ final class WpSpoki
 				"email" => $email ?: '',
 				"name" => $shop_name ?: '',
 				"contact_link" => $contact_link ?: '',
+				"default_prefix" => $default_prefix ?: '',
 				"zip_code" => $billing_data['zip_code'] ?: '',
 				"province" => $billing_data['province'] ?: '',
 				"country" => $billing_data['country'] ?: '',
@@ -794,6 +810,7 @@ final class WpSpoki
 			"is_leave_review_notification_enabled" => $this->shop['has_leave_review_notification'],
 			"has_cart_recovered_to_seller_notification" => $this->shop['has_cart_recovered_to_seller_notification'],
 			"contact_link" => $this->shop['contact_link'] ?: '',
+			"default_prefix" => $this->shop['default_prefix'] ?: '',
 			"zip_code" => $this->shop['billing_data']['zip_code'] ?: '',
 			"province" => $this->shop['billing_data']['province'] ?: '',
 			"country" => $this->shop['billing_data']['country'] ?: '',
@@ -1163,7 +1180,7 @@ final class WpSpoki
 			$final_message .= "%0D%0A%0D%0A_(ID:%20$product_id)_%20*$encoded_title*%20$price%20x$qty%0D%0A$encoded_product_url";
 		}
 		$total = wp_strip_all_tags(wc_price(WC()->cart->get_subtotal()));
-		$final_message .= "%0D%0A%0D%0A*" . __("Total", "spoki") ."*: %20$total%20";
+		$final_message .= "%0D%0A%0D%0A*" . __("Total", "spoki") . "*: %20$total%20";
 
 		$furl = get_bloginfo('url');
 		$href = SPOKI_BASE_API_BUTTONS . "?type=4&phone=$phone&text=$final_message&furl=$furl";
