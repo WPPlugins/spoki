@@ -296,13 +296,30 @@ class Spoki_Abandoned_Carts
 	public function restore_cart_abandonment_data($fields = array())
 	{
 		// Restore only if user is not logged in.
-		$spoki_session_id = filter_input(INPUT_GET, 'session_id', FILTER_SANITIZE_STRING);
+		$spoki_options = Spoki()->options;
+		$custom_checkout_session_id_param = (isset($spoki_options['custom_checkout_session_id_param']) && $spoki_options['custom_checkout_session_id_param'] != "") ? $spoki_options['custom_checkout_session_id_param'] : "session_id";
+
+		$spoki_session_id = filter_input(INPUT_GET, $custom_checkout_session_id_param, FILTER_SANITIZE_STRING);
 		if (!$spoki_session_id) {
 			$url_components = parse_url(home_url($_SERVER['REQUEST_URI']));
 			if (isset($url_components['query'])) {
 				parse_str($url_components['query'], $params);
-				if (isset($params["session_id"])) {
-					$spoki_session_id = $params["session_id"];
+				if (isset($params[$custom_checkout_session_id_param])) {
+					$spoki_session_id = $params[$custom_checkout_session_id_param];
+				}
+			}
+		}
+
+		if (!$spoki_session_id && $custom_checkout_session_id_param != 'session_id') {
+			$custom_checkout_session_id_param = 'session_id';
+			$spoki_session_id = filter_input(INPUT_GET, $custom_checkout_session_id_param, FILTER_SANITIZE_STRING);
+			if (!$spoki_session_id) {
+				$url_components = parse_url(home_url($_SERVER['REQUEST_URI']));
+				if (isset($url_components['query'])) {
+					parse_str($url_components['query'], $params);
+					if (isset($params[$custom_checkout_session_id_param])) {
+						$spoki_session_id = $params[$custom_checkout_session_id_param];
+					}
 				}
 			}
 		}
@@ -390,7 +407,7 @@ class Spoki_Abandoned_Carts
 			$current_time = current_time(SPOKI_CA_DATETIME_FORMAT);
 
 			$phone = trim(sanitize_text_field($post_data['spoki_phone']));
-			if ($phone != '' && !str_starts_with($phone, '+')) {
+			if ($phone != '' && $phone[0] != '+') {
 				$default_prefix = isset($this->options['default_prefix']) ? $this->options['default_prefix'] : '';
 				$phone = $default_prefix . $phone;
 			}
@@ -576,11 +593,14 @@ class Spoki_Abandoned_Carts
 		$parts = explode(',', $other_fields['spoki_location']);
 		$country = $parts[0];
 
-		$phone = trim(sanitize_text_field($other_fields['spoki_phone_number']));
-		if ($phone != '' && !str_starts_with($phone, '+')) {
+		$phone = trim(sanitize_text_field(isset($other_fields['spoki_phone_number']) ? $other_fields['spoki_phone_number'] : ''));
+		if ($phone != '' && $phone[0] != '+') {
 			$default_prefix = isset($this->options['default_prefix']) ? $this->options['default_prefix'] : '';
 			$phone = $default_prefix . $phone;
 		}
+
+		$checkout_base_url = (isset($this->options['custom_checkout_url']) && $this->options['custom_checkout_url'] != "") ? $this->options['custom_checkout_url'] : wc_get_page_permalink('checkout');
+		$custom_checkout_session_id_param = (isset($this->options['custom_checkout_session_id_param']) && $this->options['custom_checkout_session_id_param'] != "") ? $this->options['custom_checkout_session_id_param'] : "session_id";
 
 		$options = [
 			'body' => json_encode([
@@ -591,7 +611,7 @@ class Spoki_Abandoned_Carts
 				'name' => sanitize_text_field($other_fields['spoki_first_name']) . ' ' . sanitize_text_field($other_fields['spoki_last_name']),
 				'total' => $checkoutDetails->cart_total,
 				'status' => ($order_status == '' ? $checkoutDetails->order_status : $order_status),
-				'checkoutUrl' => get_permalink($checkoutDetails->checkout_id) . '?session_id=' . $checkoutDetails->session_id,
+				'checkoutUrl' => $checkout_base_url . '?' . $custom_checkout_session_id_param . '=' . $checkoutDetails->session_id,
 				'currency' => get_woocommerce_currency(),
 				'wordpressDomain' => get_home_url()
 			]),

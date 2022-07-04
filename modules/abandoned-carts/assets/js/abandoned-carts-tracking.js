@@ -51,6 +51,26 @@
 
         },
 
+        _validate_email: function (value) {
+            var valid = true;
+            if (value.indexOf('@') == -1) {
+                valid = false;
+            } else {
+                var parts = value.split('@');
+                var domain = parts[1];
+                if (domain.indexOf('.') == -1) {
+                    valid = false;
+                } else {
+                    var domainParts = domain.split('.');
+                    var ext = domainParts[1];
+                    if (ext.length > 14 || ext.length < 2) {
+                        valid = false;
+                    }
+                }
+            }
+            return valid;
+        },
+
         _validate_phone: function (value) {
             var phone = value ? (value + "").trim() : '';
             var prefix_length = phone.startsWith('+') ? 3 : (SpokiACVars._default_prefix || '').length
@@ -72,33 +92,42 @@
             // if (isProcessing == true)
             // return;
 
-            var spoki_phone = spoki_cart_abandonment._get_valid_phone(jQuery("#billing_phone").val());
+            var spoki_phone = spoki_cart_abandonment._get_valid_phone(jQuery("#billing_phone").val() || "");
+            var spoki_email = jQuery("#billing_email").val();
+
+            if (typeof spoki_email === 'undefined') {
+                return;
+            }
+
             clearTimeout(timer);
 
-            if (spoki_cart_abandonment._validate_phone(spoki_phone)) { //Checking if the phone number is longer than 3 digit
+            var atposition = spoki_email.indexOf("@");
+            var dotposition = spoki_email.lastIndexOf(".");
+
+            if (!(atposition < 1 || dotposition < atposition + 2 || dotposition + 2 >= spoki_email.length) && spoki_cart_abandonment._validate_phone(spoki_phone)) {
                 //If Phone valid
-                var spoki_email = jQuery("#billing_email").val();
-                var spoki_name = jQuery("#billing_first_name").val();
-                var spoki_surname = jQuery("#billing_last_name").val();
-                var spoki_country = jQuery("#billing_country").val();
-                var spoki_city = jQuery("#billing_city").val();
+                var spoki_email = jQuery("#billing_email").val() || "";
+                var spoki_name = jQuery("#billing_first_name").val() || "";
+                var spoki_surname = jQuery("#billing_last_name").val() || "";
+                var spoki_country = jQuery("#billing_country").val() || "";
+                var spoki_city = jQuery("#billing_city").val() || "";
 
                 //Other fields used for "Remember user input" function
-                var spoki_billing_company = jQuery("#billing_company").val();
-                var spoki_billing_address_1 = jQuery("#billing_address_1").val();
-                var spoki_billing_address_2 = jQuery("#billing_address_2").val();
-                var spoki_billing_state = jQuery("#billing_state").val();
-                var spoki_billing_postcode = jQuery("#billing_postcode").val();
-                var spoki_shipping_first_name = jQuery("#shipping_first_name").val();
-                var spoki_shipping_last_name = jQuery("#shipping_last_name").val();
-                var spoki_shipping_company = jQuery("#shipping_company").val();
-                var spoki_shipping_country = jQuery("#shipping_country").val();
-                var spoki_shipping_address_1 = jQuery("#shipping_address_1").val();
-                var spoki_shipping_address_2 = jQuery("#shipping_address_2").val();
-                var spoki_shipping_city = jQuery("#shipping_city").val();
-                var spoki_shipping_state = jQuery("#shipping_state").val();
-                var spoki_shipping_postcode = jQuery("#shipping_postcode").val();
-                var spoki_order_comments = jQuery("#order_comments").val();
+                var spoki_billing_company = jQuery("#billing_company").val() || "";
+                var spoki_billing_address_1 = jQuery("#billing_address_1").val() || "";
+                var spoki_billing_address_2 = jQuery("#billing_address_2").val() || "";
+                var spoki_billing_state = jQuery("#billing_state").val() || "";
+                var spoki_billing_postcode = jQuery("#billing_postcode").val() || "";
+                var spoki_shipping_first_name = jQuery("#shipping_first_name").val() || "";
+                var spoki_shipping_last_name = jQuery("#shipping_last_name").val() || "";
+                var spoki_shipping_company = jQuery("#shipping_company").val() || "";
+                var spoki_shipping_country = jQuery("#shipping_country").val() || "";
+                var spoki_shipping_address_1 = jQuery("#shipping_address_1").val() || "";
+                var spoki_shipping_address_2 = jQuery("#shipping_address_2").val() || "";
+                var spoki_shipping_city = jQuery("#shipping_city").val() || "";
+                var spoki_shipping_state = jQuery("#shipping_state").val() || "";
+                var spoki_shipping_postcode = jQuery("#shipping_postcode").val() || "";
+                var spoki_order_comments = jQuery("#order_comments").val() || "";
 
                 var data = {
                     action: "spoki_cartflows_save_cart_abandonment_data",
@@ -130,7 +159,7 @@
                 isProcessing = true;
                 timer = setTimeout(
                     function () {
-                        if(spoki_cart_abandonment._get_valid_phone(data.spoki_phone)) {
+                        if (spoki_cart_abandonment._validate_email(data.spoki_email)) {
                             jQuery.post(
                                 SpokiACVars.ajaxurl, data, //Ajaxurl coming from localized script and contains the link to wp-admin/admin-ajax.php file that handles AJAX requests on Wordpress
                                 function (response) {
@@ -141,7 +170,7 @@
                     }, 500
                 );
             } else {
-                //console.log("Not a valid phone");
+                //console.log("Not a valid email");
             }
         }
     }

@@ -109,6 +109,40 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
                 </tr>
                 <tr>
                     <th scope="row">
+                        <label for="<?php echo SPOKI_OPTIONS ?>[custom_checkout_url]">
+							<?php _e('Custom Checkout URL', "spoki") ?>
+                        </label>
+                    </th>
+                    <td>
+                        <input type="text" class="regular-text"
+                               name="<?php echo SPOKI_OPTIONS ?>[custom_checkout_url]"
+                               placeholder="<?php echo wc_get_page_permalink('checkout') ?>"
+                               value="<?php if (isset($this->options['custom_checkout_url']) && trim($this->options['custom_checkout_url']) != '') echo $this->options['custom_checkout_url'] ?>"
+                        />
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('Change only if needed (ex. if you have a custom checkout flow).', "spoki") ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="<?php echo SPOKI_OPTIONS ?>[custom_checkout_session_id_param]">
+							<?php _e('Custom Checkout Session ID Param', "spoki") ?>
+                        </label>
+                    </th>
+                    <td>
+                        <input type="text" class="regular-text"
+                               name="<?php echo SPOKI_OPTIONS ?>[custom_checkout_session_id_param]"
+                               placeholder="session_id"
+                               value="<?php if (isset($this->options['custom_checkout_session_id_param']) && trim($this->options['custom_checkout_session_id_param']) != '') echo $this->options['custom_checkout_session_id_param'] ?>"
+                        />
+                        <p class="description">
+                            <b><?php _e("Note", "spoki") ?></b>: <?php _e('Change only if needed (ex. if you have a custom checkout flow).', "spoki") ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
                         <div style="display: flex; align-items: center">
                             <label for="<?php echo SPOKI_OPTIONS ?>[abandoned_carts][trigger_webhook]" style="white-space: nowrap">
 								<?php _e('Enable Webhook', "spoki") ?>

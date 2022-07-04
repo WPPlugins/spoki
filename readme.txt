@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 6.0.1
 Requires PHP: 7.2
-Stable tag: 2.13.0
+Stable tag: 2.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,9 @@ If your customers click on the fixed chat button on your site, they will send a 
 19. Invite a friend
 
 == Changelog ==
+
+= 2.14.0 - 2022-07-04 =
+* Support Abandoned Carts for customized checkouts (customize checkout_url and session_id param)
 
 = 2.13.0 - 2022-06-27 =
 * Set default prefix phone numbers

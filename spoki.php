@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.13.0
+ * Version:           2.14.0
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -546,10 +546,13 @@ final class WpSpoki
 		$country = $parts[0];
 
 		$phone = trim(sanitize_text_field($other_fields['spoki_phone_number']));
-		if ($phone != '' && !str_starts_with($phone, '+')) {
+		if ($phone != '' && $phone[0] != '+') {
 			$default_prefix = isset($this->options['default_prefix']) ? $this->options['default_prefix'] : '';
 			$phone = $default_prefix . $phone;
 		}
+
+		$checkout_base_url = (isset($this->options['custom_checkout_url']) && $this->options['custom_checkout_url'] != "") ? $this->options['custom_checkout_url'] : wc_get_page_permalink('checkout');
+		$custom_checkout_session_id_param = (isset($this->options['custom_checkout_session_id_param']) && $this->options['custom_checkout_session_id_param'] != "") ? $this->options['custom_checkout_session_id_param'] : "session_id";
 
 		$data = [
 			"customer" => [
@@ -561,7 +564,7 @@ final class WpSpoki
 				'name' => sanitize_text_field($other_fields['spoki_first_name']) . ' ' . sanitize_text_field($other_fields['spoki_last_name']),
 			],
 			"checkout" => [
-				"checkout_url" => get_permalink($checkoutDetails->checkout_id) . '?session_id=' . $checkoutDetails->session_id,
+				"checkout_url" => $checkout_base_url . '?' . $custom_checkout_session_id_param . '=' . $checkoutDetails->session_id,
 				"checkout_info" => $other_fields,
 				"cart_contacted_url" => get_bloginfo('url') . '/wp-json/api/v1/setCartAsContacted',
 				"total" => $checkoutDetails->cart_total,
@@ -619,7 +622,7 @@ final class WpSpoki
 		$parts = explode(',', isset($order_data['billing']['country']) ? $order_data['billing']['country'] : '');
 		$country = $parts[0];
 		$phone = trim(isset($order_data['billing']['phone']) ? $order_data['billing']['phone'] : '');
-		if ($phone != '' && !str_starts_with($phone, '+')) {
+		if ($phone != '' && $phone[0] != '+') {
 			$default_prefix = isset($this->options['default_prefix']) ? $this->options['default_prefix'] : '';
 			$phone = $default_prefix . $phone;
 		}
