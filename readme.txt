@@ -2,9 +2,9 @@
 Contributors: reddoak
 Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor whatsapp button,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
 Requires at least: 5.1
-Tested up to: 6.0.1
+Tested up to: 6.0.2
 Requires PHP: 7.2
-Stable tag: 2.14.0
+Stable tag: 2.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,10 @@ If your customers click on the fixed chat button on your site, they will send a 
 19. Invite a friend
 
 == Changelog ==
+
+= 2.15.0 - 2022-08-23 =
+* Easy connect your Spoki account to the plugin
+* Fixed info icons color
 
 = 2.14.0 - 2022-07-04 =
 * Support Abandoned Carts for customized checkouts (customize checkout_url and session_id param)

@@ -52,7 +52,7 @@
     align-items: center;
 }
 
-.spoki-admin .title img {
+.spoki-admin .title img:not(.emoji) {
     filter: brightness(0);
     height: 2rem;
     margin-left: 0.5rem;
@@ -184,7 +184,8 @@
 
 .spoki-admin .button-info {
     text-decoration: none !important;
-    border: 1px solid #2271b1 !important;
+    border: 1px solid #3C88C3 !important;
+    background-color: #3C88C3 !important;
     border-radius: 50% !important;
     font-size: 14px !important;
     line-height: 12px !important;

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and WooCommerce Notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.14.0\n"
+"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.15.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-07-04T14:01:01+00:00\n"
+"POT-Creation-Date: 2022-08-23T07:56:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -288,7 +288,6 @@ msgstr ""
 #: views/html-customer-notifications.php:143
 #: views/html-customer-notifications.php:219
 #: views/html-onboarding.php:33
-#: views/html-onboarding.php:72
 #: views/html-onboarding.php:93
 #: views/html-onboarding.php:114
 #: views/html-seller-notifications.php:43
@@ -1648,11 +1647,11 @@ msgstr ""
 msgid "What's New in Spoki"
 msgstr ""
 
-#: views/html-news.php:16
+#: views/html-news.php:14
 msgid "Other changes"
 msgstr ""
 
-#: views/html-news.php:24
+#: views/html-news.php:21
 msgid "Complete feature list"
 msgstr ""
 
@@ -1666,13 +1665,13 @@ msgid "Insert your WhatsApp phone number and start using <b>Free WhatsApp button
 msgstr ""
 
 #: views/html-onboarding.php:15
-#: views/html-onboarding.php:53
+#: views/html-onboarding.php:74
 #: views/html-settings.php:36
 msgid "Your WhatsApp Telephone"
 msgstr ""
 
 #: views/html-onboarding.php:33
-#: views/html-onboarding.php:72
+#: views/html-onboarding.php:93
 msgid "Your customers will send messages to this WhatsApp number."
 msgstr ""
 
@@ -1680,22 +1679,29 @@ msgstr ""
 msgid "Confirm your shop info and start sending <b>FREE WhatsApp Notifications</b> to your customers about Orders and Abandoned Carts!"
 msgstr ""
 
-#: views/html-onboarding.php:79
+#: views/html-onboarding.php:53
+msgid "Email Spoki"
+msgstr ""
+
+#: views/html-onboarding.php:67
+msgid "Don't you have a Spoki account?"
+msgstr ""
+
+#: views/html-onboarding.php:67
+msgid "Try the Sandbox"
+msgstr ""
+
+#: views/html-onboarding.php:67
+msgid "or just insert your best email to enable Spoki Free (10 free contacts / month)."
+msgstr ""
+
+#: views/html-onboarding.php:100
 #: views/html-settings.php:62
 msgid "Shop Name"
 msgstr ""
 
-#: views/html-onboarding.php:93
-msgid "Insert the name of your shop."
-msgstr ""
-
-#: views/html-onboarding.php:100
-#: views/html-settings.php:76
-msgid "Your best email"
-msgstr ""
-
 #: views/html-onboarding.php:114
-msgid "We will send you your configuration keys to this email."
+msgid "Insert the name of your shop."
 msgstr ""
 
 #: views/html-onboarding.php:125
@@ -1765,6 +1771,10 @@ msgstr ""
 
 #: views/html-settings.php:55
 msgid "Your customers will send messages to this WhatsApp number"
+msgstr ""
+
+#: views/html-settings.php:76
+msgid "Your best email"
 msgstr ""
 
 #: views/html-settings.php:90

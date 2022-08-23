@@ -49,6 +49,27 @@ if ($has_wc && !$has_spoki_keys) : ?>
         <table class="form-table">
             <tr>
                 <th scope="row">
+                    <label for="<?php echo SPOKI_OPTIONS ?>[onboarding][email]">
+						<?php _e('Email Spoki', "spoki") ?>
+                    </label>
+                </th>
+                <td>
+                    <input type="email" class="regular-text" required
+                           name="<?php echo SPOKI_OPTIONS ?>[onboarding][email]"
+                           placeholder="<?php echo Spoki()->shop['email'] ?>"
+                           value="<?php if (isset($this->options['onboarding']['email']) && $this->options['onboarding']['email'] !== '') {
+							   echo esc_html($this->options['onboarding']['email']);
+						   } else {
+							   echo Spoki()->shop['email'];
+						   } ?>"
+                    />
+                    <p class="description">
+                        <b><?php _e("Don't you have a Spoki account?", "spoki") ?></b><br/><a href='https://spoki.app/register' target='_blank'><?php _e("Try the Sandbox", "spoki") ?></a> <?php _e("or just insert your best email to enable Spoki Free (10 free contacts / month).", "spoki") ?>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
                     <label for="<?php echo SPOKI_OPTIONS ?>[onboarding][telephone]">
 						<?php _e('Your WhatsApp Telephone', "spoki") ?>
                     </label>
@@ -91,27 +112,6 @@ if ($has_wc && !$has_spoki_keys) : ?>
                     />
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e("Insert the name of your shop.", "spoki") ?>
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">
-                    <label for="<?php echo SPOKI_OPTIONS ?>[onboarding][email]">
-						<?php _e('Your best email', "spoki") ?>
-                    </label>
-                </th>
-                <td>
-                    <input type="email" class="regular-text" required
-                           name="<?php echo SPOKI_OPTIONS ?>[onboarding][email]"
-                           placeholder="<?php echo Spoki()->shop['email'] ?>"
-                           value="<?php if (isset($this->options['onboarding']['email']) && $this->options['onboarding']['email'] !== '') {
-							   echo esc_html($this->options['onboarding']['email']);
-						   } else {
-							   echo Spoki()->shop['email'];
-						   } ?>"
-                    />
-                    <p class="description">
-                        <b><?php _e("Note", "spoki") ?></b>: <?php _e("We will send you your configuration keys to this email.", "spoki") ?>
                     </p>
                 </td>
             </tr>

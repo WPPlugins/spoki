@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.14.0\n"
+"Project-Id-Version: Spoki 2.15.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2022-07-04T14:01:01+00:00\n"
-"PO-Revision-Date: 2022-07-04 16:02+0200\n"
+"POT-Creation-Date: 2022-08-23T07:56:53+00:00\n"
+"PO-Revision-Date: 2022-08-23 09:59+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -212,7 +212,7 @@ msgid "days"
 msgstr "giorni"
 
 #: views/html-abandoned-carts.php:87 views/html-abandoned-carts.php:123 views/html-abandoned-carts.php:140 views/html-account-overview.php:233 views/html-buttons.php:59 views/html-buttons.php:75 views/html-buttons.php:99 views/html-buttons.php:137 views/html-buttons.php:154 views/html-buttons.php:172 views/html-buttons.php:191 views/html-buttons.php:210 views/html-buttons.php:229 views/html-buttons.php:268 views/html-buttons.php:287 views/html-buttons.php:330 views/html-buttons.php:374 views/html-buttons.php:391 views/html-buttons.php:408 views/html-buttons.php:450 views/html-buttons.php:475 views/html-buttons.php:492 views/html-buttons.php:509 views/html-buttons.php:526 views/html-buttons.php:667 views/html-buttons.php:686 views/html-buttons.php:703 views/html-buttons.php:727 views/html-buttons.php:760 views/html-buttons.php:882 views/html-buttons.php:915 views/html-buttons.php:932 views/html-buttons.php:951 views/html-buttons.php:969 views/html-buttons.php:993
-#: views/html-buttons.php:1026 views/html-buttons.php:1148 views/html-buttons.php:1181 views/html-buttons.php:1216 views/html-buttons.php:1233 views/html-buttons.php:1257 views/html-buttons.php:1290 views/html-buttons.php:1412 views/html-customer-notifications.php:115 views/html-customer-notifications.php:143 views/html-customer-notifications.php:219 views/html-onboarding.php:33 views/html-onboarding.php:72 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-seller-notifications.php:43 views/html-seller-notifications.php:64 views/html-settings.php:55 views/html-settings.php:100 views/html-settings.php:131 views/html-settings.php:149
+#: views/html-buttons.php:1026 views/html-buttons.php:1148 views/html-buttons.php:1181 views/html-buttons.php:1216 views/html-buttons.php:1233 views/html-buttons.php:1257 views/html-buttons.php:1290 views/html-buttons.php:1412 views/html-customer-notifications.php:115 views/html-customer-notifications.php:143 views/html-customer-notifications.php:219 views/html-onboarding.php:33 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-seller-notifications.php:43 views/html-seller-notifications.php:64 views/html-settings.php:55 views/html-settings.php:100 views/html-settings.php:131 views/html-settings.php:149
 msgid "Note"
 msgstr "Nota"
 
@@ -1405,11 +1405,11 @@ msgstr "invita un amico"
 msgid "What's New in Spoki"
 msgstr "Novità di Spoki"
 
-#: views/html-news.php:16
+#: views/html-news.php:14
 msgid "Other changes"
 msgstr "Altre modifiche"
 
-#: views/html-news.php:24
+#: views/html-news.php:21
 msgid "Complete feature list"
 msgstr "Elenco completo delle funzionalità"
 
@@ -1421,11 +1421,11 @@ msgstr "Benvenuto su Spoki!"
 msgid "Insert your WhatsApp phone number and start using <b>Free WhatsApp buttons</b> on your website!"
 msgstr "Inserisci il tuo numero di telefono WhatsApp e inizia a utilizzare i <b>pulsanti WhatsApp GRATUITI</b> sul tuo sito web!"
 
-#: views/html-onboarding.php:15 views/html-onboarding.php:53 views/html-settings.php:36
+#: views/html-onboarding.php:15 views/html-onboarding.php:74 views/html-settings.php:36
 msgid "Your WhatsApp Telephone"
 msgstr "Il tuo telefono WhatsApp"
 
-#: views/html-onboarding.php:33 views/html-onboarding.php:72
+#: views/html-onboarding.php:33 views/html-onboarding.php:93
 msgid "Your customers will send messages to this WhatsApp number."
 msgstr "I tuoi clienti invieranno messaggi a questo numero WhatsApp."
 
@@ -1433,21 +1433,29 @@ msgstr "I tuoi clienti invieranno messaggi a questo numero WhatsApp."
 msgid "Confirm your shop info and start sending <b>FREE WhatsApp Notifications</b> to your customers about Orders and Abandoned Carts!"
 msgstr "Conferma le informazioni del tuo negozio e inizia a inviare <b>Notifiche WhatsApp GRATUITE</b> ai tuoi clienti di ordini e carrelli abbandonati!"
 
-#: views/html-onboarding.php:79 views/html-settings.php:62
+#: views/html-onboarding.php:53
+msgid "Email Spoki"
+msgstr "Email Spoki"
+
+#: views/html-onboarding.php:67
+msgid "Don't you have a Spoki account?"
+msgstr "Hai già un account Spoki?"
+
+#: views/html-onboarding.php:67
+msgid "Try the Sandbox"
+msgstr "Prova la Sandbox"
+
+#: views/html-onboarding.php:67
+msgid "or just insert your best email to enable Spoki Free (10 free contacts / month)."
+msgstr "oppure inserisci la tua migliore email per abilitare Spoki Free (10 contatti gratuiti/mese)."
+
+#: views/html-onboarding.php:100 views/html-settings.php:62
 msgid "Shop Name"
 msgstr "Nome negozio"
 
-#: views/html-onboarding.php:93
+#: views/html-onboarding.php:114
 msgid "Insert the name of your shop."
 msgstr "Inserisci il nome del tuo negozio."
-
-#: views/html-onboarding.php:100 views/html-settings.php:76
-msgid "Your best email"
-msgstr "La tua migliore email"
-
-#: views/html-onboarding.php:114
-msgid "We will send you your configuration keys to this email."
-msgstr "Ti invieremo le tue chiavi di configurazione a questa email."
 
 #: views/html-onboarding.php:125 views/html-settings.php:447
 msgid "I accept"
@@ -1513,6 +1521,10 @@ msgstr "Queste informazioni sull’account verranno utilizzate per far funzionar
 #: views/html-settings.php:55
 msgid "Your customers will send messages to this WhatsApp number"
 msgstr "I tuoi clienti invieranno messaggi a questo numero WhatsApp"
+
+#: views/html-settings.php:76
+msgid "Your best email"
+msgstr "La tua migliore email"
 
 #: views/html-settings.php:90
 msgid "Default prefix"
@@ -1900,6 +1912,9 @@ msgstr "Lunghezza Piena"
 msgid "Border Type"
 msgstr "Tipo Bordo"
 
+#~ msgid "We will send you your configuration keys to this email."
+#~ msgstr "Ti invieremo le tue chiavi di configurazione a questa email."
+
 #~ msgid "Contact Us"
 #~ msgstr "Contattaci"
 
@@ -2081,9 +2096,6 @@ msgstr "Tipo Bordo"
 
 #~ msgid "Discover the free features of Spoki Free!"
 #~ msgstr "Scopri le funzionalità gratuite di Spoki Free!"
-
-#~ msgid "Do you already have Spoki?"
-#~ msgstr "Hai già Spoki?"
 
 #~ msgid "Insert your Spoki keys"
 #~ msgstr "Inserisci le tue chiavi Spoki"
