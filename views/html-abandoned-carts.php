@@ -79,7 +79,6 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
                             foreach ([2, 3, 4, 5] as $day): ?>
                             <option value="<?php _e($day * 24 * 60) ?>" <?php echo ($current == $day * 24 * 60) ? 'selected' : '' ?>>
 								<?php _e($day) ?> <?php _e('days', "spoki") ?>
-                            </option>
                             <?php endforeach; ?>
                         </select>
                         <label for="enable_tracking"></label>
@@ -116,7 +115,7 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
                     <td>
                         <input type="text" class="regular-text"
                                name="<?php echo SPOKI_OPTIONS ?>[custom_checkout_url]"
-                               placeholder="<?php echo wc_get_page_permalink('checkout') ?>"
+                               placeholder="<?php if ($has_wc) echo wc_get_page_permalink('checkout') ?>"
                                value="<?php if (isset($this->options['custom_checkout_url']) && trim($this->options['custom_checkout_url']) != '') echo $this->options['custom_checkout_url'] ?>"
                         />
                         <p class="description">

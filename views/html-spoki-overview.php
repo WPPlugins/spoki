@@ -42,6 +42,6 @@
 <li>- Send unlimited messages to your customers</li>
 <li>- Multilanguage notifications</li>
 <li>- 100&percnt; compatible with WooCommerce</li>
-</ul>', "spoki"), 'https://woocommerce.spoki.it/', 'https://spoki.it/spoki-flex/', 'https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin');
+</ul>', "spoki"), 'https://woocommerce.spoki.it/', 'https://spoki.it/spoki-flex/', 'https://api.whatsapp.com/send/?phone=393666989618&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin');
 	?>
 </div>

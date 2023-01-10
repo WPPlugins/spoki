@@ -44,7 +44,7 @@ if ($is_current_tab) : ?>
                 return;
             }
             const message = `<?php /* translators: %1$s: Domain.*/printf(__('Hi Spoki, my website is %1$s. I invited a friend with the website follow: ', "spoki"), get_bloginfo('url') ) ?>`.trim() + url;
-            window.open('https://api.whatsapp.com/send/?phone=447782375016&text=' + encodeURI(message))
+            window.open('https://api.whatsapp.com/send/?phone=393666989618&text=' + encodeURI(message))
         });
     </script>
 <?php elseif ($has_wc && !$is_credit_based && $GLOBALS['current_tab'] == 'welcome'): ?>

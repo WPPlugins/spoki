@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 6.0.2
 Requires PHP: 7.2
-Stable tag: 2.15.1
+Stable tag: 2.15.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ WhatsApp full integration for your website! Recover Abandoned Carts, send Order 
 - 🖥 Insert the Whatsapp Floating Button on your website
 - 🛍 Insert Whatsapp Chat Buttons For WooCommerce (Shop page, Product page, Cart page)
 
-[Demo](https://woocommerce.spoki.it/) | [What is Spoki?](https://spoki.it/spoki-flex/) | [Support](https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20info%20about%20Spoki%20Plugin.)
+[Demo](https://woocommerce.spoki.it/) | [What is Spoki?](https://spoki.it/spoki-flex/) | [Support](https://api.whatsapp.com/send/?phone=393666989618&text=Hi%20Spoki,%20I%20need%20info%20about%20Spoki%20Plugin.)
 
 ## 🚀 The advantages of using Spoki in your Business
 
@@ -76,7 +76,7 @@ Spoki is the Wordpress plugin that uses the official WhatsApp Business API to:
 💥 **You will be able to manage 10 free contacts every month**
 Each month Spoki will allow you to manage 10 free contacts per month.
 
-[See the plans](https://spoki.it/spoki-flex-acquista-pacchetti-flex/spoki-flex-packages/)
+[See the plans](https://spoki.it/pricing/)
 
 💥 **No activation fee**
 You will not be charged any account activation fees to use Spoki
@@ -184,6 +184,11 @@ If your customers click on the fixed chat button on your site, they will send a 
 19. Invite a friend
 
 == Changelog ==
+
+= 2.15.2 - 2023-01-10 =
+* Fix if WooCommerce is not installed
+* New support phone
+* New Upgrade Spoki link
 
 = 2.15.1 - 2022-08-23 =
 * Minor fix it translation

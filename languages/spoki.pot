@@ -1,15 +1,15 @@
-# Copyright (C) 2022 Reddoak Srl
+# Copyright (C) 2023 Reddoak Srl
 # This file is distributed under the same license as the Spoki - Chat Buttons and WooCommerce Notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.15.1\n"
+"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.15.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-08-23T08:06:54+00:00\n"
+"POT-Creation-Date: 2023-01-10T16:16:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -131,7 +131,7 @@ msgstr ""
 #: includes/page-setup.php:63
 #: spoki.php:198
 #: views/html-abandoned-carts.php:36
-#: views/html-abandoned-carts.php:340
+#: views/html-abandoned-carts.php:339
 #: views/html-account-overview.php:264
 #: views/html-customer-notifications.php:136
 #: views/html-seller-notifications.php:57
@@ -169,8 +169,8 @@ msgid "Statistics"
 msgstr ""
 
 #: spoki.php:202
-#: views/html-abandoned-carts.php:288
-#: views/html-abandoned-carts.php:391
+#: views/html-abandoned-carts.php:287
+#: views/html-abandoned-carts.php:390
 #: views/html-account-overview.php:28
 #: views/html-account-overview.php:168
 #: views/html-account-overview.php:195
@@ -241,9 +241,9 @@ msgstr ""
 msgid "days"
 msgstr ""
 
-#: views/html-abandoned-carts.php:87
-#: views/html-abandoned-carts.php:123
-#: views/html-abandoned-carts.php:140
+#: views/html-abandoned-carts.php:86
+#: views/html-abandoned-carts.php:122
+#: views/html-abandoned-carts.php:139
 #: views/html-account-overview.php:233
 #: views/html-buttons.php:59
 #: views/html-buttons.php:75
@@ -299,45 +299,45 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
-#: views/html-abandoned-carts.php:87
+#: views/html-abandoned-carts.php:86
 msgid "The cart will be considered abandoned if the order is not completed within the selected time."
 msgstr ""
 
-#: views/html-abandoned-carts.php:94
+#: views/html-abandoned-carts.php:93
 msgid "Notify recovery to admin"
 msgstr ""
 
 #. translators: %1$s: Telephone
-#: views/html-abandoned-carts.php:105
+#: views/html-abandoned-carts.php:104
 msgid "Send a <b>cart recovered notification</b> to your WhatsApp Telephone <small>(%1$s)</small>"
 msgstr ""
 
-#: views/html-abandoned-carts.php:113
+#: views/html-abandoned-carts.php:112
 msgid "Custom Checkout URL"
 msgstr ""
 
-#: views/html-abandoned-carts.php:123
-#: views/html-abandoned-carts.php:140
+#: views/html-abandoned-carts.php:122
+#: views/html-abandoned-carts.php:139
 msgid "Change only if needed (ex. if you have a custom checkout flow)."
 msgstr ""
 
-#: views/html-abandoned-carts.php:130
+#: views/html-abandoned-carts.php:129
 msgid "Custom Checkout Session ID Param"
 msgstr ""
 
-#: views/html-abandoned-carts.php:148
+#: views/html-abandoned-carts.php:147
 msgid "Enable Webhook"
 msgstr ""
 
-#: views/html-abandoned-carts.php:152
+#: views/html-abandoned-carts.php:151
 msgid "Spoki PRO"
 msgstr ""
 
-#: views/html-abandoned-carts.php:163
+#: views/html-abandoned-carts.php:162
 msgid " Allows you to trigger webhook automatically upon cart abandonment and recovery"
 msgstr ""
 
-#: views/html-abandoned-carts.php:170
+#: views/html-abandoned-carts.php:169
 #: views/html-buttons.php:10
 #: views/html-buttons.php:1545
 #: views/html-customer-notifications.php:8
@@ -347,94 +347,94 @@ msgstr ""
 msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
 msgstr ""
 
-#: views/html-abandoned-carts.php:179
-#: views/html-abandoned-carts.php:280
+#: views/html-abandoned-carts.php:178
+#: views/html-abandoned-carts.php:279
 msgid "Resend Abandoned Cart Notification"
 msgstr ""
 
-#: views/html-abandoned-carts.php:182
+#: views/html-abandoned-carts.php:181
 msgid "<b>Resend</b> the abandoned cart WhatsApp message <b>to those who have not converted</b> their cart yet."
 msgstr ""
 
-#: views/html-abandoned-carts.php:186
+#: views/html-abandoned-carts.php:185
 msgid "⚠️ <b>Attention!</b> You can resend the abandoned cart notification <i>only once</i> to preserve the quality of your WhatsApp conversations and avoid massive SPAM."
 msgstr ""
 
-#: views/html-abandoned-carts.php:219
+#: views/html-abandoned-carts.php:218
 msgid "All Recontactable Users"
 msgstr ""
 
-#: views/html-abandoned-carts.php:229
+#: views/html-abandoned-carts.php:228
 msgid "Total Count"
 msgstr ""
 
-#: views/html-abandoned-carts.php:232
+#: views/html-abandoned-carts.php:231
 msgid "People you can send the abandoned cart message to for the second time"
 msgstr ""
 
-#: views/html-abandoned-carts.php:242
+#: views/html-abandoned-carts.php:241
 msgid "Total Revenue"
 msgstr ""
 
-#: views/html-abandoned-carts.php:245
+#: views/html-abandoned-carts.php:244
 msgid "Total revenue of abandoned carts that you can recontact"
 msgstr ""
 
-#: views/html-abandoned-carts.php:260
+#: views/html-abandoned-carts.php:259
 msgid "Less then 5 days ago"
 msgstr ""
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:263
+#: views/html-abandoned-carts.php:262
 msgid "%1$s+ days ago"
 msgstr ""
 
 #. translators: %1$s: LessThan.
-#: views/html-abandoned-carts.php:272
+#: views/html-abandoned-carts.php:271
 msgid "less than %1$s days ago"
 msgstr ""
 
-#: views/html-abandoned-carts.php:284
-#: views/html-abandoned-carts.php:387
+#: views/html-abandoned-carts.php:283
+#: views/html-abandoned-carts.php:386
 msgid "You don't have enough available contacts."
 msgstr ""
 
-#: views/html-abandoned-carts.php:301
+#: views/html-abandoned-carts.php:300
 msgid "Count"
 msgstr ""
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:306
+#: views/html-abandoned-carts.php:305
 msgid "Count of carts abandoned for more than %1$s days that you can contact again."
 msgstr ""
 
-#: views/html-abandoned-carts.php:317
+#: views/html-abandoned-carts.php:316
 msgid "Revenue"
 msgstr ""
 
-#: views/html-abandoned-carts.php:322
+#: views/html-abandoned-carts.php:321
 msgid "Revenue of carts abandoned for less than 5 days that you can recontact."
 msgstr ""
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:325
+#: views/html-abandoned-carts.php:324
 msgid "Revenue of carts abandoned for more than %1$s days that you can recontact."
 msgstr ""
 
-#: views/html-abandoned-carts.php:338
+#: views/html-abandoned-carts.php:337
 msgid "Enable the Abandoned Cart Tracking before continue."
 msgstr ""
 
-#: views/html-abandoned-carts.php:377
+#: views/html-abandoned-carts.php:376
 msgid "Resending Abandoned Cart Notifications..."
 msgstr ""
 
 #. translators: %1$s: Count
-#: views/html-abandoned-carts.php:382
+#: views/html-abandoned-carts.php:381
 msgid "Total users to contact: %1$s"
 msgstr ""
 
-#: views/html-abandoned-carts.php:399
+#: views/html-abandoned-carts.php:398
 msgid "Please don't close the page before the process finish."
 msgstr ""
 
@@ -1651,7 +1651,7 @@ msgstr ""
 msgid "Other changes"
 msgstr ""
 
-#: views/html-news.php:21
+#: views/html-news.php:23
 msgid "Complete feature list"
 msgstr ""
 

@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.15.1\n"
+"Project-Id-Version: Spoki 2.15.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2022-08-23T08:06:54+00:00\n"
-"PO-Revision-Date: 2022-08-23 10:07+0200\n"
+"POT-Creation-Date: 2023-01-10T16:16:05+00:00\n"
+"PO-Revision-Date: 2023-01-10 17:17+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -123,7 +123,7 @@ msgstr "Notifiche cliente"
 msgid "Seller Notifications"
 msgstr "Notifiche venditore"
 
-#: includes/page-setup.php:63 spoki.php:198 views/html-abandoned-carts.php:36 views/html-abandoned-carts.php:340 views/html-account-overview.php:264 views/html-customer-notifications.php:136 views/html-seller-notifications.php:57
+#: includes/page-setup.php:63 spoki.php:198 views/html-abandoned-carts.php:36 views/html-abandoned-carts.php:339 views/html-account-overview.php:264 views/html-customer-notifications.php:136 views/html-seller-notifications.php:57
 msgid "Abandoned Carts"
 msgstr "Carrelli Abbandonati"
 
@@ -155,7 +155,7 @@ msgstr "Non riceverai più email da noi, grazie!"
 msgid "Statistics"
 msgstr "Statistiche"
 
-#: spoki.php:202 views/html-abandoned-carts.php:288 views/html-abandoned-carts.php:391 views/html-account-overview.php:28 views/html-account-overview.php:168 views/html-account-overview.php:195
+#: spoki.php:202 views/html-abandoned-carts.php:287 views/html-abandoned-carts.php:390 views/html-account-overview.php:28 views/html-account-overview.php:168 views/html-account-overview.php:195
 msgid "Upgrade"
 msgstr "Upgrade"
 
@@ -211,138 +211,138 @@ msgstr "ore"
 msgid "days"
 msgstr "giorni"
 
-#: views/html-abandoned-carts.php:87 views/html-abandoned-carts.php:123 views/html-abandoned-carts.php:140 views/html-account-overview.php:233 views/html-buttons.php:59 views/html-buttons.php:75 views/html-buttons.php:99 views/html-buttons.php:137 views/html-buttons.php:154 views/html-buttons.php:172 views/html-buttons.php:191 views/html-buttons.php:210 views/html-buttons.php:229 views/html-buttons.php:268 views/html-buttons.php:287 views/html-buttons.php:330 views/html-buttons.php:374 views/html-buttons.php:391 views/html-buttons.php:408 views/html-buttons.php:450 views/html-buttons.php:475 views/html-buttons.php:492 views/html-buttons.php:509 views/html-buttons.php:526 views/html-buttons.php:667 views/html-buttons.php:686 views/html-buttons.php:703 views/html-buttons.php:727 views/html-buttons.php:760 views/html-buttons.php:882 views/html-buttons.php:915 views/html-buttons.php:932 views/html-buttons.php:951 views/html-buttons.php:969 views/html-buttons.php:993
+#: views/html-abandoned-carts.php:86 views/html-abandoned-carts.php:122 views/html-abandoned-carts.php:139 views/html-account-overview.php:233 views/html-buttons.php:59 views/html-buttons.php:75 views/html-buttons.php:99 views/html-buttons.php:137 views/html-buttons.php:154 views/html-buttons.php:172 views/html-buttons.php:191 views/html-buttons.php:210 views/html-buttons.php:229 views/html-buttons.php:268 views/html-buttons.php:287 views/html-buttons.php:330 views/html-buttons.php:374 views/html-buttons.php:391 views/html-buttons.php:408 views/html-buttons.php:450 views/html-buttons.php:475 views/html-buttons.php:492 views/html-buttons.php:509 views/html-buttons.php:526 views/html-buttons.php:667 views/html-buttons.php:686 views/html-buttons.php:703 views/html-buttons.php:727 views/html-buttons.php:760 views/html-buttons.php:882 views/html-buttons.php:915 views/html-buttons.php:932 views/html-buttons.php:951 views/html-buttons.php:969 views/html-buttons.php:993
 #: views/html-buttons.php:1026 views/html-buttons.php:1148 views/html-buttons.php:1181 views/html-buttons.php:1216 views/html-buttons.php:1233 views/html-buttons.php:1257 views/html-buttons.php:1290 views/html-buttons.php:1412 views/html-customer-notifications.php:115 views/html-customer-notifications.php:143 views/html-customer-notifications.php:219 views/html-onboarding.php:33 views/html-onboarding.php:93 views/html-onboarding.php:114 views/html-seller-notifications.php:43 views/html-seller-notifications.php:64 views/html-settings.php:55 views/html-settings.php:100 views/html-settings.php:131 views/html-settings.php:149
 msgid "Note"
 msgstr "Nota"
 
-#: views/html-abandoned-carts.php:87
+#: views/html-abandoned-carts.php:86
 msgid "The cart will be considered abandoned if the order is not completed within the selected time."
 msgstr "Il carrello sarà considerato abbandonato se l’ordine non sarà completato entro il tempo selezionato."
 
-#: views/html-abandoned-carts.php:94
+#: views/html-abandoned-carts.php:93
 msgid "Notify recovery to admin"
 msgstr "Notifica il recupero all’amministratore"
 
 #. translators: %1$s: Telephone
-#: views/html-abandoned-carts.php:105
+#: views/html-abandoned-carts.php:104
 msgid "Send a <b>cart recovered notification</b> to your WhatsApp Telephone <small>(%1$s)</small>"
 msgstr "Invia la <b>notifica carrello recuperato</b> al tuo telefono WhatsApp <small>(%1$s)</small>"
 
-#: views/html-abandoned-carts.php:113
+#: views/html-abandoned-carts.php:112
 msgid "Custom Checkout URL"
 msgstr "Checkout URL Personalizzato"
 
-#: views/html-abandoned-carts.php:123 views/html-abandoned-carts.php:140
+#: views/html-abandoned-carts.php:122 views/html-abandoned-carts.php:139
 msgid "Change only if needed (ex. if you have a custom checkout flow)."
 msgstr "Modifica solo se necessario (es. se hai un flusso di pagamento personalizzato)."
 
-#: views/html-abandoned-carts.php:130
+#: views/html-abandoned-carts.php:129
 msgid "Custom Checkout Session ID Param"
 msgstr "Parametro Checkout Session ID Personalizzato"
 
-#: views/html-abandoned-carts.php:148
+#: views/html-abandoned-carts.php:147
 msgid "Enable Webhook"
 msgstr "Abilita Webhook"
 
-#: views/html-abandoned-carts.php:152
+#: views/html-abandoned-carts.php:151
 msgid "Spoki PRO"
 msgstr "Spoki PRO"
 
-#: views/html-abandoned-carts.php:163
+#: views/html-abandoned-carts.php:162
 msgid " Allows you to trigger webhook automatically upon cart abandonment and recovery"
 msgstr " Consente di attivare automaticamente il webhook in caso di abbandono e recupero del carrello"
 
-#: views/html-abandoned-carts.php:170 views/html-buttons.php:10 views/html-buttons.php:1545 views/html-customer-notifications.php:8 views/html-customer-notifications.php:229 views/html-seller-notifications.php:9 views/html-seller-notifications.php:74
+#: views/html-abandoned-carts.php:169 views/html-buttons.php:10 views/html-buttons.php:1545 views/html-customer-notifications.php:8 views/html-customer-notifications.php:229 views/html-seller-notifications.php:9 views/html-seller-notifications.php:74
 msgid "Install and activate the <strong>WooCommerce</strong> plugin to enable the Spoki features for WooCommerce."
 msgstr "Installa e attiva il plug-in <strong>WooCommerce</strong> per abilitare le funzionalità Spoki per WooCommerce."
 
-#: views/html-abandoned-carts.php:179 views/html-abandoned-carts.php:280
+#: views/html-abandoned-carts.php:178 views/html-abandoned-carts.php:279
 msgid "Resend Abandoned Cart Notification"
 msgstr "Rinvia la notifica di carrello abbandonato"
 
-#: views/html-abandoned-carts.php:182
+#: views/html-abandoned-carts.php:181
 msgid "<b>Resend</b> the abandoned cart WhatsApp message <b>to those who have not converted</b> their cart yet."
 msgstr "<b>Rinvia</b> il messaggio WhatsApp di carrello abbandonato <b>a coloro che non hanno ancora convertito</b> il carrello in ordine."
 
-#: views/html-abandoned-carts.php:186
+#: views/html-abandoned-carts.php:185
 msgid "⚠️ <b>Attention!</b> You can resend the abandoned cart notification <i>only once</i> to preserve the quality of your WhatsApp conversations and avoid massive SPAM."
 msgstr "⚠️ <b>Attenzione!</b> Puoi inviare nuovamente la notifica del carrello abbandonato <i>solo una volta</i> per preservare la qualità delle tue conversazioni WhatsApp ed evitare massicci SPAM."
 
-#: views/html-abandoned-carts.php:219
+#: views/html-abandoned-carts.php:218
 msgid "All Recontactable Users"
 msgstr "Tutti gli utenti ricontattabili"
 
-#: views/html-abandoned-carts.php:229
+#: views/html-abandoned-carts.php:228
 msgid "Total Count"
 msgstr "Conteggio Totale"
 
-#: views/html-abandoned-carts.php:232
+#: views/html-abandoned-carts.php:231
 msgid "People you can send the abandoned cart message to for the second time"
 msgstr "Persone a cui puoi inviare il messaggio di carrello abbandonato per la seconda volta"
 
-#: views/html-abandoned-carts.php:242
+#: views/html-abandoned-carts.php:241
 msgid "Total Revenue"
 msgstr "Importo Totale"
 
-#: views/html-abandoned-carts.php:245
+#: views/html-abandoned-carts.php:244
 msgid "Total revenue of abandoned carts that you can recontact"
 msgstr "L’Importo Totale dei carrelli abbandonati che puoi ricontattare"
 
-#: views/html-abandoned-carts.php:260
+#: views/html-abandoned-carts.php:259
 msgid "Less then 5 days ago"
 msgstr "Meno di 5 giorni fa"
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:263
+#: views/html-abandoned-carts.php:262
 msgid "%1$s+ days ago"
 msgstr "%1$s+ giorni fa"
 
 #. translators: %1$s: LessThan.
-#: views/html-abandoned-carts.php:272
+#: views/html-abandoned-carts.php:271
 msgid "less than %1$s days ago"
 msgstr "meno di %1$s giorni fa"
 
-#: views/html-abandoned-carts.php:284 views/html-abandoned-carts.php:387
+#: views/html-abandoned-carts.php:283 views/html-abandoned-carts.php:386
 msgid "You don't have enough available contacts."
 msgstr "Non hai abbastanza contatti disponibili."
 
-#: views/html-abandoned-carts.php:301
+#: views/html-abandoned-carts.php:300
 msgid "Count"
 msgstr "Conteggio"
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:306
+#: views/html-abandoned-carts.php:305
 msgid "Count of carts abandoned for more than %1$s days that you can contact again."
 msgstr "Conteggio dei carrelli abbandonati da più di %1$s giorni che puoi ricontattare."
 
-#: views/html-abandoned-carts.php:317
+#: views/html-abandoned-carts.php:316
 msgid "Revenue"
 msgstr "Importo"
 
-#: views/html-abandoned-carts.php:322
+#: views/html-abandoned-carts.php:321
 msgid "Revenue of carts abandoned for less than 5 days that you can recontact."
 msgstr "Importo di carrelli abbandonati da meno di 5 giorni che puoi ricontattare."
 
 #. translators: %1$s: Count.
-#: views/html-abandoned-carts.php:325
+#: views/html-abandoned-carts.php:324
 msgid "Revenue of carts abandoned for more than %1$s days that you can recontact."
 msgstr "Importo di carrelli abbandonati da più di %1$s giorni che puoi ricontattare."
 
-#: views/html-abandoned-carts.php:338
+#: views/html-abandoned-carts.php:337
 msgid "Enable the Abandoned Cart Tracking before continue."
 msgstr "Abilita il monitoraggio dei carrelli abbandonati prima di continuare."
 
-#: views/html-abandoned-carts.php:377
+#: views/html-abandoned-carts.php:376
 msgid "Resending Abandoned Cart Notifications..."
 msgstr "Invio delle notifiche carrello abbandonato in corso…"
 
 #. translators: %1$s: Count
-#: views/html-abandoned-carts.php:382
+#: views/html-abandoned-carts.php:381
 msgid "Total users to contact: %1$s"
 msgstr "Utenti totali da contattare: %1$s"
 
-#: views/html-abandoned-carts.php:399
+#: views/html-abandoned-carts.php:398
 msgid "Please don't close the page before the process finish."
 msgstr "Si prega di non chiudere la pagina prima della fine del processo."
 
@@ -1409,7 +1409,7 @@ msgstr "Novità di Spoki"
 msgid "Other changes"
 msgstr "Altre modifiche"
 
-#: views/html-news.php:21
+#: views/html-news.php:23
 msgid "Complete feature list"
 msgstr "Elenco completo delle funzionalità"
 

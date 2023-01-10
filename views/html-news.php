@@ -13,7 +13,9 @@ if ($is_current_tab) : ?>
         </h3>
         <h4><?php _e('Other changes', "spoki") ?></h4>
         <ul>
-            <li>• Fixed info icons color</li>
+            <li>• Fix if WooCommerce is not installed</li>
+            <li>• New support phone</li>
+            <li>• New Upgrade Spoki link</li>
         </ul>
         <br/>
         <a href="https://wordpress.org/plugins/spoki/#developers" target="_blank">

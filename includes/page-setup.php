@@ -99,7 +99,7 @@ if ($has_wc && !$has_abandoned_carts): ?>
         </div>
 
         <div id="spoki-support">
-            <a href="https://api.whatsapp.com/send/?phone=447782375016&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin" target="_blank">
+            <a href="https://api.whatsapp.com/send/?phone=393666989618&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin" target="_blank">
 				<?php echo spoki_get_wa_logo() ?>
 				<?php _e('Need Support?', "spoki") ?>
             </a>
