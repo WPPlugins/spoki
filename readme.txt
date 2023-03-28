@@ -4,7 +4,7 @@ Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor wha
 Requires at least: 5.1
 Tested up to: 6.0.2
 Requires PHP: 7.2
-Stable tag: 2.15.2
+Stable tag: 2.15.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,9 @@ If your customers click on the fixed chat button on your site, they will send a 
 19. Invite a friend
 
 == Changelog ==
+
+= 2.15.3 - 2023-03-28 =
+* Minor Fix
 
 = 2.15.2 - 2023-01-10 =
 * Fix if WooCommerce is not installed
