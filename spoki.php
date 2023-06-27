@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.15.4
+ * Version:           2.15.5
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -341,6 +341,12 @@ final class WpSpoki
 						"abandoned_carts" => [
 							"enable_tracking" => 0,
 							"notify_to_admin" => 0,
+						],
+						"secret_status" => [
+							'secret' => $response['secret'],
+							'delivery_url' => $response['delivery_url'],
+							'code' => 200,
+							'message' => ''
 						]
 					]);
 					$url = admin_url('/admin.php?page=' . SPOKI_PLUGIN_NAME . '&tab=customer-notifications');
