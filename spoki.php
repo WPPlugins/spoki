@@ -2,7 +2,7 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki - Chat Buttons and WooCommerce Notifications
  * Description:       Integrate WhatsApp on your Business! Use Spoki to recover abandoned carts, add chat buttons and send order status notifications via WhatsApp.
- * Version:           2.15.3
+ * Version:           2.15.4
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
@@ -48,10 +48,10 @@ final class WpSpoki
 	private $langs = '';
 	public $shop = [];
 
-	private $api_plan = SPOKI_BASE_API . "plan/";
-	private $api_status = SPOKI_BASE_API . "status/";
-	private $api_enable_flex = SPOKI_BASE_API . "enable/";
-	private $api_account = SPOKI_BASE_API . "account/";
+	public $api_plan = SPOKI_BASE_API . "plan/";
+	public $api_status = SPOKI_BASE_API . "status/";
+	public $api_enable_flex = SPOKI_BASE_API . "enable/";
+	public $api_account = SPOKI_BASE_API . "account/";
 
 	public static function instance()
 	{
@@ -314,8 +314,12 @@ final class WpSpoki
 			}
 
 			/** Onboarding With WooCommerce */
+
 			if (isset($value['onboarding']['with_wc'])) {
-				$response = $this->create_spoki_account($value['onboarding']['prefix'] . $value['onboarding']['telephone'], $value['onboarding']['email'], $value['onboarding']['shop_name']);
+				$response = array(
+					"secret" => $value['onboarding']['spoki_onboarding_secret'],
+					"delivery_url" => $value['onboarding']['spoki_onboarding_delivery_url'],
+				);
 				if (isset($response['secret']) && isset($response['delivery_url'])) {
 					$this->update_options($value, [
 						"telephone" => $value['onboarding']['telephone'],
@@ -690,41 +694,6 @@ final class WpSpoki
 	}
 
 	/**
-	 * Create a new Spoki Free account
-	 *
-	 * @param $telephone
-	 * @param $email
-	 * @param $shop_name
-	 * @return array
-	 */
-	private function create_spoki_account($telephone, $email, $shop_name): array
-	{
-		$request_params = array(
-			"headers" => array("Authorization" => $this->options['secret'], "language" => $this->shop['language']),
-			"body" => [
-				"phone" => $telephone,
-				"email" => $email,
-				"name" => $shop_name,
-			],
-			"sslverify" => false,
-			"timeout" => 60,
-		);
-
-		$response = wp_remote_post($this->api_enable_flex, $request_params);
-		$code = wp_remote_retrieve_response_code($response);
-
-		if ($code >= 200 && $code < 300) {
-			$data = json_decode(wp_remote_retrieve_body($response), true);
-			return [
-				"secret" => isset($data['secret']) ? $data['secret'] : null,
-				"delivery_url" => isset($data['delivery_url']) ? $data['delivery_url'] : null,
-			];
-		}
-		return [];
-	}
-
-
-	/**
 	 * Update a Spoki account
 	 *
 	 * @param $phone
@@ -757,6 +726,7 @@ final class WpSpoki
 			],
 			"sslverify" => false,
 			"timeout" => 60,
+			"blocking" => true,
 		);
 		wp_remote_post($this->api_account, $request_params);
 	}

@@ -13,7 +13,7 @@ if ($is_current_tab) : ?>
         </h3>
         <h4><?php _e('Other changes', "spoki") ?></h4>
         <ul>
-            <li>• Minor Fixes</li>
+            <li>• Improved enable Spoki performance</li>
         </ul>
         <br/>
         <a href="https://wordpress.org/plugins/spoki/#developers" target="_blank">

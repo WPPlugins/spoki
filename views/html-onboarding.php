@@ -78,7 +78,7 @@ if ($has_wc && !$has_spoki_keys) : ?>
                     <div class="spoki-phone-container">
                         <input type="text" class="regular-text spoki-phone-prefix"
                                name="<?php echo SPOKI_OPTIONS ?>[onboarding][prefix]"
-							   required
+                               required
                                value="<?php echo (isset($this->options['onboarding']['prefix']) && trim($this->options['onboarding']['prefix']) != '') ? $this->options['onboarding']['prefix'] : (isset($this->options['prefix']) ? $this->options['prefix'] : '') ?>"
                                placeholder="+39"
                         />
@@ -122,22 +122,25 @@ if ($has_wc && !$has_spoki_keys) : ?>
                    name="<?php echo SPOKI_OPTIONS ?>[onboarding][terms_check]"
                    value="1" <?php if (isset($this->options['onboarding']['terms_check'])) echo checked(1, $this->options['onboarding']['terms_check'], false) ?>>
             <label for="terms_check">
-                <?php _e("I accept", "spoki") ?>
+				<?php _e("I accept", "spoki") ?>
                 <a href="https://app.spoki.it/static/terms_conditions_spoki_flex.pdf" target="_blank"><?php _e('general terms and conditions', "spoki") ?></a>
 				<?php _e("for using the Spoki service and the", "spoki") ?>
                 <a href="https://app.spoki.it/static/privacy.pdf" target="_blank"><?php _e('privacy policy', "spoki") ?></a>.
             </label>
         </div>
         <input type="hidden" name="<?php echo SPOKI_OPTIONS ?>[onboarding][with_wc]" value="1">
-		<div class="enable-spoki-section">
-			<?php submit_button(__("Enable Spoki Free", "spoki")) ?>
-<!--            <a href="--><?php //echo Spoki()->get_pro_plan_link() ?><!--" target="_blank">-->
-<!--				--><?php //_e("Discover the free features of Spoki Free!", "spoki") ?>
-<!--            </a>-->
+        <input type="hidden" name="spoki_enable_url" value="<?php echo Spoki()->api_enable_flex ?>">
+        <input type="hidden" name="<?php echo SPOKI_OPTIONS ?>[onboarding][spoki_onboarding_delivery_url]" value="">
+        <input type="hidden" name="<?php echo SPOKI_OPTIONS ?>[onboarding][spoki_onboarding_secret]" value="">
+        <div class="enable-spoki-section">
+			<?php submit_button(__("Enable Spoki", "spoki"), 'primary', 'submit', true, 'enable-spoki-btn="1"') ?>
+            <!--            <a href="--><?php //echo Spoki()->get_pro_plan_link() ?><!--" target="_blank">-->
+            <!--				--><?php //_e("Discover the free features of Spoki Free!", "spoki") ?>
+            <!--            </a>-->
         </div>
-<!--        <p class="already-have-spoki">-->
-<!--			--><?php //_e("Do you already have Spoki?", "spoki") ?>
-<!--            <a href="?page=--><?php //echo urlencode(SPOKI_PLUGIN_NAME) ?><!--&tab=settings">--><?php //_e("Insert your Spoki keys", "spoki") ?><!--</a>.-->
-<!--        </p>-->
+        <!--        <p class="already-have-spoki">-->
+        <!--			--><?php //_e("Do you already have Spoki?", "spoki") ?>
+        <!--            <a href="?page=--><?php //echo urlencode(SPOKI_PLUGIN_NAME) ?><!--&tab=settings">--><?php //_e("Insert your Spoki keys", "spoki") ?><!--</a>.-->
+        <!--        </p>-->
     </div>
 <?php endif;

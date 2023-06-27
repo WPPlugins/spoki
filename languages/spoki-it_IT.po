@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.15.3\n"
+"Project-Id-Version: Spoki 2.15.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2023-03-28T09:04:16+00:00\n"
-"PO-Revision-Date: 2023-03-28 11:40+0200\n"
+"POT-Creation-Date: 2023-06-27T14:36:26+00:00\n"
+"PO-Revision-Date: 2023-06-27 16:37+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -159,23 +159,23 @@ msgstr "Statistiche"
 msgid "Upgrade"
 msgstr "Upgrade"
 
-#: spoki.php:1051 views/html-buttons.php:266 views/html-buttons.php:357
+#: spoki.php:1021 views/html-buttons.php:266 views/html-buttons.php:357
 msgid "Chat with us 👋"
 msgstr "Chatta con noi 👋"
 
-#: spoki.php:1109 spoki.php:1233 views/html-buttons.php:683 views/html-buttons.php:948
+#: spoki.php:1079 spoki.php:1203 views/html-buttons.php:683 views/html-buttons.php:948
 msgid "Request support on WhatsApp"
 msgstr "Richiedi assistenza su WhatsApp"
 
-#: spoki.php:1113 spoki.php:1160 spoki.php:1237 views/html-buttons.php:701 views/html-buttons.php:966 views/html-buttons.php:1231
+#: spoki.php:1083 spoki.php:1130 spoki.php:1207 views/html-buttons.php:701 views/html-buttons.php:966 views/html-buttons.php:1231
 msgid "Hi, I want to buy:"
 msgstr "Salve, vorrei acquistare:"
 
-#: spoki.php:1156 views/html-buttons.php:1213
+#: spoki.php:1126 views/html-buttons.php:1213
 msgid "Order via WhatsApp"
 msgstr "Ordina su WhatsApp"
 
-#: spoki.php:1186
+#: spoki.php:1156
 msgid "Total"
 msgstr "Totale"
 
@@ -1473,8 +1473,10 @@ msgstr "per l’utilizzo del servizio Spoki e la"
 msgid "privacy policy"
 msgstr "privacy policy"
 
-#: views/html-onboarding.php:133
-msgid "Enable Spoki Free"
+#: views/html-onboarding.php:136
+#, fuzzy
+#| msgid "Enable Spoki Free"
+msgid "Enable Spoki"
 msgstr "Abilita Spoki Free"
 
 #: views/html-seller-notifications.php:16

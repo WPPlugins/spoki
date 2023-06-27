@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Spoki - Chat Buttons and WooCommerce Notifications plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.15.3\n"
+"Project-Id-Version: Spoki - Chat Buttons and WooCommerce Notifications 2.15.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-03-28T09:04:16+00:00\n"
+"POT-Creation-Date: 2023-06-27T14:36:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: spoki\n"
@@ -177,34 +177,34 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: spoki.php:1051
+#: spoki.php:1021
 #: views/html-buttons.php:266
 #: views/html-buttons.php:357
 msgid "Chat with us 👋"
 msgstr ""
 
-#: spoki.php:1109
-#: spoki.php:1233
+#: spoki.php:1079
+#: spoki.php:1203
 #: views/html-buttons.php:683
 #: views/html-buttons.php:948
 msgid "Request support on WhatsApp"
 msgstr ""
 
-#: spoki.php:1113
-#: spoki.php:1160
-#: spoki.php:1237
+#: spoki.php:1083
+#: spoki.php:1130
+#: spoki.php:1207
 #: views/html-buttons.php:701
 #: views/html-buttons.php:966
 #: views/html-buttons.php:1231
 msgid "Hi, I want to buy:"
 msgstr ""
 
-#: spoki.php:1156
+#: spoki.php:1126
 #: views/html-buttons.php:1213
 msgid "Order via WhatsApp"
 msgstr ""
 
-#: spoki.php:1186
+#: spoki.php:1156
 msgid "Total"
 msgstr ""
 
@@ -1724,8 +1724,8 @@ msgstr ""
 msgid "privacy policy"
 msgstr ""
 
-#: views/html-onboarding.php:133
-msgid "Enable Spoki Free"
+#: views/html-onboarding.php:136
+msgid "Enable Spoki"
 msgstr ""
 
 #: views/html-seller-notifications.php:16
