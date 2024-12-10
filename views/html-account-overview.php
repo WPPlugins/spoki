@@ -7,7 +7,7 @@ if ($has_wc && $has_spoki_settings) :
 	Spoki()->fetch_account_info();
 	$plan_start = isset($this->options['account_info']['plan']['start_datetime']) ? (new DateTime($this->options['account_info']['plan']['start_datetime']))->format('d/m/Y') : null;
 	$plan_end = isset($this->options['account_info']['plan']['end_datetime']) ? (new DateTime($this->options['account_info']['plan']['end_datetime']))->format('d/m/Y') : null;
-	$available_coins = isset($this->options['account_info']['available_coins']) ?: 0;
+	$available_coins = isset($this->options['account_info']['available_coins']) ? $this->options['account_info']['available_coins'] : 0;
 	$coins_status = $available_coins < 3 ? 'expired' : ($available_coins < 6 ? 'expiring' : 'ok');
 	$upgrade_url = Spoki()->get_plan_link(true);
 

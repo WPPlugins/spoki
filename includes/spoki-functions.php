@@ -16,3 +16,21 @@ function spoki_get_formatted_telephone($telephone): string
 	}
 	return $response;
 }
+
+/**
+ * Load last .po and .pot
+ *
+ * @hook init
+ * @return $loaded
+ */
+function spoki_update_po_file()
+{
+	$domain = SPOKI_PLUGIN_NAME;
+	$locale = apply_filters('plugin_locale', get_locale(), $domain);
+	$loaded = load_textdomain($domain, SPOKI_DIR . 'languages/' . $domain . '-' . $locale . '.mo');
+	if ($loaded) {
+		return $loaded;
+	} else {
+		return load_plugin_textdomain($domain, false, SPOKI_DIR . 'languages/');
+	}
+}

@@ -2,18 +2,17 @@
 /* @wordpress-plugin
  * Plugin Name:       Spoki
  * Description:       Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!
- * Version:           2.0.1
+ * Version:           2.0.2
  * Author:            Reddoak Srl
  * Author URI:        https://reddoak.com
  * Text Domain:       spoki
  * Domain Path:       /languages
  * License:           GPLv2
-*/
+ */
 
 define('SPOKI_DIR', plugin_dir_path(__FILE__));
 include_once SPOKI_DIR . 'includes/constants.php';
-
-load_plugin_textdomain(SPOKI_PLUGIN_NAME, false, dirname(plugin_basename(__FILE__)) . '/languages/');
+include_once SPOKI_DIR . 'includes/spoki-functions.php';
 
 $spoki = Spoki();
 
@@ -49,13 +48,15 @@ final class WpSpoki
 		$this->langs = $data['langs'];
 		$this->options = get_option(SPOKI_OPTIONS);
 		$this->shop = [
-			"name" => get_bloginfo('name'),
+			"name" => isset($this->options['shop_name']) ? $this->options['shop_name'] : get_bloginfo('name'),
 			"url" => get_bloginfo('url'),
-			"email" => get_bloginfo('admin_email'),
+			"email" => isset($this->options['email']) ? $this->options['email'] : get_bloginfo('admin_email'),
 			"language" => get_bloginfo('language'),
-			"telephone" => $this->options['telephone']
+			"telephone" => isset($this->options['telephone']) ? $this->options['telephone'] : '',
+			"contact_link" => isset($this->options['account_info']['contact_link']) ? $this->options['account_info']['contact_link'] : null,
 		];
 
+		add_action('init', 'spoki_update_po_file');
 		add_action('admin_menu', array($this, 'add_option_menu'));
 		add_filter("plugin_action_links_" . plugin_basename(__FILE__), array($this, 'plugin_settings_link'));
 		add_action('wp_enqueue_scripts', array($this, 'add_styles'));
@@ -218,18 +219,19 @@ final class WpSpoki
 			include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 			if (is_plugin_active('woocommerce/woocommerce.php')) {
 				if (isset($this->options['woocommerce']['order_updated']) && $this->options['woocommerce']['order_updated'] == 1) {
-					add_action('woocommerce_order_status_changed', array($this, 'send_woocommerce_order_alert'), 10, 3);
+					add_action('woocommerce_order_status_changed', array($this, 'send_woocommerce_order_updated_alert'), 10, 3);
 				}
 				if (isset($this->options['woocommerce']['order_created']) && $this->options['woocommerce']['order_created'] == 1) {
-					add_action('woocommerce_checkout_order_created', array($this, 'send_woocommerce_order_alert'), 10, 3);
+					add_action('woocommerce_checkout_order_created', array($this, 'send_woocommerce_order_created_alert'), 10, 3);
 				}
 				if (isset($this->options['woocommerce']['order_deleted']) && $this->options['woocommerce']['order_deleted'] == 1) {
-					add_action('woocommerce_cancelled_order', array($this, 'send_woocommerce_order_alert'), 10, 3);
-					add_action('woocommerce_trash_order', array($this, 'send_woocommerce_order_alert'), 10, 3);
+					add_action('woocommerce_cancelled_order', array($this, 'send_woocommerce_order_deleted_alert'), 10, 3);
+					add_action('woocommerce_trash_order', array($this, 'send_woocommerce_order_deleted_alert'), 10, 3);
 				}
-				if (isset($this->options['woocommerce']['cart_abandoned']) && $this->options['woocommerce']['cart_abandoned'] == 1) {
-					add_action('woocommerce_ajax_added_to_cart', array($this, 'send_woocommerce_order_alert'), 10, 3);
-				}
+				// TODO
+				// if (isset($this->options['woocommerce']['cart_abandoned']) && $this->options['woocommerce']['cart_abandoned'] == 1) {
+				// add_action('woocommerce_ajax_added_to_cart', array($this, 'send_woocommerce_order_alert'), 10, 3);
+				// }
 				if (isset($this->options['woocommerce']['order_note_added']) && $this->options['woocommerce']['order_note_added'] == 1) {
 					add_action('woocommerce_order_note_added', array($this, 'send_woocommerce_note_alert'), 10, 2);
 				}
@@ -239,16 +241,46 @@ final class WpSpoki
 	}
 
 	/**
+	 * Send the Spoki notification for order status updated
+	 *
+	 * @param $order_get_id
+	 */
+	public function send_woocommerce_order_updated_alert($order_get_id)
+	{
+		$this->send_woocommerce_order_alert($order_get_id, 'order.updated');
+	}
+
+	/**
+	 * Send the Spoki notification for order created
+	 *
+	 * @param $order_get_id
+	 */
+	public function send_woocommerce_order_created_alert($order_get_id)
+	{
+		$this->send_woocommerce_order_alert($order_get_id, 'order.created');
+	}
+
+	/**
+	 * Send the Spoki notification for order deleted
+	 *
+	 * @param $order_get_id
+	 */
+	public function send_woocommerce_order_deleted_alert($order_get_id)
+	{
+		$this->send_woocommerce_order_alert($order_get_id, 'order.updated');
+	}
+
+	/**
 	 * Send the Spoki notification for order status
 	 *
 	 * @param $order_get_id
 	 */
-	public function send_woocommerce_order_alert($order_get_id)
+	public function send_woocommerce_order_alert($order_get_id, $target)
 	{
 		$order = wc_get_order($order_get_id);
 		$shop = ["shop" => $this->shop];
 		$order_data = (isset($order) && false != $order ? $order->get_data() : ["id" => $order_get_id]);
-		$this->spoki_send(array_merge($order_data, $shop), 'order.updated');
+		$this->spoki_send(array_merge($order_data, $shop), $target);
 	}
 
 	/**
@@ -593,7 +625,8 @@ final class WpSpoki
 	 */
 	private function update_options($current_options, $new_options)
 	{
-		update_option(SPOKI_OPTIONS, array_merge($current_options, $new_options));
+		$c_options = is_string($current_options) ? [] : $current_options;
+		update_option(SPOKI_OPTIONS, array_merge($c_options, $new_options));
 		$this->options = get_option(SPOKI_OPTIONS);
 	}
 
@@ -604,16 +637,16 @@ final class WpSpoki
 	{
 		if (!isset($this->options['secret']) || $this->options['secret'] == '' || !isset($this->options['delivery_url']) || $this->options['delivery_url'] == '') {
 			$this->update_options(get_option(SPOKI_OPTIONS), ["secret_status" => [
-				'secret' => $this->options['secret'],
-				'delivery_url' => $this->options['delivery_url'],
+				'secret' => isset($this->options['secret']) ? $this->options['secret'] : '',
+				'delivery_url' => isset($this->options['delivery_url']) ? $this->options['delivery_url'] : '',
 				'code' => 0,
 				'message' => ''
 			]]);
 		} else if (!isset($this->options['secret_status']) || $this->options['secret_status']['code'] != 200 || $this->options['secret'] != $this->options['secret_status']['secret'] || $this->options['delivery_url'] != $this->options['secret_status']['delivery_url']) {
 			$response = $this->check_spoki_status();
 			$this->update_options(get_option(SPOKI_OPTIONS), ["secret_status" => [
-				'secret' => $this->options['secret'],
-				'delivery_url' => $this->options['delivery_url'],
+				'secret' => isset($this->options['secret']) ? $this->options['secret'] : '',
+				'delivery_url' => isset($this->options['delivery_url']) ? $this->options['delivery_url'] : '',
 				'code' => wp_remote_retrieve_response_code($response),
 				'message' => wp_remote_retrieve_response_message($response)
 			]]);

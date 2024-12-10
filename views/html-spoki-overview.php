@@ -34,6 +34,6 @@
 <li>- Automatic order update WhatsApp notification</li>
 <li>- Unlimited messages to contacts</li>
 <li>- 100&percnt; compatible with WooCommerce</li>
-</ul>', "spoki"), 'https://woocommerce.spoki.it/', 'https://spoki.it/spoki-flex/', 'https://api.whatsapp.com/send/?phone=447782375016&text=Ciao%20Spoki,%20vorrei%20avere%20maggiori%20informazioni%20su%20Spoki%20Flex.%20Grazie%20:%29');
+</ul>', "spoki"), 'https://woocommerce.spoki.it/', 'https://spoki.it/spoki-flex/', 'https://api.whatsapp.com/send/?phone=447782375016&text=Ciao%20Spoki,%20vorrei%20avere%20supporto%20per%20Spoki%20Plugin.');
 	?>
 </div>

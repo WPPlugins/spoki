@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.0.1\n"
+"Project-Id-Version: Spoki 2.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-04-15T07:45:28+00:00\n"
-"PO-Revision-Date: 2021-04-15 09:55+0200\n"
+"POT-Creation-Date: 2021-04-15T11:30:13+00:00\n"
+"PO-Revision-Date: 2021-04-15 13:30+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -53,15 +53,15 @@ msgstr "Pulsante Fisso"
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: spoki.php:468 spoki.php:523 views/html-woocommerce.php:144 views/html-woocommerce.php:230
+#: spoki.php:500 spoki.php:555 views/html-woocommerce.php:144 views/html-woocommerce.php:230
 msgid "Request support on WhatsApp"
 msgstr "Richiedi assistenza su WhatsApp"
 
-#: spoki.php:472 spoki.php:490 spoki.php:527 views/html-woocommerce.php:162 views/html-woocommerce.php:248 views/html-woocommerce.php:317
+#: spoki.php:504 spoki.php:522 spoki.php:559 views/html-woocommerce.php:162 views/html-woocommerce.php:248 views/html-woocommerce.php:317
 msgid "Hi, I want to buy:"
 msgstr "Salve, vorrei acquistare:"
 
-#: spoki.php:486 views/html-woocommerce.php:299
+#: spoki.php:518 views/html-woocommerce.php:299
 msgid "Order via WhatsApp"
 msgstr "Ordina su WhatsApp"
 
@@ -108,7 +108,7 @@ msgstr "data di attivazione"
 #. translators: %3$s: Plane price.
 #: views/html-account-overview.php:98
 msgid "Your plan <i>\"%1$s\"</i> will automatically renew the <i>%2$s</i> for the price of <b>%3$s</b>."
-msgstr "Il tuo piano <i>“%s”</i> si rinnoverà automaticamente il <i>%s</i> al prezzo di <b>%s</b>."
+msgstr "Il tuo piano <i>“%1$s”</i> si rinnoverà automaticamente il <i>%2$s</i> al prezzo di <b>%3$s</b>."
 
 #: views/html-account-overview.php:102
 msgid "Upgrade plan"
