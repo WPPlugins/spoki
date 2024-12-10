@@ -10,7 +10,7 @@
 <li>🛍 Insert the Whatsapp Chat Button For WooCommerce</li>
 <li>💬 Send WooCommerce notifications via WhatsApp to your customers</li>
 </ul>
-<a href=%1$s target="_blank">Demo</a> | <a href=%2$s target="_blank">Support</a>
+<a href=%1$s target="_blank">Demo</a> | <a href=%2$s target="_blank">What is Spoki?</a> | <a href=%3$s target="_blank">Support</a>
 <h2>🚀 The advantages of using Spoki in your Business</h2>
 <p>Spoki gives you the ability to:</p>
 <ul>
@@ -34,6 +34,6 @@
 <li>- Automatic order update WhatsApp notification</li>
 <li>- Unlimited messages to contacts</li>
 <li>- 100&percnt; compatible with WooCommerce</li>
-</ul>', "spoki"), 'https://woocommerce.spoki.it/', 'https://api.whatsapp.com/send/?phone=447782375016&text=Ciao%20Spoki,%20vorrei%20avere%20maggiori%20informazioni%20su%20Spoki%20Flex.%20Grazie%20:%29');
+</ul>', "spoki"), 'https://woocommerce.spoki.it/', 'https://spoki.it/spoki-flex/', 'https://api.whatsapp.com/send/?phone=447782375016&text=Ciao%20Spoki,%20vorrei%20avere%20maggiori%20informazioni%20su%20Spoki%20Flex.%20Grazie%20:%29');
 	?>
 </div>

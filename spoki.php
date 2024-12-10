@@ -1,13 +1,14 @@
 <?php
-/*
-Plugin Name: Spoki
-Version: 2.0.0
-Description: Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!
-Author: Reddoak Srl
-Author URI: https://reddoak.com
-License: GPLv2
-Text Domain: spoki
- */
+/* @wordpress-plugin
+ * Plugin Name:       Spoki
+ * Description:       Spoki is the WooCommerce plugin that allows you to send order status notifications to your customers via WhatsApp and to insert WhatsApp chat buttons on your website!
+ * Version:           2.0.1
+ * Author:            Reddoak Srl
+ * Author URI:        https://reddoak.com
+ * Text Domain:       spoki
+ * Domain Path:       /languages
+ * License:           GPLv2
+*/
 
 define('SPOKI_DIR', plugin_dir_path(__FILE__));
 include_once SPOKI_DIR . 'includes/constants.php';

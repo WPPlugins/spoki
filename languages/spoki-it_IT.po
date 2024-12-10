@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Spoki plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spoki 2.0.0\n"
+"Project-Id-Version: Spoki 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spoki\n"
-"POT-Creation-Date: 2021-04-14T15:08:35+00:00\n"
-"PO-Revision-Date: 2021-04-14 17:09+0200\n"
+"POT-Creation-Date: 2021-04-15T07:45:28+00:00\n"
+"PO-Revision-Date: 2021-04-15 09:55+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -53,15 +53,15 @@ msgstr "Pulsante Fisso"
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: spoki.php:463 spoki.php:518 views/html-woocommerce.php:144 views/html-woocommerce.php:230
+#: spoki.php:468 spoki.php:523 views/html-woocommerce.php:144 views/html-woocommerce.php:230
 msgid "Request support on WhatsApp"
 msgstr "Richiedi assistenza su WhatsApp"
 
-#: spoki.php:467 spoki.php:485 spoki.php:522 views/html-woocommerce.php:162 views/html-woocommerce.php:248 views/html-woocommerce.php:317
+#: spoki.php:472 spoki.php:490 spoki.php:527 views/html-woocommerce.php:162 views/html-woocommerce.php:248 views/html-woocommerce.php:317
 msgid "Hi, I want to buy:"
 msgstr "Salve, vorrei acquistare:"
 
-#: spoki.php:481 views/html-woocommerce.php:299
+#: spoki.php:486 views/html-woocommerce.php:299
 msgid "Order via WhatsApp"
 msgstr "Ordina su WhatsApp"
 
@@ -357,7 +357,7 @@ msgid ""
 "<li>🛍 Insert the Whatsapp Chat Button For WooCommerce</li>\n"
 "<li>💬 Send WooCommerce notifications via WhatsApp to your customers</li>\n"
 "</ul>\n"
-"<a href=%1$s target=\"_blank\">Demo</a> | <a href=%2$s target=\"_blank\">Support</a>\n"
+"<a href=%1$s target=\"_blank\">Demo</a> | <a href=%2$s target=\"_blank\">What is Spoki?</a> | <a href=%3$s target=\"_blank\">Support</a>\n"
 "<h2>🚀 The advantages of using Spoki in your Business</h2>\n"
 "<p>Spoki gives you the ability to:</p>\n"
 "<ul>\n"
@@ -391,7 +391,7 @@ msgstr ""
 "<li>🛍 Inserire i Pulsanti Whatsapp per WooCommerce</li>\n"
 "<li>💬 Inviare notifiche WooCommerce su WhatsApp ai tuoi clienti</li>\n"
 "</ul>\n"
-"<a href=%1$s target=“_blank”>Demo</a> | <a href=%2$s target=“_blank”>Supporto</a>\n"
+"<a href=%1$s target=“_blank”>Demo</a> | <a href=%2$s target=“_blank”>Cos’è Spoki?</a> | <a href=%3$s target=“_blank”>Supporto</a>\n"
 "<h2>🚀 I vantaggi di utilizzare Spoki nel tuo Business</h2>\n"
 "<p>Spoki ti da la possibilità di:</p>\n"
 "<ul>\n"

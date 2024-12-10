@@ -4,7 +4,7 @@ Tags: whatsapp, whatsapp business, whatsapp notification, click to chat, chat bu
 Requires at least: 5.1
 Tested up to: 5.7
 Requires PHP: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Spoki is the WooCommerce plugin that allows you to send order status notificatio
  - 🛍 Insert the Whatsapp Chat Button For WooCommerce
  - 💬 Send WooCommerce notifications via WhatsApp to your customers
 
-[Demo](https://woocommerce.spoki.it/) | [Support](https://api.whatsapp.com/send/?phone=447782375016&text=Ciao%20Spoki,%20vorrei%20avere%20maggiori%20informazioni%20su%20Spoki%20Flex.%20Grazie%20:%29)
+[Demo](https://woocommerce.spoki.it/) | [What is Spoki?](https://spoki.it/spoki-flex/) | [Support](https://api.whatsapp.com/send/?phone=447782375016&text=Ciao%20Spoki,%20vorrei%20avere%20maggiori%20informazioni%20su%20Spoki%20Flex.%20Grazie%20:%29)
 
 ## 🚀 The advantages of using Spoki in your Business
 
@@ -57,7 +57,7 @@ Spoki gives you the ability to:
 
 ➡️ Once the user wants to interact with you, you will receive the message requesting information on your personal chat, with the page references (LINK).
 
-*ex. "Hello I would like more information about this product [Link Page]*
+*ex. "Hello I would like more information about this product [Link Page]"*
 
 ### 🛍 WHATSAPP PRODUCT BUTTON
 
@@ -65,7 +65,7 @@ Spoki gives you the ability to:
 
 ➡️ When a user sends you a message (which you will receive on your personal number) you will also receive the link of the page and the product code, so you always have the situation under control.
 
-*ex. "Hello I would like to know the delivery times on this product [Link] and [Product identification ID]*
+*ex. "Hello I would like to know the delivery times on this product [Link] and [Product identification ID]"*
 
 ## 💬 Send WooCommerce notifications via WhatsApp
 With the Spoki Plugin you can send order status notifications to your customers on WhatsApp!
@@ -81,15 +81,15 @@ Spoki is the Wordpress plugin that uses the official WhatsApp Business API to:
 
 🔁 With Spoki you can **send notifications on the status of the order** directly to your customer's **WhatsApp** number, inform them about **order status updates** or send notifications regarding the **tracking number** via an order note to the customer.
 
-💥 ** You will be able to manage 10 free contacts every month **
+💥 **You will be able to manage 10 free contacts every month**
 Each month Spoki will allow you to manage 10 free contacts per month.
 
-[See the plans] (https://spoki.it/spoki-flex-acquista-pacchetti-flex/)
+[See the plans](https://spoki.it/spoki-flex-acquista-pacchetti-flex/spoki-flex-packages/)
 
-💥 ** No activation fee **
+💥 **No activation fee**
 You will not be charged any account activation fees to use Spoki
 
-💥 ** Personalize your messages **
+💥 **Personalize your messages**
 ✏️ With Spoki each order notification message sent to your customer will contain:
 
 ✅ the name of your store
@@ -114,7 +114,7 @@ You will not be charged any account activation fees to use Spoki
 - 100% compatible with WooCommerce
 
 ## FAQ ❓
-** What number will my customers write to by clicking on the fixed WhatsApp chat button? **
+**What number will my customers write to by clicking on the fixed WhatsApp chat button?**
 If your customers click on the fixed chat button on your site, they will send a message directly to the WhatsApp number you have selected
 
 == Installation ==
@@ -126,7 +126,11 @@ If your customers click on the fixed chat button on your site, they will send a 
 
 == Changelog ==
 
-= 2.0.0 - 2021-04-12 =
+= 2.0.1 - 2021-04-15 =
+* Updated Plugin description
+* Fixed Account Overview
+
+= 2.0.0 - 2021-04-14 =
 * WooCommerce notifications for order status
 * WooCommerce tracking number notifications via order note
 * Whatsapp Chat Buttons For WooCommerce Product Page
