@@ -3,11 +3,11 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$tabs = ['welcome', 'buttons', 'customer-notifications', 'seller-notifications', 'abandoned-carts', 'settings', 'news', 'use-your-phone', 'invite-a-friend'];
+$tabs = ['welcome', 'buttons', 'customer-notifications', 'seller-notifications', 'abandoned-carts', 'settings', 'news'];
 $GLOBALS['current_tab'] = isset($_GET['tab']) && in_array($_GET['tab'], $tabs) ? $_GET['tab'] : $tabs[0];
 $has_telephone = isset($this->options['telephone']) && $this->options['telephone'] != '';
 $has_wc = spoki_has_woocommerce();
-$account_info = $this->options['account_info'] ?? null;
+$account_info = $this->options['account_info'] ?? ['plan' => []];
 $is_free = (!isset($account_info['plan']['slug']) || (isset($account_info['plan']['slug']) && $account_info['plan']['slug'] == 'flex-10'));
 $is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pro'] == true;
 $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_info['plan']['is_credit_based'] == true;
@@ -65,16 +65,6 @@ if ($has_wc && !$has_abandoned_carts): ?>
         <a style="margin-right: 1rem;" href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=settings" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'settings') ? 'nav-tab-active' : ''; ?>">
 			<?php _e('Settings', "spoki"); ?>
         </a>
-		<?php if (!$is_pro): ?>
-            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=use-your-phone" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'use-your-phone') ? 'nav-tab-active' : ''; ?>">
-				<?php _e('Send from your phone number', "spoki"); ?>
-            </a>
-		<?php endif; ?>
-		<?php if (!$is_credit_based): ?>
-            <a href="?page=<?php echo urlencode(SPOKI_PLUGIN_NAME) ?>&tab=invite-a-friend" class="nav-tab <?php echo esc_attr($GLOBALS['current_tab'] == 'invite-a-friend') ? 'nav-tab-active' : ''; ?>">
-				<?php _e('Invite a friend', "spoki"); ?>
-            </a>
-		<?php endif; ?>
     </h2>
 
     <form name="spoki-options-form" method="post" action="options.php">
@@ -86,8 +76,6 @@ if ($has_wc && !$has_abandoned_carts): ?>
 		require_once SPOKI_DIR . 'views/html-seller-notifications.php';
 		require_once SPOKI_DIR . 'views/html-abandoned-carts.php';
 		require_once SPOKI_DIR . 'views/html-news.php';
-		require_once SPOKI_DIR . 'views/html-use-your-phone.php';
-		require_once SPOKI_DIR . 'views/html-invite-friend.php';
 		?>
     </form>
 
@@ -99,7 +87,7 @@ if ($has_wc && !$has_abandoned_carts): ?>
         </div>
 
         <div id="spoki-support">
-            <a href="https://api.whatsapp.com/send/?phone=393666989618&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin" target="_blank">
+            <a href="https://api.whatsapp.com/send/?phone=393515495135&text=Hi%20Spoki,%20I%20need%20support%20about%20Spoki%20Plugin" target="_blank">
 				<?php echo spoki_get_wa_logo() ?>
 				<?php _e('Need Support?', "spoki") ?>
             </a>

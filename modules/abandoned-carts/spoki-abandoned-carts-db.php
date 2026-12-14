@@ -63,7 +63,7 @@ class Spoki_Abandoned_Carts_Db
 			// Cart abandonment tracking db sql command.
 			$sql = "CREATE TABLE $cart_abandonment_db (
 				id BIGINT(20) NOT NULL AUTO_INCREMENT,
-				checkout_id int(11), 
+				checkout_id int(11),
 				order_id int(11),
 				email VARCHAR(100),
 				phone VARCHAR(100),
@@ -108,20 +108,32 @@ class Spoki_Abandoned_Carts_Db
 		global $wpdb;
 		$spoki_setting_tb = $wpdb->prefix . SPOKI_SETTING_TABLE;
 
-		$meta_count = $wpdb->get_var("SELECT COUNT(*) FROM $spoki_setting_tb");
-		if ((!$meta_count)) {
+		if ($wpdb->get_var("SHOW TABLES LIKE '$spoki_setting_tb'") !== $spoki_setting_tb) {
+			error_log('Error: Table does not exist: ' . $spoki_setting_tb);
+			return;
+		}
 
-			$meta_data = parse_ini_file(SPOKI_DIR . '/.env');
-			$meta_data["access_token"] = md5(uniqid(wp_rand(), true));
-			foreach ($meta_data as $meta_key => $meta_value) {
-				$wpdb->query(
-					$wpdb->prepare(
-						"INSERT INTO $spoki_setting_tb ( `meta_key`, `meta_value` ) 
-						VALUES ( %s, %s )",
-						$meta_key,
-						$meta_value
-					)
-				);
+		$meta_count = $wpdb->get_var("SELECT 1 FROM $spoki_setting_tb LIMIT 1");
+
+		if ((!$meta_count)) {
+			$env_file_path = SPOKI_DIR . '/.env';
+
+			if (file_exists($env_file_path)) {
+				$meta_data = parse_ini_file($env_file_path);
+				if ($meta_data === false) {
+					error_log('Error: Failed to parse .env file at ' . $env_file_path);
+					return;
+				}
+				$meta_data["access_token"] = md5(uniqid(wp_rand(), true));
+				foreach ($meta_data as $meta_key => $meta_value) {
+					$wpdb->insert(
+						$spoki_setting_tb,
+						array('meta_key' => $meta_key, 'meta_value' => $meta_value),
+						array('%s', '%s')
+					);
+				}
+			} else {
+				error_log('Warning: .env file not found at ' . $env_file_path);
 			}
 		}
 	}

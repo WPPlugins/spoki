@@ -79,7 +79,7 @@ if (!$has_wc) : ?>
 <?php if ($is_current_tab): ?>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            var currentLanguage = "<?php echo Spoki()->shop['language'] ?>";
+            var currentLanguage = "<?php echo esc_js(Spoki()->shop['language']) ?>";
             // Handle templates
             const templates = {
                 "order_created_to_seller": {
@@ -107,7 +107,7 @@ if (!$has_wc) : ?>
                 });
             }
 
-            setTemplates("<?php echo Spoki()->shop['language'] ?>");
+            setTemplates("<?php echo esc_js(Spoki()->shop['language']) ?>");
         });
     </script>
 <?php endif; ?>

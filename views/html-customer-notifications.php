@@ -48,13 +48,13 @@ if (!$has_wc) : ?>
 							$is_english = !$is_italian && !$is_spanish && !$is_portoguese && !$is_french;
 							?>
                             <select name="<?php echo SPOKI_OPTIONS ?>[language]" id="language" class="regular-text">
-                                <option value="en-EN" <?php echo $is_english ? 'selected' : '' ?>><?php echo __('English', "spoki") ?></option>
-                                <option value="it-IT" <?php echo $is_italian ? 'selected' : '' ?>><?php echo __('Italian', "spoki") ?></option>
-                                <option value="es-ES" <?php echo $is_spanish ? 'selected' : '' ?>><?php echo __('Spanish', "spoki") ?></option>
-                                <option value="pt-PT" <?php echo $is_portoguese ? 'selected' : '' ?>><?php echo __('Portuguese', "spoki") ?></option>
-                                <option value="fr-FR" <?php echo $is_french ? 'selected' : '' ?>><?php echo __('French', "spoki") ?></option>
+                                <option value="en-EN" <?php echo esc_html($is_english ? 'selected' : '') ?>><?php echo __('English', "spoki") ?></option>
+                                <option value="it-IT" <?php echo esc_html($is_italian ? 'selected' : '') ?>><?php echo __('Italian', "spoki") ?></option>
+                                <option value="es-ES" <?php echo esc_html($is_spanish ? 'selected' : '') ?>><?php echo __('Spanish', "spoki") ?></option>
+                                <option value="pt-PT" <?php echo esc_html($is_portoguese ? 'selected' : '') ?>><?php echo __('Portuguese', "spoki") ?></option>
+                                <option value="fr-FR" <?php echo esc_html($is_french ? 'selected' : '') ?>><?php echo __('French', "spoki") ?></option>
                             </select>
-                            <a id="test-notifications-btn" href="https://app.spoki.it/wd/0f03408d-c637-44ce-975a-c919b6d844c8/" target="_blank">
+                            <a id="test-notifications-btn" href="https://api.spoki.com/wd/0f03408d-c637-44ce-975a-c919b6d844c8/" target="_blank">
                                 <button class="button button-secondary" type="button"><?php _e("Test notifications", "spoki") ?></button>
                             </a>
                             <p class="description">
@@ -86,15 +86,15 @@ if (!$has_wc) : ?>
                         <label><?php _e('Send notification', "spoki") ?></label>
                         <?php $currentDays = (isset($this->options['woocommerce']['leave_review_days']) && $this->options['woocommerce']['leave_review_days'] !== "") ? $this->options['woocommerce']['leave_review_days'] : 5; ?>
                         <select name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review_days]" id="leave_review_days" class="regular-text" style="width: 120px">
-                            <option value="0" <?php echo ($currentDays == 0) ? 'selected' : '' ?>>
+                            <option value="0" <?php echo esc_html(($currentDays == 0) ? 'selected' : '') ?>>
                                 <?php _e('immediatly', "spoki") ?>
                             </option>
-                            <option value="1" <?php echo ($currentDays == 1) ? 'selected' : '' ?>>
+                            <option value="1" <?php echo esc_html(($currentDays == 1) ? 'selected' : '') ?>>
 								1 <?php _e('day', "spoki") ?>
                             </option>
                             <?php foreach ([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] as $day): ?>
-                                <option value="<?php echo $day ?>" <?php echo ($currentDays == $day) ? 'selected' : '' ?>>
-                                    <?php echo $day . ' ' . __('days', "spoki") ?>
+                                <option value="<?php echo esc_attr($day) ?>" <?php echo esc_html(($currentDays == $day) ? 'selected' : '') ?>>
+                                    <?php echo esc_html($day . ' ' . __('days', "spoki")) ?>
                                 </option>
 							<?php endforeach; ?>
                         </select>
@@ -108,7 +108,7 @@ if (!$has_wc) : ?>
                         <input type="text" class="regular-text" id="review_link_input"
                                style="margin-top:8px;"
                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][leave_review_link]"
-                               value="<?php if (isset($this->options['woocommerce']['leave_review_link']) && trim($this->options['woocommerce']['leave_review_link']) != '') echo $this->options['woocommerce']['leave_review_link'] ?>"
+                               value="<?php if (isset($this->options['woocommerce']['leave_review_link']) && trim($this->options['woocommerce']['leave_review_link']) != '') echo esc_attr($this->options['woocommerce']['leave_review_link']) ?>"
                                placeholder="<?php _e('https://google.com/my-website/review', "spoki") ?>"
                         />
                         <p class="description">
@@ -234,7 +234,7 @@ if (!$has_wc) : ?>
 <?php if ($is_current_tab): ?>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            var currentLanguage = "<?php echo Spoki()->shop['language'] ?>";
+            var currentLanguage = "<?php echo esc_js(Spoki()->shop['language']) ?>";
             // Handle templates
             const templates = {
                 "order_created": {
@@ -275,11 +275,11 @@ if (!$has_wc) : ?>
             };
 
             const test_links = {
-                "en": "https://app.spoki.it/wd/0f03408d-c637-44ce-975a-c919b6d844c8/",
-                "it": "https://app.spoki.it/wd/2d2bdf73-f868-4b98-8075-fa987b92a1b0/",
-                "es": "https://app.spoki.it/wd/74b0985c-fa11-408a-b6f5-378b1313aa95/",
-                "pt": "https://app.spoki.it/wd/1f4b05ce-e53b-49fa-a0cf-36612cdc0ffb/",
-                "fr": "https://app.spoki.it/wd/0e5c1623-81b0-402d-8e86-8f73d2c69b64/",
+                "en": "https://api.spoki.com/wd/0f03408d-c637-44ce-975a-c919b6d844c8/",
+                "it": "https://api.spoki.com/wd/2d2bdf73-f868-4b98-8075-fa987b92a1b0/",
+                "es": "https://api.spoki.com/wd/74b0985c-fa11-408a-b6f5-378b1313aa95/",
+                "pt": "https://api.spoki.com/wd/1f4b05ce-e53b-49fa-a0cf-36612cdc0ffb/",
+                "fr": "https://api.spoki.com/wd/0e5c1623-81b0-402d-8e86-8f73d2c69b64/",
             };
 
             function setTemplates(lan) {
@@ -305,8 +305,8 @@ if (!$has_wc) : ?>
                 });
             }
 
-            setTemplates("<?php echo Spoki()->shop['language'] ?>");
-            setTestLink("<?php echo Spoki()->shop['language'] ?>");
+            setTemplates("<?php echo esc_js(Spoki()->shop['language']) ?>");
+            setTestLink("<?php echo esc_js(Spoki()->shop['language']) ?>");
             document.getElementById('language').addEventListener('change', e => {
                 setTemplates(e.target.value);
                 setTestLink(e.target.value);

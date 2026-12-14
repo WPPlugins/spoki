@@ -18,7 +18,36 @@ document.addEventListener('DOMContentLoaded', function () {
         }))
     }
 
-    const form = document.querySelector('[name=spoki-options-form]');
+    function performRequest(url, body = {}, headers = {}, method = 'POST') {
+        return fetch(url, {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers || {}
+            },
+            body: method !== 'GET' ? JSON.stringify(body || {}) : undefined
+        }).then(r => r.json());
+    }
+
+    function submitForm(form) {
+        const submitFormFunction = Object.getPrototypeOf(form).submit;
+        submitFormFunction.call(form);
+    }
+
+    function fetchPlan(plan_url, secret) {
+        return performRequest(
+            plan_url,
+            {},
+            {
+                'Authorization': secret || null
+            },
+            'GET'
+        ).then(plan => {
+            document.getElementsByName('_wp_spoki_setting[account_info][response_json]')[0].value = JSON.stringify(plan);
+        })
+    }
+
+    const form = document.forms['spoki-options-form'];
     if (form) {
         form.addEventListener('submit', function (e) {
             if (e.submitter.hasAttribute('enable-spoki-btn')) {
@@ -29,30 +58,76 @@ document.addEventListener('DOMContentLoaded', function () {
                 for (let [key, value] of formData.entries()) {
                     data[key] = value;
                 }
-                fetch(data['spoki_enable_url'], {
-                    method: 'POST', body: JSON.stringify({
+                performRequest(
+                    data['spoki_enable_url'],
+                    {
                         phone: data['_wp_spoki_setting[onboarding][prefix]'] + data['_wp_spoki_setting[onboarding][telephone]'],
                         email: data['_wp_spoki_setting[onboarding][email]'],
                         name: data['_wp_spoki_setting[onboarding][shop_name]']
-                    }), headers: {
-                        'Content-Type': 'application/json'
                     }
-                }).then(r => r.json()).then(r => {
+                ).then(r => {
                     const {delivery_url, secret} = r;
                     if (delivery_url && secret) {
                         document.getElementsByName('_wp_spoki_setting[onboarding][spoki_onboarding_delivery_url]')[0].value = delivery_url;
                         document.getElementsByName('_wp_spoki_setting[onboarding][spoki_onboarding_secret]')[0].value = secret;
-                        e.submitter.removeAttribute('enable-spoki-btn');
-                        e.submitter.click();
+                        fetchPlan(data['spoki_plan_url'], secret).then(() => {
+                            e.submitter.removeAttribute('enable-spoki-btn');
+                            submitForm(form);
+                        }).catch(error => {
+                            console.log(error);
+                            e.submitter.classList.remove('disabled');
+                            alert('Unable to enable Spoki');
+                        })
                     } else {
                         e.submitter.classList.remove('disabled');
                         alert('Unable to enable Spoki');
                     }
-                }).catch(e => {
+                }).catch(error => {
+                    console.log(error);
                     e.submitter.classList.remove('disabled');
-                    console.log(e);
                     alert('Unable to enable Spoki');
                 })
+            } else if (e.submitter.hasAttribute('settings-btn')) {
+                e.preventDefault();
+                e.submitter.classList.add('disabled');
+                const formData = new FormData(form);
+                const data = {};
+                for (let [key, value] of formData.entries()) {
+                    data[key] = value;
+                }
+                const authorization = data['_wp_spoki_setting[secret]'];
+                if (authorization) {
+                    performRequest(
+                        data['spoki_account_url'],
+                        {
+                            phone: data['_wp_spoki_setting[prefix]'] + data['_wp_spoki_setting[telephone]'],
+                            email: data['_wp_spoki_setting[email]'],
+                            name: data['_wp_spoki_setting[shop_name]'],
+                            language: data['_wp_spoki_setting[language]'],
+                            contact_link: data['_wp_spoki_setting[contact_link]'] || '',
+                            default_prefix: data['_wp_spoki_setting[default_prefix]'] || '',
+                        },
+                        {
+                            'Authorization': authorization || null
+                        }
+                    ).then(() => {
+                        fetchPlan(data['spoki_plan_url'], data['_wp_spoki_setting[secret]']).then(() => {
+                            e.submitter.removeAttribute('settings-btn');
+                            submitForm(form);
+                        }).catch(error => {
+                            e.submitter.classList.remove('disabled');
+                            console.log(error);
+                            alert('Unable to save settings on Spoki');
+                        })
+                    }).catch(error => {
+                        e.submitter.classList.remove('disabled');
+                        console.log(error);
+                        alert('Unable to save settings on Spoki');
+                    })
+                } else {
+                    e.submitter.removeAttribute('settings-btn');
+                    submitForm(form);
+                }
             }
         })
     }

@@ -1,5 +1,5 @@
 <?php
-$account_info = $this->options['account_info'] ?? null;
+$account_info = $this->options['account_info'] ?? ['plan' => []];
 $has_wc = spoki_has_woocommerce();
 $is_current_tab = $GLOBALS['current_tab'] == 'abandoned-carts';
 $has_abandoned_carts = isset($this->options['abandoned_carts']['enable_tracking']) && $this->options['abandoned_carts']['enable_tracking'] == 1;
@@ -16,7 +16,10 @@ $statistics = [
 ];
 
 if ($is_current_tab) {
-	$account_info = Spoki()->fetch_account_info();
+	$has_spoki_keys = (isset($this->options['secret']) && trim($this->options['secret']) != '') && (isset($this->options['delivery_url']) && trim($this->options['delivery_url']) != '');
+	if ($has_wc && $has_spoki_keys && !isset($account_info['plan']['name'])) {
+		$account_info = Spoki()->fetch_account_info();
+	}
 }
 $is_pro = isset($account_info['plan']['is_pro']) && $account_info['plan']['is_pro'] == true;
 $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_info['plan']['is_credit_based'] == true;
@@ -67,19 +70,19 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
                         <select id="<?php echo SPOKI_OPTIONS ?>[abandoned_carts][waiting_minutes]" name="<?php echo SPOKI_OPTIONS ?>[abandoned_carts][waiting_minutes]" class="regular-text">
 							<?php $current = isset($this->options['abandoned_carts']['waiting_minutes']) ? $this->options['abandoned_carts']['waiting_minutes'] : 15;
 							foreach ([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60] as $minutes): ?>
-                                <option value="<?php _e($minutes) ?>" <?php echo ($current == $minutes) ? 'selected' : '' ?>>
-									<?php _e($minutes) ?> <?php _e('minutes', "spoki") ?>
+                                <option value="<?php _e($minutes) ?>" <?php echo esc_html(($current == $minutes) ? 'selected' : '') ?>>
+									<?php _e($minutes) ?><?php _e('minutes', "spoki") ?>
                                 </option>
 							<?php endforeach;
-                            foreach ([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 12, 16, 20, 24] as $hours): ?>
-                            <option value="<?php _e($hours * 60) ?>" <?php echo ($current == $hours * 60) ? 'selected' : '' ?>>
-								<?php _e($hours) ?> <?php _e('hours', "spoki") ?>
-                            </option>
-                            <?php endforeach;
-                            foreach ([2, 3, 4, 5] as $day): ?>
-                            <option value="<?php _e($day * 24 * 60) ?>" <?php echo ($current == $day * 24 * 60) ? 'selected' : '' ?>>
-								<?php _e($day) ?> <?php _e('days', "spoki") ?>
-                            <?php endforeach; ?>
+							foreach ([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 12, 16, 20, 24] as $hours): ?>
+                                <option value="<?php _e($hours * 60) ?>" <?php echo esc_html(($current == $hours * 60) ? 'selected' : '') ?>>
+									<?php _e($hours) ?><?php _e('hours', "spoki") ?>
+                                </option>
+							<?php endforeach;
+							foreach ([2, 3, 4, 5] as $day): ?>
+                            <option value="<?php _e($day * 24 * 60) ?>" <?php echo esc_html(($current == $day * 24 * 60) ? 'selected' : '') ?>>
+								<?php _e($day) ?><?php _e('days', "spoki") ?>
+								<?php endforeach; ?>
                         </select>
                         <label for="enable_tracking"></label>
                         <p class="description">
@@ -115,8 +118,8 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
                     <td>
                         <input type="text" class="regular-text"
                                name="<?php echo SPOKI_OPTIONS ?>[custom_checkout_url]"
-                               placeholder="<?php if ($has_wc) echo wc_get_page_permalink('checkout') ?>"
-                               value="<?php if (isset($this->options['custom_checkout_url']) && trim($this->options['custom_checkout_url']) != '') echo $this->options['custom_checkout_url'] ?>"
+                               placeholder="<?php if ($has_wc) echo esc_attr(wc_get_page_permalink('checkout')) ?>"
+                               value="<?php if (isset($this->options['custom_checkout_url']) && trim($this->options['custom_checkout_url']) != '') echo esc_attr($this->options['custom_checkout_url']) ?>"
                         />
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('Change only if needed (ex. if you have a custom checkout flow).', "spoki") ?>
@@ -133,7 +136,7 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
                         <input type="text" class="regular-text"
                                name="<?php echo SPOKI_OPTIONS ?>[custom_checkout_session_id_param]"
                                placeholder="session_id"
-                               value="<?php if (isset($this->options['custom_checkout_session_id_param']) && trim($this->options['custom_checkout_session_id_param']) != '') echo $this->options['custom_checkout_session_id_param'] ?>"
+                               value="<?php if (isset($this->options['custom_checkout_session_id_param']) && trim($this->options['custom_checkout_session_id_param']) != '') echo esc_attr($this->options['custom_checkout_session_id_param']) ?>"
                         />
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('Change only if needed (ex. if you have a custom checkout flow).', "spoki") ?>
@@ -188,12 +191,14 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
 			$spoki_abandoned_carts = Spoki_Abandoned_Carts::instance();
 			$recontactable_carts = $spoki_abandoned_carts->get_recontactable_carts();
 			$total_revenue = 0;
-			$account_info = Spoki()->fetch_account_info();
 			$available_coins = $account_info['available_coins'] ?? 0;
 			$upgrade_url = Spoki()->get_pro_plan_link();
 
 			foreach ($recontactable_carts as $cart) {
 				$checkout = $spoki_abandoned_carts->get_checkout_details($cart->session_id);
+				if (!$checkout) {
+					continue;
+				}
 				$diff = date_diff(date_create($checkout->time), date_create());
 				if ($diff->d >= $statistics[0]["days"]) {
 					$statistics[0]["count"] += 1;
@@ -222,7 +227,7 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
                 <div class="spoki-card-body d-flex flex-direction-xs-column">
                     <div class="spoki-statistic">
                             <span class="coins">
-                                <?php echo count($recontactable_carts) ?>
+                                <?php echo esc_html(count($recontactable_carts)) ?>
                             </span>
                         <div>
                             <h3 class="label"><?php _e("Total Count", "spoki") ?></h3>
@@ -268,7 +273,7 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
 								if ($stat["less_than"]) {
 									echo "<small style='margin-left: 5px'>(";
 									/* translators: %1$s: LessThan. */
-									printf(__('less than %1$s days ago', "spoki"), $stat["less_than"]);
+									printf(esc_html__('less than %1$s days ago', "spoki"), esc_html($stat["less_than"]));
 									echo ")</small>";
 								}
 								?>
@@ -294,7 +299,7 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
                         <div class="spoki-card-body d-flex flex-direction-xs-column">
                             <div class="spoki-statistic">
                                 <span class="coins">
-                                    <?php echo $stat["count"] ?>
+                                    <?php echo esc_html($stat["count"]) ?>
                                 </span>
                                 <div>
                                     <h3 class="label"><?php _e("Count", "spoki") ?></h3>
@@ -408,7 +413,7 @@ $is_credit_based = isset($account_info['plan']['is_credit_based']) && $account_i
 						?>
                         <tr>
                             <td>#<?php _e($i) ?></td>
-                            <td><?php echo $spoki_abandoned_carts->spoki_resend_ca_notification($session_id) ? '✅' : '❌' ?></td>
+                            <td><?php echo esc_html($spoki_abandoned_carts->spoki_resend_ca_notification($session_id) ? '✅' : '❌') ?></td>
                         </tr>
 						<?php
 						$i++;

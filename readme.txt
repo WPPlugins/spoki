@@ -1,10 +1,10 @@
 === Spoki - Chat Buttons and WooCommerce Notifications ===
-Contributors: reddoak
-Tags: whatsapp,abandoned carts,whatsapp notification,click to chat,elementor whatsapp button,button chat whatsapp,cart abandonment,cart abandoned,click to chat,chat button,recovery cart,cart recovery,ecommerce,marketing,recovery,woocommerce,whatsapp plugin woocommerce,whatsapp api,bottom chat
+Contributors: spoki
+Tags: whatsapp,abandoned carts,whatsapp notification,whatsapp button,whatsapp woocommerce
 Requires at least: 5.1
-Tested up to: 6.0.2
+Tested up to: 6.9.4
 Requires PHP: 7.2
-Stable tag: 2.15.5
+Stable tag: 2.17.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,8 +21,6 @@ WhatsApp full integration for your website! Recover Abandoned Carts, send Order 
 - 💬 Send multilanguage WooCommerce notifications via WhatsApp to your customers
 - 🖥 Insert the Whatsapp Floating Button on your website
 - 🛍 Insert Whatsapp Chat Buttons For WooCommerce (Shop page, Product page, Cart page)
-
-[Demo](https://woocommerce.spoki.it/) | [What is Spoki?](https://spoki.it/spoki-flex/) | [Support](https://api.whatsapp.com/send/?phone=393666989618&text=Hi%20Spoki,%20I%20need%20info%20about%20Spoki%20Plugin.)
 
 ## 🚀 The advantages of using Spoki in your Business
 
@@ -69,14 +67,11 @@ Spoki is the Wordpress plugin that uses the official WhatsApp Business API to:
 
 ### What Spoki can do for you 💡
 
-💥 Spoki helps you make communications with your customers faster and more direct through Spoki Flex plans!
+💥 Spoki helps you make communications with your customers faster and more direct!
 
 🔁 With Spoki you can **send notifications on the status of the order** directly to your customer's **WhatsApp** number, inform them about **order status updates** or send notifications regarding the **tracking number** via an order note to the customer.
 
-💥 **You will be able to manage 10 free contacts every month**
-Each month Spoki will allow you to manage 10 free contacts per month.
-
-[See the plans](https://spoki.it/pricing/)
+[See the plans](https://spoki.com/en/pricing/)
 
 💥 **No activation fee**
 You will not be charged any account activation fees to use Spoki
@@ -184,6 +179,63 @@ If your customers click on the fixed chat button on your site, they will send a 
 19. Invite a friend
 
 == Changelog ==
+
+= 2.17.6 - 2026-12-14 =
+* Fixed: updating other plugins from the Plugins page could fail because Spoki printed its button styles into background (AJAX) requests. Styles and scripts are now loaded with the standard WordPress enqueue functions, and admin assets load only on Spoki pages.
+* Removed the site-wide 30 second HTTP timeout override. Spoki now sets timeouts only on its own requests.
+* Spoki no longer contacts its server during a normal page load; the account check runs in the daily background task.
+
+= 2.17.5 - 2026-12-14 =
+* Security: fixed a stored XSS in the plugin settings and the floating button (CVE-2025-50026). Settings are now sanitized on save and all output is escaped.
+
+= 2.17.4 - 2026-05-28 =
+* Cart button message now includes shipping cost and selected shipping method in the total
+
+= 2.17.3 - 2026-05-27 =
+* Tested up to 6.9.4
+
+= 2.17.2 - 2026-05-27 =
+* Fixed cart button total showing price excluding VAT, now consistent with line item prices
+
+= 2.17.1 - 2026-04-14 =
+* Added product details (name, quantity, image) to abandoned cart webhook payload
+* Added template variables for individual products (WOO_PRODUCT_1_TITLE, WOO_PRODUCT_1_IMAGE, etc.)
+* Improved stability when abandoned cart tracking is disabled
+
+= 2.17.0 - 2025-12-10 =
+* Support for Order Number
+* Updated domain spoki.it => spoki.com
+
+= 2.16.1 - 2025-09-18 =
+* Fixed product button text
+
+= 2.16.0 - 2025-02-04 =
+* Removed Spoki Flex, you must use the plugin with a Spoki account
+
+= 2.16.0 - 2025-01-08 =
+* Vulnerability Fix
+
+= 2.15.15 - 2025-01-07 =
+* Vulnerability Fix
+
+= 2.15.14 - 2024-12-10 =
+* Performance improvements
+
+= 2.15.13 - 2024-12-09 =
+* Performance improvements
+
+= 2.15.12 - 2024-10-15 =
+* Support last version of WordPress
+
+= 2.15.11 - 2023-06-29 =
+* Alert if there is an error making calls to Spoki (Firewall, Cache, MaxExecutionTime, ...)
+
+= 2.15.10 - 2023-06-28 =
+* Set NextAI as company
+* Improved plugin settings performance
+
+= 2.15.9 - 2023-06-28 =
+* Improved save settings performance
 
 = 2.15.5 - 2023-06-27 =
 * Improved check secret performance

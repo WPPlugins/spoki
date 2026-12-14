@@ -70,7 +70,7 @@ if (false == $has_wc) : ?>
                 <textarea class="regular-text"
                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_text]"
                           cols="50" rows="5"
-                          placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_text']) && $this->options['buttons']['fixed_support_button_text'] !== '') echo $this->options['buttons']['fixed_support_button_text'] ?></textarea>
+                          placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_text']) && $this->options['buttons']['fixed_support_button_text'] !== '') echo esc_textarea($this->options['buttons']['fixed_support_button_text']) ?></textarea>
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Preset message in chat that the customer can send via button to start a conversation', "spoki") ?>
                     </p>
@@ -94,7 +94,7 @@ if (false == $has_wc) : ?>
                             class="regular-text"
                             name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_non_working_text]"
                             cols="50" rows="5"
-                            placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_non_working_text']) && $this->options['buttons']['fixed_support_button_non_working_text'] !== '') echo $this->options['buttons']['fixed_support_button_non_working_text'] ?></textarea>
+                            placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_non_working_text']) && $this->options['buttons']['fixed_support_button_non_working_text'] !== '') echo esc_textarea($this->options['buttons']['fixed_support_button_non_working_text']) ?></textarea>
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you this message only the non-working days and times.<br/>Set the working days and times in the settings panel.', "spoki") ?>
                     </p>
@@ -148,7 +148,7 @@ if (false == $has_wc) : ?>
                     <input type="color"
                            id="fixed_support_button_color"
                            name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_color]"
-                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_color']) && $this->options['buttons']['fixed_support_button_color'] !== '') ? $this->options['buttons']['fixed_support_button_color'] : '#23D366' ?>"
+                           value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_color']) && $this->options['buttons']['fixed_support_button_color'] !== '') ? $this->options['buttons']['fixed_support_button_color'] : '#23D366') ?>"
                     >
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
@@ -164,9 +164,9 @@ if (false == $has_wc) : ?>
                 <td>
 					<?php $fixed_support_button_border = isset($this->options['buttons']['fixed_support_button_border']) ? $this->options['buttons']['fixed_support_button_border'] : 'circle' ?>
                     <select name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_border]" id="fixed_support_button_border" class="regular-text">
-                        <option value="circle" <?php echo $fixed_support_button_border == 'circle' ? 'selected' : '' ?>><?php echo __('Circle', "spoki") ?></option>
-                        <option value="squared" <?php echo $fixed_support_button_border == 'squared' ? 'selected' : '' ?>><?php echo __('Squared', "spoki") ?></option>
-                        <option value="rounded" <?php echo $fixed_support_button_border == 'rounded' ? 'selected' : '' ?>><?php echo __('Rounded', "spoki") ?></option>
+                        <option value="circle" <?php echo esc_html($fixed_support_button_border == 'circle' ? 'selected' : '') ?>><?php echo __('Circle', "spoki") ?></option>
+                        <option value="squared" <?php echo esc_html($fixed_support_button_border == 'squared' ? 'selected' : '') ?>><?php echo __('Squared', "spoki") ?></option>
+                        <option value="rounded" <?php echo esc_html($fixed_support_button_border == 'rounded' ? 'selected' : '') ?>><?php echo __('Rounded', "spoki") ?></option>
                     </select>
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Choose the button border type', "spoki"); ?>
@@ -184,7 +184,7 @@ if (false == $has_wc) : ?>
                         <input type="number" id="fixed_support_button_side_space"
                                name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_side_space]"
                                placeholder="12"
-                               value="<?php echo (isset($this->options['buttons']['fixed_support_button_side_space']) && $this->options['buttons']['fixed_support_button_side_space'] !== '') ? $this->options['buttons']['fixed_support_button_side_space'] : '12' ?>">
+                               value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_side_space']) && $this->options['buttons']['fixed_support_button_side_space'] !== '') ? $this->options['buttons']['fixed_support_button_side_space'] : '12') ?>">
                         px
                     </label>
                     <p class="description">
@@ -203,7 +203,7 @@ if (false == $has_wc) : ?>
                         <input type="number" id="fixed_support_button_bottom_space"
                                name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_bottom_space]"
                                placeholder="12"
-                               value="<?php echo (isset($this->options['buttons']['fixed_support_button_bottom_space']) && $this->options['buttons']['fixed_support_button_bottom_space'] !== '') ? $this->options['buttons']['fixed_support_button_bottom_space'] : '12' ?>">
+                               value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_bottom_space']) && $this->options['buttons']['fixed_support_button_bottom_space'] !== '') ? $this->options['buttons']['fixed_support_button_bottom_space'] : '12') ?>">
                         px
                     </label>
                     <p class="description">
@@ -222,7 +222,7 @@ if (false == $has_wc) : ?>
                         <input type="number" id="fixed_support_button_size"
                                name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_size]"
                                placeholder="50"
-                               value="<?php echo (isset($this->options['buttons']['fixed_support_button_size']) && $this->options['buttons']['fixed_support_button_size'] !== '') ? $this->options['buttons']['fixed_support_button_size'] : '50' ?>">
+                               value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_size']) && $this->options['buttons']['fixed_support_button_size'] !== '') ? $this->options['buttons']['fixed_support_button_size'] : '50') ?>">
                         px
                     </label>
                     <p class="description">
@@ -263,7 +263,7 @@ if (false == $has_wc) : ?>
                 <td>
                 <textarea class="regular-text" rows="1"
                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_chat_widget_message]"
-                          placeholder="<?php _e('Chat with us 👋', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_chat_widget_message']) && $this->options['buttons']['fixed_support_button_chat_widget_message'] !== '') echo $this->options['buttons']['fixed_support_button_chat_widget_message'] ?></textarea>
+                          placeholder="<?php _e('Chat with us 👋', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_chat_widget_message']) && $this->options['buttons']['fixed_support_button_chat_widget_message'] !== '') echo esc_textarea($this->options['buttons']['fixed_support_button_chat_widget_message']) ?></textarea>
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Thi is the text of the message sent from you.', "spoki") ?>
                     </p>
@@ -280,7 +280,7 @@ if (false == $has_wc) : ?>
                         <input type="number" id="fixed_support_button_chat_widget_delay"
                                name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_chat_widget_delay]"
                                min="0"
-                               value="<?php echo (isset($this->options['buttons']['fixed_support_button_chat_widget_delay']) && $this->options['buttons']['fixed_support_button_chat_widget_delay'] !== '') ? $this->options['buttons']['fixed_support_button_chat_widget_delay'] : '0' ?>">
+                               value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_chat_widget_delay']) && $this->options['buttons']['fixed_support_button_chat_widget_delay'] !== '') ? $this->options['buttons']['fixed_support_button_chat_widget_delay'] : '0') ?>">
 						<?php _e('seconds', "spoki") ?>
                     </label>
                     <p class="description">
@@ -323,7 +323,7 @@ if (false == $has_wc) : ?>
                         <input type="number" id="fixed_support_button_label_delay"
                                name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_delay]"
                                min="0"
-                               value="<?php echo (isset($this->options['buttons']['fixed_support_button_label_delay']) && $this->options['buttons']['fixed_support_button_label_delay'] !== '') ? $this->options['buttons']['fixed_support_button_label_delay'] : '0' ?>">
+                               value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_label_delay']) && $this->options['buttons']['fixed_support_button_label_delay'] !== '') ? $this->options['buttons']['fixed_support_button_label_delay'] : '0') ?>">
 						<?php _e('seconds', "spoki") ?>
                     </label>
                     <p class="description">
@@ -354,7 +354,7 @@ if (false == $has_wc) : ?>
                 <td>
                 <textarea class="regular-text" rows="1"
                           name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_content]"
-                          placeholder="<?php _e('Chat with us 👋', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_label_content']) && $this->options['buttons']['fixed_support_button_label_content'] !== '') echo $this->options['buttons']['fixed_support_button_label_content'] ?></textarea>
+                          placeholder="<?php _e('Chat with us 👋', "spoki") ?>"><?php if (isset($this->options['buttons']['fixed_support_button_label_content']) && $this->options['buttons']['fixed_support_button_label_content'] !== '') echo esc_textarea($this->options['buttons']['fixed_support_button_label_content']) ?></textarea>
                 </td>
             </tr>
             <tr>
@@ -368,7 +368,7 @@ if (false == $has_wc) : ?>
                         <input type="number" id="fixed_support_button_label_font_size"
                                name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_font_size]"
                                placeholder="16"
-                               value="<?php echo (isset($this->options['buttons']['fixed_support_button_label_font_size']) && $this->options['buttons']['fixed_support_button_label_font_size'] !== '') ? $this->options['buttons']['fixed_support_button_label_font_size'] : '16' ?>">
+                               value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_label_font_size']) && $this->options['buttons']['fixed_support_button_label_font_size'] !== '') ? $this->options['buttons']['fixed_support_button_label_font_size'] : '16') ?>">
                     </label>
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the font size of the label', "spoki") ?>
@@ -385,7 +385,7 @@ if (false == $has_wc) : ?>
                     <input type="color"
                            id="fixed_support_button_label_text_color"
                            name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_text_color]"
-                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_label_text_color']) && $this->options['buttons']['fixed_support_button_label_text_color'] !== '') ? $this->options['buttons']['fixed_support_button_label_text_color'] : '#333333' ?>"
+                           value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_label_text_color']) && $this->options['buttons']['fixed_support_button_label_text_color'] !== '') ? $this->options['buttons']['fixed_support_button_label_text_color'] : '#333333') ?>"
                     >
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the color of the text of the label (Suggested: <i>#333333</i> - <i>rgb(51, 51, 51)</i>)', "spoki") ?>
@@ -402,7 +402,7 @@ if (false == $has_wc) : ?>
                     <input type="color"
                            id="fixed_support_button_label_background_color"
                            name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_label_background_color]"
-                           value="<?php echo (isset($this->options['buttons']['fixed_support_button_label_background_color']) && $this->options['buttons']['fixed_support_button_label_background_color'] !== '') ? $this->options['buttons']['fixed_support_button_label_background_color'] : '#FFFFFF' ?>"
+                           value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_label_background_color']) && $this->options['buttons']['fixed_support_button_label_background_color'] !== '') ? $this->options['buttons']['fixed_support_button_label_background_color'] : '#FFFFFF') ?>"
                     >
                     <p class="description">
                         <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the label (Suggested: <i>#FFFFFF</i> - <i>rgb(255, 255, 255)</i>)', "spoki") ?>
@@ -443,7 +443,7 @@ if (false == $has_wc) : ?>
                         <input type="number" id="fixed_support_button_popup_delay"
                                name="<?php echo SPOKI_OPTIONS ?>[buttons][fixed_support_button_popup_delay]"
                                min="0"
-                               value="<?php echo (isset($this->options['buttons']['fixed_support_button_popup_delay']) && $this->options['buttons']['fixed_support_button_popup_delay'] !== '') ? $this->options['buttons']['fixed_support_button_popup_delay'] : '0' ?>">
+                               value="<?php echo esc_attr((isset($this->options['buttons']['fixed_support_button_popup_delay']) && $this->options['buttons']['fixed_support_button_popup_delay'] !== '') ? $this->options['buttons']['fixed_support_button_popup_delay'] : '0') ?>">
 						<?php _e('seconds', "spoki") ?>
                     </label>
                     <p class="description">
@@ -679,7 +679,7 @@ if (false == $has_wc) : ?>
                                id="product_item_listing_button_cta"
                                class="regular-text"
                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_cta]"
-                               value="<?php if (isset($this->options['woocommerce']['product_item_listing_button_cta'])) echo $this->options['woocommerce']['product_item_listing_button_cta'] ?>"
+                               value="<?php if (isset($this->options['woocommerce']['product_item_listing_button_cta'])) echo esc_attr($this->options['woocommerce']['product_item_listing_button_cta']) ?>"
                                placeholder="<?php _e("Request support on WhatsApp", "spoki") ?>"
                         />
                         <p class="description">
@@ -698,7 +698,7 @@ if (false == $has_wc) : ?>
                                       name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_text]"
                                       id="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_text]"
                                       rows="5"
-                                      placeholder="<?php _e('Hi, I want to buy:', "spoki") ?>"><?php if (isset($this->options['woocommerce']['product_item_listing_button_text'])) echo $this->options['woocommerce']['product_item_listing_button_text'] ?></textarea>
+                                      placeholder="<?php _e('Hi, I want to buy:', "spoki") ?>"><?php if (isset($this->options['woocommerce']['product_item_listing_button_text'])) echo esc_textarea($this->options['woocommerce']['product_item_listing_button_text']) ?></textarea>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('Preset message in chat that the customer can send via a button to request product information', "spoki") ?>
                         </p>
@@ -722,7 +722,7 @@ if (false == $has_wc) : ?>
                                 class="regular-text"
                                 name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_non_working_text]"
                                 cols="50" rows="5"
-                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['product_item_listing_button_non_working_text']) && $this->options['woocommerce']['product_item_listing_button_non_working_text'] !== '') echo $this->options['woocommerce']['product_item_listing_button_non_working_text'] ?></textarea>
+                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['product_item_listing_button_non_working_text']) && $this->options['woocommerce']['product_item_listing_button_non_working_text'] !== '') echo esc_textarea($this->options['woocommerce']['product_item_listing_button_non_working_text']) ?></textarea>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you this message only the non-working days and times.<br/>Set the working days and times in the settings panel.', "spoki") ?>
                         </p>
@@ -754,7 +754,7 @@ if (false == $has_wc) : ?>
                         <input type="color"
                                id="product_item_listing_button_color"
                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_color]"
-                               value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_color']) && $this->options['woocommerce']['product_item_listing_button_color'] !== '') ? $this->options['woocommerce']['product_item_listing_button_color'] : '#23D366' ?>"
+                               value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_color']) && $this->options['woocommerce']['product_item_listing_button_color'] !== '') ? $this->options['woocommerce']['product_item_listing_button_color'] : '#23D366') ?>"
                         >
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
@@ -770,8 +770,8 @@ if (false == $has_wc) : ?>
                     <td>
 						<?php $product_item_listing_button_border = isset($this->options['woocommerce']['product_item_listing_button_border']) ? $this->options['woocommerce']['product_item_listing_button_border'] : 'rounded' ?>
                         <select name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_border]" id="product_item_listing_button_border" class="regular-text">
-                            <option value="rounded" <?php echo $product_item_listing_button_border == 'rounded' ? 'selected' : '' ?>><?php echo __('Rounded', "spoki") ?></option>
-                            <option value="squared" <?php echo $product_item_listing_button_border == 'squared' ? 'selected' : '' ?>><?php echo __('Squared', "spoki") ?></option>
+                            <option value="rounded" <?php echo esc_html($product_item_listing_button_border == 'rounded' ? 'selected' : '') ?>><?php echo __('Rounded', "spoki") ?></option>
+                            <option value="squared" <?php echo esc_html($product_item_listing_button_border == 'squared' ? 'selected' : '') ?>><?php echo __('Squared', "spoki") ?></option>
                         </select>
                     </td>
                 </tr>
@@ -786,7 +786,7 @@ if (false == $has_wc) : ?>
                             <input type="number" id="product_item_listing_button_font_size"
                                    name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_font_size]"
                                    placeholder="12"
-                                   value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_font_size']) && $this->options['woocommerce']['product_item_listing_button_font_size'] !== '') ? $this->options['woocommerce']['product_item_listing_button_font_size'] : '12' ?>">
+                                   value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_font_size']) && $this->options['woocommerce']['product_item_listing_button_font_size'] !== '') ? $this->options['woocommerce']['product_item_listing_button_font_size'] : '12') ?>">
                         </label>
                     </td>
                 </tr>
@@ -803,28 +803,28 @@ if (false == $has_wc) : ?>
                                 <input type="number" id="product_item_listing_button_margin_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_margin_top]"
                                        placeholder="4"
-                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_margin_top']) && $this->options['woocommerce']['product_item_listing_button_margin_top'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_top'] : '4' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_margin_top']) && $this->options['woocommerce']['product_item_listing_button_margin_top'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_top'] : '4') ?>">
                             </label>
                             <label>
 								<?php _e('Bottom', "spoki") ?>
                                 <input type="number" id="product_item_listing_button_margin_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_margin_bottom]"
                                        placeholder="4"
-                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_margin_bottom']) && $this->options['woocommerce']['product_item_listing_button_margin_bottom'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_bottom'] : '4' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_margin_bottom']) && $this->options['woocommerce']['product_item_listing_button_margin_bottom'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_bottom'] : '4') ?>">
                             </label>
                             <label>
 								<?php _e('Left', "spoki") ?>
                                 <input type="number" id="product_item_listing_button_margin_left"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_margin_left]"
                                        placeholder="0"
-                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_margin_left']) && $this->options['woocommerce']['product_item_listing_button_margin_left'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_left'] : '0' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_margin_left']) && $this->options['woocommerce']['product_item_listing_button_margin_left'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_left'] : '0') ?>">
                             </label>
                             <label>
 								<?php _e('Right', "spoki") ?>
                                 <input type="number" id="product_item_listing_button_margin_right"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_margin_right]"
                                        placeholder="0"
-                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_margin_right']) && $this->options['woocommerce']['product_item_listing_button_margin_right'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_right'] : '0' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_margin_right']) && $this->options['woocommerce']['product_item_listing_button_margin_right'] !== '') ? $this->options['woocommerce']['product_item_listing_button_margin_right'] : '0') ?>">
                             </label>
                         </div>
                     </td>
@@ -842,28 +842,28 @@ if (false == $has_wc) : ?>
                                 <input type="number" id="product_item_listing_button_padding_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_padding_top]"
                                        placeholder="8"
-                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_padding_top']) && $this->options['woocommerce']['product_item_listing_button_padding_top'] !== '') ? $this->options['woocommerce']['product_item_listing_button_padding_top'] : '8' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_padding_top']) && $this->options['woocommerce']['product_item_listing_button_padding_top'] !== '') ? $this->options['woocommerce']['product_item_listing_button_padding_top'] : '8') ?>">
                             </label>
                             <label>
 								<?php _e('Right', "spoki") ?>
                                 <input type="number" id="product_item_listing_button_padding_right"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_padding_right]"
                                        placeholder="14"
-                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_padding_right']) && $this->options['woocommerce']['product_item_listing_button_padding_right'] !== '') ? $this->options['woocommerce']['product_item_listing_button_padding_right'] : '14' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_padding_right']) && $this->options['woocommerce']['product_item_listing_button_padding_right'] !== '') ? $this->options['woocommerce']['product_item_listing_button_padding_right'] : '14') ?>">
                             </label>
                             <label>
 								<?php _e('Bottom', "spoki") ?>
                                 <input type="number" id="product_item_listing_button_padding_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_padding_bottom]"
                                        placeholder="8"
-                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_padding_bottom']) && $this->options['woocommerce']['product_item_listing_button_padding_bottom'] !== '') ? $this->options['woocommerce']['product_item_listing_button_padding_bottom'] : '8' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_padding_bottom']) && $this->options['woocommerce']['product_item_listing_button_padding_bottom'] !== '') ? $this->options['woocommerce']['product_item_listing_button_padding_bottom'] : '8') ?>">
                             </label>
                             <label>
 								<?php _e('Left', "spoki") ?>
                                 <input type="number" id="product_item_listing_button_padding_left"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][product_item_listing_button_padding_left]"
                                        placeholder="14"
-                                       value="<?php echo (isset($this->options['woocommerce']['product_item_listing_button_padding_left']) && $this->options['woocommerce']['product_item_listing_button_padding_left'] !== '') ? $this->options['woocommerce']['product_item_listing_button_padding_left'] : '14' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['product_item_listing_button_padding_left']) && $this->options['woocommerce']['product_item_listing_button_padding_left'] !== '') ? $this->options['woocommerce']['product_item_listing_button_padding_left'] : '14') ?>">
                             </label>
                         </div>
                     </td>
@@ -925,8 +925,8 @@ if (false == $has_wc) : ?>
                     <td>
 						<?php $single_product_button_position = isset($this->options['woocommerce']['single_product_button_position']) ? $this->options['woocommerce']['single_product_button_position'] : 'after_atc' ?>
                         <select name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_position]" id="single_product_button_position" class="regular-text">
-                            <option value="after_atc" <?php echo $single_product_button_position == 'after_atc' ? 'selected' : '' ?>><?php echo __('After Add to Cart Button', "spoki") ?></option>
-                            <option value="after_shortdesc" <?php echo $single_product_button_position == 'after_shortdesc' ? 'selected' : '' ?>><?php echo __('After Short Description', "spoki") ?></option>
+                            <option value="after_atc" <?php echo esc_html($single_product_button_position == 'after_atc' ? 'selected' : '') ?>><?php echo __('After Add to Cart Button', "spoki") ?></option>
+                            <option value="after_shortdesc" <?php echo esc_html($single_product_button_position == 'after_shortdesc' ? 'selected' : '') ?>><?php echo __('After Short Description', "spoki") ?></option>
                         </select>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('Choose where to insert the chat button', "spoki"); ?>
@@ -944,7 +944,7 @@ if (false == $has_wc) : ?>
                                id="single_product_button_cta"
                                class="regular-text"
                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_cta]"
-                               value="<?php if (isset($this->options['woocommerce']['single_product_button_cta'])) echo $this->options['woocommerce']['single_product_button_cta'] ?>"
+                               value="<?php if (isset($this->options['woocommerce']['single_product_button_cta'])) echo esc_attr($this->options['woocommerce']['single_product_button_cta']) ?>"
                                placeholder="<?php _e("Request support on WhatsApp", "spoki") ?>"
                         />
                         <p class="description">
@@ -964,7 +964,7 @@ if (false == $has_wc) : ?>
                                   id="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_text]"
                                   rows="5"
                                   placeholder="<?php _e('Hi, I want to buy:', "spoki") ?>"
-                        ><?php if (isset($this->options['woocommerce']['single_product_button_text'])) echo $this->options['woocommerce']['single_product_button_text'] ?></textarea>
+                        ><?php if (isset($this->options['woocommerce']['single_product_button_text'])) echo esc_textarea($this->options['woocommerce']['single_product_button_text']) ?></textarea>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you the following message via WhatsApp whenever press on this button', "spoki") ?>
                         </p>
@@ -988,7 +988,7 @@ if (false == $has_wc) : ?>
                                 class="regular-text"
                                 name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_non_working_text]"
                                 cols="50" rows="5"
-                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['single_product_button_non_working_text']) && $this->options['woocommerce']['single_product_button_non_working_text'] !== '') echo $this->options['woocommerce']['single_product_button_non_working_text'] ?></textarea>
+                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['single_product_button_non_working_text']) && $this->options['woocommerce']['single_product_button_non_working_text'] !== '') echo esc_textarea($this->options['woocommerce']['single_product_button_non_working_text']) ?></textarea>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you this message only the non-working days and times.<br/>Set the working days and times in the settings panel.', "spoki") ?>
                         </p>
@@ -1020,7 +1020,7 @@ if (false == $has_wc) : ?>
                         <input type="color"
                                id="single_product_button_color"
                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_color]"
-                               value="<?php echo (isset($this->options['woocommerce']['single_product_button_color']) && $this->options['woocommerce']['single_product_button_color'] !== '') ? $this->options['woocommerce']['single_product_button_color'] : '#23D366' ?>"
+                               value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_color']) && $this->options['woocommerce']['single_product_button_color'] !== '') ? $this->options['woocommerce']['single_product_button_color'] : '#23D366') ?>"
                         >
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
@@ -1036,8 +1036,8 @@ if (false == $has_wc) : ?>
                     <td>
 						<?php $single_product_button_border = isset($this->options['woocommerce']['single_product_button_border']) ? $this->options['woocommerce']['single_product_button_border'] : 'rounded' ?>
                         <select name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_border]" id="single_product_button_border" class="regular-text">
-                            <option value="rounded" <?php echo $single_product_button_border == 'rounded' ? 'selected' : '' ?>><?php echo __('Rounded', "spoki") ?></option>
-                            <option value="squared" <?php echo $single_product_button_border == 'squared' ? 'selected' : '' ?>><?php echo __('Squared', "spoki") ?></option>
+                            <option value="rounded" <?php echo esc_html($single_product_button_border == 'rounded' ? 'selected' : '') ?>><?php echo __('Rounded', "spoki") ?></option>
+                            <option value="squared" <?php echo esc_html($single_product_button_border == 'squared' ? 'selected' : '') ?>><?php echo __('Squared', "spoki") ?></option>
                         </select>
                     </td>
                 </tr>
@@ -1052,7 +1052,7 @@ if (false == $has_wc) : ?>
                             <input type="number" id="single_product_button_font_size"
                                    name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_font_size]"
                                    placeholder="12"
-                                   value="<?php echo (isset($this->options['woocommerce']['single_product_button_font_size']) && $this->options['woocommerce']['single_product_button_font_size'] !== '') ? $this->options['woocommerce']['single_product_button_font_size'] : '12' ?>">
+                                   value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_font_size']) && $this->options['woocommerce']['single_product_button_font_size'] !== '') ? $this->options['woocommerce']['single_product_button_font_size'] : '12') ?>">
                         </label>
                     </td>
                 </tr>
@@ -1069,28 +1069,28 @@ if (false == $has_wc) : ?>
                                 <input type="number" id="single_product_button_margin_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_margin_top]"
                                        placeholder="4"
-                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_margin_top']) && $this->options['woocommerce']['single_product_button_margin_top'] !== '') ? $this->options['woocommerce']['single_product_button_margin_top'] : '4' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_margin_top']) && $this->options['woocommerce']['single_product_button_margin_top'] !== '') ? $this->options['woocommerce']['single_product_button_margin_top'] : '4') ?>">
                             </label>
                             <label>
 								<?php _e('Right', "spoki") ?>
                                 <input type="number" id="single_product_button_margin_right"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_margin_right]"
                                        placeholder="0"
-                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_margin_right']) && $this->options['woocommerce']['single_product_button_margin_right'] !== '') ? $this->options['woocommerce']['single_product_button_margin_right'] : '0' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_margin_right']) && $this->options['woocommerce']['single_product_button_margin_right'] !== '') ? $this->options['woocommerce']['single_product_button_margin_right'] : '0') ?>">
                             </label>
                             <label>
 								<?php _e('Bottom', "spoki") ?>
                                 <input type="number" id="single_product_button_margin_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_margin_bottom]"
                                        placeholder="4"
-                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_margin_bottom']) && $this->options['woocommerce']['single_product_button_margin_bottom'] !== '') ? $this->options['woocommerce']['single_product_button_margin_bottom'] : '4' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_margin_bottom']) && $this->options['woocommerce']['single_product_button_margin_bottom'] !== '') ? $this->options['woocommerce']['single_product_button_margin_bottom'] : '4') ?>">
                             </label>
                             <label>
 								<?php _e('Left', "spoki") ?>
                                 <input type="number" id="single_product_button_margin_left"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_margin_left]"
                                        placeholder="0"
-                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_margin_left']) && $this->options['woocommerce']['single_product_button_margin_left'] !== '') ? $this->options['woocommerce']['single_product_button_margin_left'] : '0' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_margin_left']) && $this->options['woocommerce']['single_product_button_margin_left'] !== '') ? $this->options['woocommerce']['single_product_button_margin_left'] : '0') ?>">
                             </label>
                         </div>
                     </td>
@@ -1108,28 +1108,28 @@ if (false == $has_wc) : ?>
                                 <input type="number" id="single_product_button_padding_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_padding_top]"
                                        placeholder="8"
-                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_padding_top']) && $this->options['woocommerce']['single_product_button_padding_top'] !== '') ? $this->options['woocommerce']['single_product_button_padding_top'] : '8' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_padding_top']) && $this->options['woocommerce']['single_product_button_padding_top'] !== '') ? $this->options['woocommerce']['single_product_button_padding_top'] : '8') ?>">
                             </label>
                             <label>
 								<?php _e('Right', "spoki") ?>
                                 <input type="number" id="single_product_button_padding_right"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_padding_right]"
                                        placeholder="14"
-                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_padding_right']) && $this->options['woocommerce']['single_product_button_padding_right'] !== '') ? $this->options['woocommerce']['single_product_button_padding_right'] : '14' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_padding_right']) && $this->options['woocommerce']['single_product_button_padding_right'] !== '') ? $this->options['woocommerce']['single_product_button_padding_right'] : '14') ?>">
                             </label>
                             <label>
 								<?php _e('Bottom', "spoki") ?>
                                 <input type="number" id="single_product_button_padding_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_padding_bottom]"
                                        placeholder="8"
-                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_padding_bottom']) && $this->options['woocommerce']['single_product_button_padding_bottom'] !== '') ? $this->options['woocommerce']['single_product_button_padding_bottom'] : '8' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_padding_bottom']) && $this->options['woocommerce']['single_product_button_padding_bottom'] !== '') ? $this->options['woocommerce']['single_product_button_padding_bottom'] : '8') ?>">
                             </label>
                             <label>
 								<?php _e('Left', "spoki") ?>
                                 <input type="number" id="single_product_button_padding_left"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][single_product_button_padding_left]"
                                        placeholder="14"
-                                       value="<?php echo (isset($this->options['woocommerce']['single_product_button_padding_left']) && $this->options['woocommerce']['single_product_button_padding_left'] !== '') ? $this->options['woocommerce']['single_product_button_padding_left'] : '14' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['single_product_button_padding_left']) && $this->options['woocommerce']['single_product_button_padding_left'] !== '') ? $this->options['woocommerce']['single_product_button_padding_left'] : '14') ?>">
                             </label>
                         </div>
                     </td>
@@ -1209,7 +1209,7 @@ if (false == $has_wc) : ?>
                                id="cart_button_cta"
                                class="regular-text"
                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_cta]"
-                               value="<?php if (isset($this->options['woocommerce']['cart_button_cta'])) echo $this->options['woocommerce']['cart_button_cta'] ?>"
+                               value="<?php if (isset($this->options['woocommerce']['cart_button_cta'])) echo esc_attr($this->options['woocommerce']['cart_button_cta']) ?>"
                                placeholder="<?php _e("Order via WhatsApp", "spoki") ?>"
                         />
                         <p class="description">
@@ -1228,7 +1228,7 @@ if (false == $has_wc) : ?>
                                   name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_text]"
                                   id="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_text]"
                                   rows="5"
-                                  placeholder="<?php _e('Hi, I want to buy:', "spoki") ?>"><?php if (isset($this->options['woocommerce']['cart_button_text'])) echo $this->options['woocommerce']['cart_button_text'] ?></textarea>
+                                  placeholder="<?php _e('Hi, I want to buy:', "spoki") ?>"><?php if (isset($this->options['woocommerce']['cart_button_text'])) echo esc_textarea($this->options['woocommerce']['cart_button_text']) ?></textarea>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you the following message via WhatsApp whenever press on this button', "spoki") ?>
                         </p>
@@ -1252,7 +1252,7 @@ if (false == $has_wc) : ?>
                                 class="regular-text"
                                 name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_non_working_text]"
                                 cols="50" rows="5"
-                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['cart_button_non_working_text']) && $this->options['woocommerce']['cart_button_non_working_text'] !== '') echo $this->options['woocommerce']['cart_button_non_working_text'] ?></textarea>
+                                placeholder="<?php _e('Hi, I would like to receive more information about your business', "spoki") ?>"><?php if (isset($this->options['woocommerce']['cart_button_non_working_text']) && $this->options['woocommerce']['cart_button_non_working_text'] !== '') echo esc_textarea($this->options['woocommerce']['cart_button_non_working_text']) ?></textarea>
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('The customer will send you this message only the non-working days and times.<br/>Set the working days and times in the settings panel.', "spoki") ?>
                         </p>
@@ -1284,7 +1284,7 @@ if (false == $has_wc) : ?>
                         <input type="color"
                                id="cart_button_color"
                                name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_color]"
-                               value="<?php echo (isset($this->options['woocommerce']['cart_button_color']) && $this->options['woocommerce']['cart_button_color'] !== '') ? $this->options['woocommerce']['cart_button_color'] : '#23D366' ?>"
+                               value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_color']) && $this->options['woocommerce']['cart_button_color'] !== '') ? $this->options['woocommerce']['cart_button_color'] : '#23D366') ?>"
                         >
                         <p class="description">
                             <b><?php _e("Note", "spoki") ?></b>: <?php _e('Set the background color of the button (Suggested: <i>#23D366</i> - <i>rgb(35, 211, 102)</i>)', "spoki") ?>
@@ -1300,8 +1300,8 @@ if (false == $has_wc) : ?>
                     <td>
 						<?php $cart_button_border = isset($this->options['woocommerce']['cart_button_border']) ? $this->options['woocommerce']['cart_button_border'] : 'rounded' ?>
                         <select name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_border]" id="cart_button_border" class="regular-text">
-                            <option value="rounded" <?php echo $cart_button_border == 'rounded' ? 'selected' : '' ?>><?php echo __('Rounded', "spoki") ?></option>
-                            <option value="squared" <?php echo $cart_button_border == 'squared' ? 'selected' : '' ?>><?php echo __('Squared', "spoki") ?></option>
+                            <option value="rounded" <?php echo esc_html($cart_button_border == 'rounded' ? 'selected' : '') ?>><?php echo __('Rounded', "spoki") ?></option>
+                            <option value="squared" <?php echo esc_html($cart_button_border == 'squared' ? 'selected' : '') ?>><?php echo __('Squared', "spoki") ?></option>
                         </select>
                     </td>
                 </tr>
@@ -1316,7 +1316,7 @@ if (false == $has_wc) : ?>
                             <input type="number" id="cart_button_font_size"
                                    name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_font_size]"
                                    placeholder="12"
-                                   value="<?php echo (isset($this->options['woocommerce']['cart_button_font_size']) && $this->options['woocommerce']['cart_button_font_size'] !== '') ? $this->options['woocommerce']['cart_button_font_size'] : '12' ?>">
+                                   value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_font_size']) && $this->options['woocommerce']['cart_button_font_size'] !== '') ? $this->options['woocommerce']['cart_button_font_size'] : '12') ?>">
                         </label>
                     </td>
                 </tr>
@@ -1333,28 +1333,28 @@ if (false == $has_wc) : ?>
                                 <input type="number" id="cart_button_margin_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_margin_top]"
                                        placeholder="4"
-                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_margin_top']) && $this->options['woocommerce']['cart_button_margin_top'] !== '') ? $this->options['woocommerce']['cart_button_margin_top'] : '4' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_margin_top']) && $this->options['woocommerce']['cart_button_margin_top'] !== '') ? $this->options['woocommerce']['cart_button_margin_top'] : '4') ?>">
                             </label>
                             <label>
 								<?php _e('Right', "spoki") ?>
                                 <input type="number" id="cart_button_margin_right"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_margin_right]"
                                        placeholder="0"
-                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_margin_right']) && $this->options['woocommerce']['cart_button_margin_right'] !== '') ? $this->options['woocommerce']['cart_button_margin_right'] : '0' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_margin_right']) && $this->options['woocommerce']['cart_button_margin_right'] !== '') ? $this->options['woocommerce']['cart_button_margin_right'] : '0') ?>">
                             </label>
                             <label>
 								<?php _e('Bottom', "spoki") ?>
                                 <input type="number" id="cart_button_margin_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_margin_bottom]"
                                        placeholder="4"
-                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_margin_bottom']) && $this->options['woocommerce']['cart_button_margin_bottom'] !== '') ? $this->options['woocommerce']['cart_button_margin_bottom'] : '4' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_margin_bottom']) && $this->options['woocommerce']['cart_button_margin_bottom'] !== '') ? $this->options['woocommerce']['cart_button_margin_bottom'] : '4') ?>">
                             </label>
                             <label>
 								<?php _e('Left', "spoki") ?>
                                 <input type="number" id="cart_button_margin_left"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_margin_left]"
                                        placeholder="0"
-                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_margin_left']) && $this->options['woocommerce']['cart_button_margin_left'] !== '') ? $this->options['woocommerce']['cart_button_margin_left'] : '0' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_margin_left']) && $this->options['woocommerce']['cart_button_margin_left'] !== '') ? $this->options['woocommerce']['cart_button_margin_left'] : '0') ?>">
                             </label>
                         </div>
                     </td>
@@ -1372,28 +1372,28 @@ if (false == $has_wc) : ?>
                                 <input type="number" id="cart_button_padding_top"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_padding_top]"
                                        placeholder="8"
-                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_padding_top']) && $this->options['woocommerce']['cart_button_padding_top'] !== '') ? $this->options['woocommerce']['cart_button_padding_top'] : '8' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_padding_top']) && $this->options['woocommerce']['cart_button_padding_top'] !== '') ? $this->options['woocommerce']['cart_button_padding_top'] : '8') ?>">
                             </label>
                             <label>
 								<?php _e('Right', "spoki") ?>
                                 <input type="number" id="cart_button_padding_right"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_padding_right]"
                                        placeholder="14"
-                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_padding_right']) && $this->options['woocommerce']['cart_button_padding_right'] !== '') ? $this->options['woocommerce']['cart_button_padding_right'] : '14' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_padding_right']) && $this->options['woocommerce']['cart_button_padding_right'] !== '') ? $this->options['woocommerce']['cart_button_padding_right'] : '14') ?>">
                             </label>
                             <label>
 								<?php _e('Bottom', "spoki") ?>
                                 <input type="number" id="cart_button_padding_bottom"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_padding_bottom]"
                                        placeholder="8"
-                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_padding_bottom']) && $this->options['woocommerce']['cart_button_padding_bottom'] !== '') ? $this->options['woocommerce']['cart_button_padding_bottom'] : '8' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_padding_bottom']) && $this->options['woocommerce']['cart_button_padding_bottom'] !== '') ? $this->options['woocommerce']['cart_button_padding_bottom'] : '8') ?>">
                             </label>
                             <label>
 								<?php _e('Left', "spoki") ?>
                                 <input type="number" id="cart_button_padding_left"
                                        name="<?php echo SPOKI_OPTIONS ?>[woocommerce][cart_button_padding_left]"
                                        placeholder="14"
-                                       value="<?php echo (isset($this->options['woocommerce']['cart_button_padding_left']) && $this->options['woocommerce']['cart_button_padding_left'] !== '') ? $this->options['woocommerce']['cart_button_padding_left'] : '14' ?>">
+                                       value="<?php echo esc_attr((isset($this->options['woocommerce']['cart_button_padding_left']) && $this->options['woocommerce']['cart_button_padding_left'] !== '') ? $this->options['woocommerce']['cart_button_padding_left'] : '14') ?>">
                             </label>
                         </div>
                     </td>
